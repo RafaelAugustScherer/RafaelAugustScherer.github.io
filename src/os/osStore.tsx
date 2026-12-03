@@ -10,6 +10,7 @@ import type { AppId, FsNode, Screen, WindowBounds, WindowInstance } from './type
 import { APPS } from './registry';
 import { clearUser, loadUser, saveUser } from './storage';
 import { OSContext } from './osContext';
+import { rememberWipe } from './wipe';
 import { useDiscoveries } from './discoveries/discoveriesContext';
 import type { OSContextValue } from './osContext';
 
@@ -272,6 +273,10 @@ export const OSProvider = ({ children }: { children: ReactNode }) => {
     return {
       state,
       setScreen: (screen) => dispatch({ type: 'SET_SCREEN', screen }),
+      wipe: () => {
+        rememberWipe();
+        dispatch({ type: 'SET_SCREEN', screen: 'wiped' });
+      },
       signIn,
       signOut: () => dispatch({ type: 'LOGOUT' }),
       open: (appId, props, title, bounds) => dispatch({ type: 'OPEN', appId, props, title, bounds }),

@@ -7,7 +7,7 @@ import '@xterm/xterm/css/xterm.css';
 import type { FsNode } from '../types';
 import { useOS } from '../osContext';
 import { DISCOVERIES, useDiscoveries } from '../discoveries/discoveriesContext';
-import { rememberWipe } from '../wipe';
+import GIT_LOG from '../../data/gitLog';
 
 const Screen = styled.div`
   height: 100%;
@@ -30,33 +30,10 @@ const CYAN = '\x1b[38;2;1;251;251m';
 const MAGENTA = '\x1b[38;2;255;0;234m';
 const RESET = '\x1b[0m';
 
-const WIPE_DELAY_MS = 1600;
-
-const WIPE_LOG = [
-  "removed '/usr/share/wallpaper/sunset'",
-  "removed '/usr/bin/dock'",
-  "removed '/usr/bin/browser'",
-  "removed '/usr/bin/music'",
-  "removed '/home/rafael/about.md'",
-  "removed '/home/rafael/experience'",
-  "removed '/home/rafael/projects'",
-  "removed '/etc/narrator.conf'",
-  "removed '/boot/ras-os.img'",
-  'rm: cannot remove the floor you are standing on',
-];
-
-const GIT_LOG = [
-  'a7c2f10 (HEAD -> main) 2024  feat(gupy): ship full-stack features on the Admission product',
-  '5e19b3d 2023  chore(feevale): start a Computer Science degree to go lower in the stack',
-  'c40d8a2 2022  feat(madeiramadeira): Go services for close to a million events a day',
-  '91f6e07 2021  feat(trybe): 1500 hours learning how to learn, and to code',
-  '3b8a5c4 2020  fix(renovare): clone and restore operating systems across the fleet',
-  '0d2e9f1 2018  feat(kunden): first job, servers and PL/SQL fixes in production',
-  '7f3a1b6 2017  init(ifsul): first projects, Bluetooth and Android Studio',
-];
-
-const wipesSystem = (args: string[]): boolean =>
-  args.some((a) => /^-(rf|fr)$/.test(a)) && args.some((a) => a === '/' || a === '/*');
+const wipesSystem = (args: string[]): boolean => {
+  const flags = args.filter((a) => a.startsWith('-')).join('');
+  return /r/i.test(flags) && flags.includes('f') && args.some((a) => a === '/' || a === '/*');
+};
 
 const stripQuotes = (s: string): string => s.replace(/^["']|["']$/g, '');
 
@@ -69,7 +46,7 @@ const commonPrefix = (items: string[]): string =>
 
 const TerminalApp = () => {
   const { t } = useTranslation();
-  const { state, childrenOf, nodeById, createNode, deleteNode, setScreen } = useOS();
+  const { state, childrenOf, nodeById, createNode, deleteNode, wipe } = useOS();
   const { found, discover } = useDiscoveries();
   const user = state.user ?? 'guest';
 
@@ -148,12 +125,9 @@ const TerminalApp = () => {
   };
 
   const wipeCmd = (): OutLine[] => {
-    window.setTimeout(() => {
-      rememberWipe();
-      discover('wipe');
-      setScreen('wiped');
-    }, WIPE_DELAY_MS);
-    return WIPE_LOG.map((text) => ({ kind: 'out', text }));
+    discover('wipe');
+    wipe();
+    return [];
   };
 
   const gitCmd = (arg: string): OutLine[] => {

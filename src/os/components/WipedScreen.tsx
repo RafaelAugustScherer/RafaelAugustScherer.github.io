@@ -6,6 +6,19 @@ import { forgetWipe } from '../wipe';
 const RESTORE_STEP_MS = 55;
 const RESTORE_STEP_PERCENT = 2;
 
+const WIPE_LOG = [
+  "removed '/usr/share/wallpaper/sunset'",
+  "removed '/usr/bin/dock'",
+  "removed '/usr/bin/browser'",
+  "removed '/usr/bin/music'",
+  "removed '/home/rafael/about.md'",
+  "removed '/home/rafael/experience'",
+  "removed '/home/rafael/projects'",
+  "removed '/etc/narrator.conf'",
+  "removed '/boot/ras-os.img'",
+  'rm: cannot remove the floor you are standing on',
+];
+
 const Screen = styled.div`
   position: absolute;
   inset: 0;
@@ -31,6 +44,12 @@ const Screen = styled.div`
   p {
     margin: 0;
     max-width: 62ch;
+  }
+  pre {
+    margin: 0 0 10px;
+    font: inherit;
+    font-size: 12px;
+    color: var(--text-faint);
   }
 `;
 
@@ -67,17 +86,20 @@ const WipedScreen = ({ onRestored }: { onRestored: () => void }) => {
 
   useEffect(() => {
     if (percent === null) return;
-    if (percent >= 100) {
+    const id = window.setTimeout(() => {
+      if (percent < 100) {
+        setPercent(percent + RESTORE_STEP_PERCENT);
+        return;
+      }
       forgetWipe();
       onRestored();
-      return;
-    }
-    const id = window.setTimeout(() => setPercent(percent + RESTORE_STEP_PERCENT), RESTORE_STEP_MS);
+    }, RESTORE_STEP_MS);
     return () => window.clearTimeout(id);
   }, [percent, onRestored]);
 
   return (
     <Screen>
+      <pre aria-hidden>{WIPE_LOG.join('\n')}</pre>
       <h1>{t('os.wiped.title')}</h1>
       <p>{t('os.wiped.body')}</p>
       {percent === null ? (
