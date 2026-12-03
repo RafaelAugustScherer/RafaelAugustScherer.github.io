@@ -2,7 +2,17 @@ import { createContext, useContext } from 'react';
 
 export type NarratorMode = 'off' | 'on' | 'muffled';
 
-export type LineId = 'intro' | 'about' | 'project' | 'terminal' | 'muffled' | 'unmuffled';
+export const REACTION_LINES = ['nested', 'sketch', 'file', 'signIn'] as const;
+
+export type LineId =
+  | 'intro'
+  | 'returning'
+  | 'about'
+  | 'project'
+  | 'terminal'
+  | 'muffled'
+  | 'unmuffled'
+  | (typeof REACTION_LINES)[number];
 
 export interface SpokenLine {
   id: LineId;

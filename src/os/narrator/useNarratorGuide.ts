@@ -2,7 +2,8 @@ import { useEffect, useRef } from 'react';
 import type { WindowInstance } from '../types';
 import { useOS } from '../osContext';
 import { PROJECT_PREFIX } from '../../data/projects';
-import { useNarrator } from './narratorContext';
+import { useDiscoveries } from '../discoveries/discoveriesContext';
+import { REACTION_LINES, useNarrator } from './narratorContext';
 import type { LineId } from './narratorContext';
 
 const lineFor = (win: WindowInstance): LineId | undefined => {
@@ -16,7 +17,9 @@ const lineFor = (win: WindowInstance): LineId | undefined => {
 export const useNarratorGuide = () => {
   const { state } = useOS();
   const { mode, sayOnce } = useNarrator();
+  const { found } = useDiscoveries();
   const onScreen = useRef(new Set<LineId>());
+  const knownFound = useRef(found);
 
   useEffect(() => {
     const nowOnScreen = new Set<LineId>();
@@ -28,4 +31,11 @@ export const useNarratorGuide = () => {
     onScreen.current = nowOnScreen;
     if (mode !== 'off' && justOpened) sayOnce(justOpened);
   }, [state.windows, mode, sayOnce]);
+
+  useEffect(() => {
+    const justFound = found.find((id) => !knownFound.current.includes(id));
+    knownFound.current = found;
+    const reaction = REACTION_LINES.find((line) => line === justFound);
+    if (mode !== 'off' && reaction) sayOnce(reaction);
+  }, [found, mode, sayOnce]);
 };

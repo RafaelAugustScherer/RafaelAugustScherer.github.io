@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { MouseEvent } from 'react';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
@@ -18,6 +18,7 @@ import Dock from './Dock';
 import BootScreen from './BootScreen';
 import LoginScreen from './LoginScreen';
 import Narrator from '../narrator/Narrator';
+import { useDiscoveries } from '../discoveries/discoveriesContext';
 import ContextMenu from './ContextMenu';
 import type { MenuItem } from './ContextMenu';
 
@@ -100,6 +101,15 @@ const Desktop = () => {
   const [draft, setDraft] = useState('');
   const [signInOpen, setSignInOpen] = useState(false);
   const [sketchActive, setSketchActive] = useState(false);
+  const { discover } = useDiscoveries();
+
+  const onSketchActive = useCallback(
+    (active: boolean) => {
+      setSketchActive(active);
+      if (active) discover('sketch');
+    },
+    [discover]
+  );
 
   const openWelcome = () => open('welcome', undefined, undefined, centerBounds(520, 470));
 
@@ -192,7 +202,7 @@ const Desktop = () => {
           <MenuBar onSignIn={() => setSignInOpen(true)} />
           <Surface className="os-surface" onContextMenu={onSurfaceContext}>
             <CursorTrail paused={sketchActive} />
-            <Sketchpad onActiveChange={setSketchActive} />
+            <Sketchpad onActiveChange={onSketchActive} />
             <Identity aria-hidden>
               <div className="name">Rafael Augusto Scherer</div>
               <div className="role">{t('os.about.subtitle')}</div>

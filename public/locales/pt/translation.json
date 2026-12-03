@@ -235,11 +235,34 @@
     "unmuffle": "Liberar o narrador",
     "lines": {
       "intro": "Opa, você achou o microfone. Eu sou o Rafael, e esta máquina é o meu portfólio. Comece pelo Sobre Mim, ali embaixo na dock.",
+      "returning": "Você voltou. Desta vez eu pulo o tour. O contador na barra de cima mostra quanto desta máquina você já encontrou, e ainda não é tudo.",
       "about": "Essa é a minha versão curta. Para a versão longa, abra um projeto na lista à direita.",
       "project": "Este projeto está rodando ao vivo, dentro de um navegador, dentro do meu portfólio. Quando terminar, abra o Terminal.",
       "terminal": "Digite help e aperte Enter. Daqui em diante eu paro de apontar. Explore, porque nem tudo nesta máquina está listado.",
       "muffled": "Ei! Eu ainda consigo falar, sabia? Você só não me ouve direito.",
-      "unmuffled": "Obrigado. Então, onde a gente estava?"
+      "unmuffled": "Obrigado. Então, onde a gente estava?",
+      "nested": "Meu portfólio, dentro de um navegador, dentro do meu portfólio. Vai em frente, veja até onde isso desce.",
+      "sketch": "Sim, dá para desenhar no meu papel de parede. Vou fingir que não vi.",
+      "file": "Um arquivo novo. Cuidado: tudo o que você escreve nesta máquina é público.",
+      "signIn": "Agora você tem um nome aqui. Quem digitar o mesmo nome vê os mesmos arquivos, então não guarde segredos neles."
+    }
+  },
+  "discoveries": {
+    "title": "Descobertas",
+    "count": "{{found}} de {{total}} descobertas",
+    "unfound": "Ainda não descoberto",
+    "rest": "O resto ainda está aqui dentro, em algum lugar.",
+    "names": {
+      "narrator": "Deu voz à máquina",
+      "muffle": "Abafou o narrador",
+      "neofetch": "Perguntou ao sistema quem ele é",
+      "sketch": "Desenhou no papel de parede",
+      "file": "Deixou um arquivo para trás",
+      "signIn": "Reivindicou um nome",
+      "music": "Colocou um som para tocar",
+      "nested": "Abriu o portfólio dentro dele mesmo",
+      "language": "Trocou de idioma",
+      "comeback": "Voltou em outro dia"
     }
   }
 }

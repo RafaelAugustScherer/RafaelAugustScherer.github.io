@@ -6,6 +6,7 @@ import { FitAddon } from '@xterm/addon-fit';
 import '@xterm/xterm/css/xterm.css';
 import type { FsNode } from '../types';
 import { useOS } from '../osContext';
+import { DISCOVERIES, useDiscoveries } from '../discoveries/discoveriesContext';
 
 const Screen = styled.div`
   height: 100%;
@@ -40,6 +41,7 @@ const commonPrefix = (items: string[]): string =>
 const TerminalApp = () => {
   const { t } = useTranslation();
   const { state, childrenOf, nodeById, createNode, deleteNode } = useOS();
+  const { found, discover } = useDiscoveries();
   const user = state.user ?? 'guest';
 
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -132,12 +134,15 @@ const TerminalApp = () => {
     }),
   ];
 
+  const foundWithNeofetch = found.includes('neofetch') ? found.length : found.length + 1;
+
   const neofetchCmd = (): OutLine[] => [
     { kind: 'out', text: `${user}@portfolio` },
     { kind: 'out', text: 'os .....  web desktop' },
     { kind: 'out', text: 'host ...  GitHub Pages, static' },
     { kind: 'out', text: 'store ..  Worker + Durable Object' },
     { kind: 'out', text: 'shell ..  xterm.js' },
+    { kind: 'out', text: `found ..  ${t('discoveries.count', { found: foundWithNeofetch, total: DISCOVERIES.length })}` },
     { kind: 'out', text: t('os.terminal.motd') },
   ];
 
@@ -154,7 +159,10 @@ const TerminalApp = () => {
     clear: () => [],
     whoami: () => out(user),
     date: () => out(new Date().toString()),
-    neofetch: () => neofetchCmd(),
+    neofetch: () => {
+      discover('neofetch');
+      return neofetchCmd();
+    },
   };
 
   const run = (raw: string): OutLine[] => {

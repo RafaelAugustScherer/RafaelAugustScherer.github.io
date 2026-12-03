@@ -235,11 +235,34 @@
     "unmuffle": "Unmuffle the narrator",
     "lines": {
       "intro": "Hey, you found the microphone. I'm Rafael, and this machine is my portfolio. Start with About Me, down in the dock.",
+      "returning": "You came back. I will skip the tour this time. The counter in the top bar shows how much of this machine you have found, and it is not everything.",
       "about": "That is the short version of me. For the longer one, open a project from the list on the right.",
       "project": "This project is running live, inside a browser, inside my portfolio. When you are done here, open the Terminal.",
       "terminal": "Type help and press Enter. From here I stop pointing. Look around, because not everything in this machine is listed.",
       "muffled": "Hey! I can still talk, you know. You just can't hear me properly.",
-      "unmuffled": "Thank you. Now, where were we?"
+      "unmuffled": "Thank you. Now, where were we?",
+      "nested": "My portfolio, inside a browser, inside my portfolio. Go ahead, see how deep it goes.",
+      "sketch": "Yes, you can draw on my wallpaper. I will pretend I did not see that.",
+      "file": "A new file. Careful: everything you write on this machine is public.",
+      "signIn": "Now you have a name here. Anyone who types the same name sees the same files, so do not keep secrets in them."
+    }
+  },
+  "discoveries": {
+    "title": "Discoveries",
+    "count": "{{found}} of {{total}} discovered",
+    "unfound": "Not discovered yet",
+    "rest": "The rest is still in here somewhere.",
+    "names": {
+      "narrator": "Gave the machine a voice",
+      "muffle": "Muffled the narrator",
+      "neofetch": "Asked the system who it is",
+      "sketch": "Drew on the wallpaper",
+      "file": "Left a file behind",
+      "signIn": "Claimed a name",
+      "music": "Put a record on",
+      "nested": "Opened the portfolio inside itself",
+      "language": "Switched languages",
+      "comeback": "Came back another day"
     }
   }
 }

@@ -3,6 +3,8 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NarratorContext } from './narratorContext';
 import type { LineId, NarratorMode, SpokenLine } from './narratorContext';
+import { rememberSaid, wasSaid } from './memory';
+import { useDiscoveries } from '../discoveries/discoveriesContext';
 import { createVoice } from './voice';
 import type { Voice } from './voice';
 
@@ -14,11 +16,11 @@ const audioPath = (lang: string, id: LineId) =>
 
 export const NarratorProvider = ({ children }: { children: ReactNode }) => {
   const { i18n } = useTranslation();
+  const { discover } = useDiscoveries();
   const [mode, setMode] = useState<NarratorMode>('off');
   const [spoken, setSpoken] = useState<SpokenLine | null>(null);
   const voice = useRef<Voice | null>(null);
   const clearTimer = useRef<number | undefined>(undefined);
-  const said = useRef(new Set<LineId>());
 
   const say = useCallback(
     (id: LineId) => {
@@ -28,7 +30,7 @@ export const NarratorProvider = ({ children }: { children: ReactNode }) => {
         clearTimer.current = window.setTimeout(() => setSpoken(null), ms);
       };
       window.clearTimeout(clearTimer.current);
-      said.current.add(id);
+      rememberSaid(id);
       setSpoken({ id, lang, progress: 0 });
       voice.current.play(audioPath(lang, id), {
         onProgress: (progress) => setSpoken({ id, lang, progress }),
@@ -47,7 +49,7 @@ export const NarratorProvider = ({ children }: { children: ReactNode }) => {
 
   const sayOnce = useCallback(
     (id: LineId) => {
-      if (!said.current.has(id)) say(id);
+      if (!wasSaid(id)) say(id);
     },
     [say]
   );
@@ -63,13 +65,19 @@ export const NarratorProvider = ({ children }: { children: ReactNode }) => {
     if (mode === 'on') {
       voice.current.setMuffled(true);
       setMode('muffled');
+      discover('muffle');
       say('muffled');
       return;
     }
     voice.current.setMuffled(false);
     setMode('on');
-    say(mode === 'off' ? 'intro' : 'unmuffled');
-  }, [mode, say]);
+    if (mode === 'muffled') {
+      say('unmuffled');
+      return;
+    }
+    discover('narrator');
+    say(wasSaid('intro') ? 'returning' : 'intro');
+  }, [mode, say, discover]);
 
   useEffect(
     () => () => {
