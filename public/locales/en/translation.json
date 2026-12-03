@@ -206,7 +206,9 @@
       "isDir": "{{name}}: is a directory",
       "missingOperand": "{{cmd}}: missing operand",
       "exists": "{{name}}: already exists",
-      "motd": "A portfolio disguised as an operating system. Type 'help' to get started."
+      "motd": "A portfolio disguised as an operating system. Type 'help' to get started.",
+      "gitUsage": "usage: git log",
+      "sudo": "{{user}} is not in the sudoers file. This incident will be reported."
     },
     "about": {
       "subtitle": "Software Engineer @ Gupy",
@@ -227,6 +229,16 @@
     },
     "contact": {
       "location": "location"
+    },
+    "wiped": {
+      "title": "No operating system found",
+      "body": "RAS/OS was removed from this machine by its last visitor. That was you. Your files were not touched.",
+      "restore": "Restore from backup",
+      "restoring": "Restoring RAS/OS image…"
+    },
+    "bottom": {
+      "title": "Bottom of the stack",
+      "body": "Nothing renders below this point. Go back up."
     }
   },
   "narrator": {
@@ -244,7 +256,9 @@
       "nested": "My portfolio, inside a browser, inside my portfolio. Go ahead, see how deep it goes.",
       "sketch": "Yes, you can draw on my wallpaper. I will pretend I did not see that.",
       "file": "A new file. Careful: everything you write on this machine is public.",
-      "signIn": "Now you have a name here. Anyone who types the same name sees the same files, so do not keep secrets in them."
+      "signIn": "Now you have a name here. Anyone who types the same name sees the same files, so do not keep secrets in them.",
+      "wipe": "You deleted my portfolio. All of it. I used to clone and restore machines for a living, so of course I keep an image. Press restore.",
+      "bottom": "That is the bottom. Two portfolios deep, and nothing under this one. Well. Not in this direction."
     }
   },
   "discoveries": {
@@ -261,7 +275,10 @@
       "music": "Put a record on",
       "nested": "Opened the portfolio inside itself",
       "language": "Switched languages",
-      "comeback": "Came back another day"
+      "comeback": "Came back another day",
+      "gitLog": "Read the commit history",
+      "wipe": "Deleted the operating system",
+      "bottom": "Reached the bottom of the stack"
     }
   }
 }

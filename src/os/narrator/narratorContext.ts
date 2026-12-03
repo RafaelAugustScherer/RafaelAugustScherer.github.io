@@ -2,7 +2,7 @@ import { createContext, useContext } from 'react';
 
 export type NarratorMode = 'off' | 'on' | 'muffled';
 
-export const REACTION_LINES = ['nested', 'sketch', 'file', 'signIn'] as const;
+export const REACTION_LINES = ['nested', 'sketch', 'file', 'signIn', 'wipe', 'bottom'] as const;
 
 export type LineId =
   | 'intro'

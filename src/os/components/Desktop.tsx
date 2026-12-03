@@ -17,6 +17,8 @@ import Window from './Window';
 import Dock from './Dock';
 import BootScreen from './BootScreen';
 import LoginScreen from './LoginScreen';
+import WipedScreen from './WipedScreen';
+import { isWiped } from '../wipe';
 import Narrator from '../narrator/Narrator';
 import { useDiscoveries } from '../discoveries/discoveriesContext';
 import ContextMenu from './ContextMenu';
@@ -95,7 +97,7 @@ interface MenuState {
 const Desktop = () => {
   const { t } = useTranslation();
   const os = useOS();
-  const { state, open, close, signIn, createNode, renameNode, deleteNode, nodeById, childrenOf } = os;
+  const { state, open, close, signIn, setScreen, createNode, renameNode, deleteNode, nodeById, childrenOf } = os;
   const [menu, setMenu] = useState<MenuState | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
@@ -113,9 +115,14 @@ const Desktop = () => {
 
   const openWelcome = () => open('welcome', undefined, undefined, centerBounds(520, 470));
 
-  const onBootDone = () => {
+  const startSession = () => {
     void signIn('guest');
     openWelcome();
+  };
+
+  const onBootDone = () => {
+    if (isWiped()) setScreen('wiped');
+    else startSession();
   };
 
   useEffect(() => {
@@ -196,6 +203,8 @@ const Desktop = () => {
       <Wallpaper />
 
       {state.screen === 'boot' && <BootScreen onDone={onBootDone} />}
+      {state.screen === 'wiped' && <WipedScreen onRestored={startSession} />}
+      {state.screen !== 'boot' && <Narrator />}
 
       {state.screen === 'desktop' && (
         <>
@@ -226,7 +235,6 @@ const Desktop = () => {
             </WindowsLayer>
           </Surface>
           <Dock />
-          <Narrator />
           {signInOpen && <LoginScreen onClose={() => setSignInOpen(false)} />}
         </>
       )}

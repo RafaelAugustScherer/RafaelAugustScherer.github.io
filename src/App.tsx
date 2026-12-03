@@ -4,11 +4,27 @@ import { OSProvider } from './os/osStore';
 import { DiscoveriesProvider } from './os/discoveries/DiscoveriesProvider';
 import { NarratorProvider } from './os/narrator/NarratorProvider';
 import { useIsMobile } from './os/useBreakpoint';
+import { BOTTOM_DEPTH, nestingDepth } from './os/nesting';
+import Bottom from './os/components/Bottom';
 import Desktop from './os/components/Desktop';
 import MobilePortfolio from './mobile/MobilePortfolio';
 
+const atBottom = nestingDepth() >= BOTTOM_DEPTH;
+
 const App = () => {
   const isMobile = useIsMobile();
+
+  if (atBottom) {
+    return (
+      <>
+        <GlobalOSStyle />
+        <DiscoveriesProvider>
+          <Bottom />
+        </DiscoveriesProvider>
+      </>
+    );
+  }
+
   return (
     <>
       <GlobalOSStyle />

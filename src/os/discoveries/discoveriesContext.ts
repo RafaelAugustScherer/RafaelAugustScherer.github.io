@@ -11,6 +11,9 @@ export const DISCOVERIES = [
   'nested',
   'language',
   'comeback',
+  'gitLog',
+  'wipe',
+  'bottom',
 ] as const;
 
 export type DiscoveryId = (typeof DISCOVERIES)[number];

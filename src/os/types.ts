@@ -9,7 +9,7 @@ export type AppId =
   | 'text'
   | 'music';
 
-export type Screen = 'boot' | 'desktop';
+export type Screen = 'boot' | 'desktop' | 'wiped';
 
 export interface WindowBounds {
   x: number;
