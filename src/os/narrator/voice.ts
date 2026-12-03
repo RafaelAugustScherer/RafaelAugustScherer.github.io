@@ -13,6 +13,7 @@ interface PlayHandlers {
 export interface Voice {
   play: (src: string, handlers: PlayHandlers) => void;
   stop: () => void;
+  close: () => void;
   setMuffled: (muffled: boolean) => void;
 }
 
@@ -42,7 +43,9 @@ export const createVoice = (): Voice => {
     audio.onerror = onError;
     audio.src = src;
     void ctx.resume();
-    audio.play().catch(() => undefined);
+    audio.play().catch((reason: DOMException) => {
+      if (reason.name !== 'AbortError') onError();
+    });
   };
 
   const setMuffled = (muffled: boolean) => {
@@ -50,5 +53,10 @@ export const createVoice = (): Voice => {
     gain.gain.setTargetAtTime(muffled ? MUFFLED_GAIN : CLEAR_GAIN, ctx.currentTime, GLIDE_S);
   };
 
-  return { play, stop, setMuffled };
+  const close = () => {
+    stop();
+    void ctx.close();
+  };
+
+  return { play, stop, close, setMuffled };
 };

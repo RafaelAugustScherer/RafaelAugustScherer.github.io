@@ -6,6 +6,7 @@ export type LineId = 'intro' | 'about' | 'project' | 'terminal' | 'muffled' | 'u
 
 export interface SpokenLine {
   id: LineId;
+  lang: string;
   progress: number;
 }
 
@@ -13,7 +14,8 @@ export interface NarratorContextValue {
   mode: NarratorMode;
   spoken: SpokenLine | null;
   toggle: () => void;
-  say: (id: LineId) => void;
+  sayOnce: (id: LineId) => void;
+  silence: () => void;
 }
 
 export const NarratorContext = createContext<NarratorContextValue | undefined>(undefined);

@@ -18,6 +18,7 @@ export const NarratorProvider = ({ children }: { children: ReactNode }) => {
   const [spoken, setSpoken] = useState<SpokenLine | null>(null);
   const voice = useRef<Voice | null>(null);
   const clearTimer = useRef<number | undefined>(undefined);
+  const said = useRef(new Set<LineId>());
 
   const say = useCallback(
     (id: LineId) => {
@@ -27,21 +28,35 @@ export const NarratorProvider = ({ children }: { children: ReactNode }) => {
         clearTimer.current = window.setTimeout(() => setSpoken(null), ms);
       };
       window.clearTimeout(clearTimer.current);
-      setSpoken({ id, progress: 0 });
+      said.current.add(id);
+      setSpoken({ id, lang, progress: 0 });
       voice.current.play(audioPath(lang, id), {
-        onProgress: (progress) => setSpoken({ id, progress }),
+        onProgress: (progress) => setSpoken({ id, lang, progress }),
         onEnd: () => {
-          setSpoken({ id, progress: 1 });
+          setSpoken({ id, lang, progress: 1 });
           clearAfter(HOLD_AFTER_LINE_MS);
         },
         onError: () => {
-          setSpoken({ id, progress: 1 });
+          setSpoken({ id, lang, progress: 1 });
           clearAfter(SILENT_LINE_MS);
         },
       });
     },
     [i18n]
   );
+
+  const sayOnce = useCallback(
+    (id: LineId) => {
+      if (!said.current.has(id)) say(id);
+    },
+    [say]
+  );
+
+  const silence = useCallback(() => {
+    window.clearTimeout(clearTimer.current);
+    voice.current?.stop();
+    setSpoken(null);
+  }, []);
 
   const toggle = useCallback(() => {
     voice.current ??= createVoice();
@@ -59,12 +74,16 @@ export const NarratorProvider = ({ children }: { children: ReactNode }) => {
   useEffect(
     () => () => {
       window.clearTimeout(clearTimer.current);
-      voice.current?.stop();
+      voice.current?.close();
+      voice.current = null;
     },
     []
   );
 
-  const value = useMemo(() => ({ mode, spoken, toggle, say }), [mode, spoken, toggle, say]);
+  const value = useMemo(
+    () => ({ mode, spoken, toggle, sayOnce, silence }),
+    [mode, spoken, toggle, sayOnce, silence]
+  );
 
   return <NarratorContext.Provider value={value}>{children}</NarratorContext.Provider>;
 };

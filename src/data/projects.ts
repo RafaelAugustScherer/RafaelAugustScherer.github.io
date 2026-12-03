@@ -56,6 +56,8 @@ const projects = (t: TFunction): Project[] => [
   },
 ];
 
+export const PROJECT_PREFIX = 'ras://project/';
+
 export const projectById = (t: TFunction, id: string): Project | undefined =>
   projects(t).find((p) => p.id === id);
 

@@ -55,6 +55,10 @@ const pixelPath = (rows: string[]) =>
     .flatMap((row, y) => [...row].map((cell, x) => (cell === '#' ? `M${x} ${y}h1v1h-1z` : '')))
     .join('');
 
+const MIC_PATH = pixelPath(MIC);
+const GAG_PATH = pixelPath(GAG);
+const ARROW_PATH = pixelPath(ARROW);
+
 const nudge = keyframes`
   0%, 100% { transform: translateX(0); }
   50% { transform: translateX(-6px); }
@@ -151,14 +155,14 @@ const NarratorButton = () => {
     <Corner>
       <Button $mode={mode} aria-label={label} title={label} onClick={onClick}>
         <svg viewBox="0 0 11 14" shapeRendering="crispEdges" aria-hidden>
-          <path d={pixelPath(MIC)} fill="currentColor" />
-          {mode === 'muffled' && <path className="gag" d={pixelPath(GAG)} fill="currentColor" />}
+          <path d={MIC_PATH} fill="currentColor" />
+          {mode === 'muffled' && <path className="gag" d={GAG_PATH} fill="currentColor" />}
         </svg>
       </Button>
       {mode === 'off' && showHint && (
         <Hint aria-hidden>
           <svg viewBox="0 0 9 7" shapeRendering="crispEdges">
-            <path d={pixelPath(ARROW)} fill="currentColor" />
+            <path d={ARROW_PATH} fill="currentColor" />
           </svg>
           {t('narrator.start')}
         </Hint>

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { FilePlus2, FolderPlus, Pencil, SquareArrowOutUpRight, Trash2 } from 'lucide-react';
 import type { AppId, FsNode } from '../types';
 import { useOS } from '../osContext';
-import projectsData from '../../data/projects';
+import projectsData, { PROJECT_PREFIX } from '../../data/projects';
 import type { Project } from '../../data/projects';
 import Wallpaper from './Wallpaper';
 import MenuBar from './MenuBar';
@@ -125,7 +125,7 @@ const Desktop = () => {
   const topZ = Math.max(0, ...state.windows.filter((w) => !w.minimized).map((w) => w.z));
 
   const openProject = (project: Project) =>
-    open('browser', { url: `ras://project/${project.id}` }, project.name);
+    open('browser', { url: `${PROJECT_PREFIX}${project.id}` }, project.name);
 
   const beginRename = (node: FsNode) => {
     setDraft(node.name);

@@ -35,7 +35,7 @@ const Captions = () => {
     return spoken.id === 'muffled' ? <Box aria-hidden>…</Box> : null;
   }
 
-  const words = t(`narrator.lines.${spoken.id}`).split(' ');
+  const words = t(`narrator.lines.${spoken.id}`, { lng: spoken.lang }).split(' ');
   const heardCount = Math.max(1, Math.ceil(words.length * spoken.progress));
 
   return (
