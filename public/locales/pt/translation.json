@@ -228,5 +228,18 @@
     "contact": {
       "location": "localização"
     }
+  },
+  "narrator": {
+    "start": "Iniciar o narrador",
+    "muffle": "Abafar o narrador",
+    "unmuffle": "Liberar o narrador",
+    "lines": {
+      "intro": "Opa, você achou o microfone. Eu sou o Rafael, e esta máquina é o meu portfólio. Comece pelo Sobre Mim, ali embaixo na dock.",
+      "about": "Essa é a minha versão curta. Para a versão longa, abra um projeto na lista à direita.",
+      "project": "Este projeto está rodando ao vivo, dentro de um navegador, dentro do meu portfólio. Quando terminar, abra o Terminal.",
+      "terminal": "Digite help e aperte Enter. Daqui em diante eu paro de apontar. Explore, porque nem tudo nesta máquina está listado.",
+      "muffled": "Ei! Eu ainda consigo falar, sabia? Você só não me ouve direito.",
+      "unmuffled": "Obrigado. Então, onde a gente estava?"
+    }
   }
 }

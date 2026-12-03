@@ -228,5 +228,18 @@
     "contact": {
       "location": "location"
     }
+  },
+  "narrator": {
+    "start": "Start the narrator",
+    "muffle": "Muffle the narrator",
+    "unmuffle": "Unmuffle the narrator",
+    "lines": {
+      "intro": "Hey, you found the microphone. I'm Rafael, and this machine is my portfolio. Start with About Me, down in the dock.",
+      "about": "That is the short version of me. For the longer one, open a project from the list on the right.",
+      "project": "This project is running live, inside a browser, inside my portfolio. When you are done here, open the Terminal.",
+      "terminal": "Type help and press Enter. From here I stop pointing. Look around, because not everything in this machine is listed.",
+      "muffled": "Hey! I can still talk, you know. You just can't hear me properly.",
+      "unmuffled": "Thank you. Now, where were we?"
+    }
   }
 }

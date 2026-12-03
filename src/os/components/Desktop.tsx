@@ -17,6 +17,7 @@ import Window from './Window';
 import Dock from './Dock';
 import BootScreen from './BootScreen';
 import LoginScreen from './LoginScreen';
+import Narrator from '../narrator/Narrator';
 import ContextMenu from './ContextMenu';
 import type { MenuItem } from './ContextMenu';
 
@@ -215,6 +216,7 @@ const Desktop = () => {
             </WindowsLayer>
           </Surface>
           <Dock />
+          <Narrator />
           {signInOpen && <LoginScreen onClose={() => setSignInOpen(false)} />}
         </>
       )}

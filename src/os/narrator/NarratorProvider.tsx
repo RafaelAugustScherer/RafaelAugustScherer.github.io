@@ -1,0 +1,70 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { NarratorContext } from './narratorContext';
+import type { LineId, NarratorMode, SpokenLine } from './narratorContext';
+import { createVoice } from './voice';
+import type { Voice } from './voice';
+
+const HOLD_AFTER_LINE_MS = 900;
+const SILENT_LINE_MS = 6000;
+
+const audioPath = (lang: string, id: LineId) =>
+  `${import.meta.env.BASE_URL}narrator/${lang}/${id}.mp3`;
+
+export const NarratorProvider = ({ children }: { children: ReactNode }) => {
+  const { i18n } = useTranslation();
+  const [mode, setMode] = useState<NarratorMode>('off');
+  const [spoken, setSpoken] = useState<SpokenLine | null>(null);
+  const voice = useRef<Voice | null>(null);
+  const clearTimer = useRef<number | undefined>(undefined);
+
+  const say = useCallback(
+    (id: LineId) => {
+      if (!voice.current) return;
+      const lang = i18n.resolvedLanguage === 'pt' ? 'pt' : 'en';
+      const clearAfter = (ms: number) => {
+        clearTimer.current = window.setTimeout(() => setSpoken(null), ms);
+      };
+      window.clearTimeout(clearTimer.current);
+      setSpoken({ id, progress: 0 });
+      voice.current.play(audioPath(lang, id), {
+        onProgress: (progress) => setSpoken({ id, progress }),
+        onEnd: () => {
+          setSpoken({ id, progress: 1 });
+          clearAfter(HOLD_AFTER_LINE_MS);
+        },
+        onError: () => {
+          setSpoken({ id, progress: 1 });
+          clearAfter(SILENT_LINE_MS);
+        },
+      });
+    },
+    [i18n]
+  );
+
+  const toggle = useCallback(() => {
+    voice.current ??= createVoice();
+    if (mode === 'on') {
+      voice.current.setMuffled(true);
+      setMode('muffled');
+      say('muffled');
+      return;
+    }
+    voice.current.setMuffled(false);
+    setMode('on');
+    say(mode === 'off' ? 'intro' : 'unmuffled');
+  }, [mode, say]);
+
+  useEffect(
+    () => () => {
+      window.clearTimeout(clearTimer.current);
+      voice.current?.stop();
+    },
+    []
+  );
+
+  const value = useMemo(() => ({ mode, spoken, toggle, say }), [mode, spoken, toggle, say]);
+
+  return <NarratorContext.Provider value={value}>{children}</NarratorContext.Provider>;
+};
