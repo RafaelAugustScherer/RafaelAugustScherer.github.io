@@ -4,10 +4,12 @@ import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import { useDiscoveries } from '../discoveries/discoveriesContext';
 import { RoomContext } from './roomContext';
-import type { RoomView } from './roomContext';
+import { RoomBoundary } from './RoomBoundary';
 import type { ScreenProjection } from './cssProjection';
 
 const RoomScene = lazy(() => import('./RoomScene'));
+
+type RoomView = 'screen' | 'room' | 'returning';
 
 const Lens = styled.div<{ $inRoom: boolean }>`
   position: fixed;
@@ -56,54 +58,63 @@ const RoomBar = styled.div`
   }
 `;
 
-export const RoomStage = ({ children }: { children: ReactNode }) => {
+export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNode }) => {
   const { t } = useTranslation();
   const { discover } = useDiscoveries();
   const [view, setView] = useState<RoomView>('screen');
-  const [hud, setHud] = useState<HTMLElement | null>(null);
   const lens = useRef<HTMLDivElement>(null);
   const cameraLayer = useRef<HTMLDivElement>(null);
   const screenLayer = useRef<HTMLDivElement>(null);
+  const projected = useRef(false);
 
   const stepAway = useCallback(() => {
     setView('room');
     discover('room');
   }, [discover]);
 
-  const sitDown = useCallback(() => setView((now) => (now === 'room' ? 'returning' : now)), []);
+  const backAtScreen = useCallback(() => {
+    projected.current = false;
+    setView('screen');
+    [lens, cameraLayer, screenLayer].forEach((layer) => layer.current?.removeAttribute('style'));
+  }, []);
+
+  const sitDown = useCallback(() => {
+    if (projected.current) setView((now) => (now === 'room' ? 'returning' : now));
+    else backAtScreen();
+  }, [backAtScreen]);
+
   const project = useCallback((projection: ScreenProjection) => {
     if (!lens.current || !cameraLayer.current || !screenLayer.current) return;
+    projected.current = true;
     lens.current.style.perspective = projection.perspective;
     cameraLayer.current.style.cssText = projection.cameraLayer;
     screenLayer.current.style.cssText = projection.screenLayer;
   }, []);
 
-  const onSeatedAtScreen = useCallback(() => {
-    setView('screen');
-    [lens, cameraLayer, screenLayer].forEach((layer) => layer.current?.removeAttribute('style'));
-  }, []);
-
-  const value = useMemo(() => ({ view, hud, stepAway, sitDown }), [view, hud, stepAway, sitDown]);
+  const value = useMemo(() => ({ stepAway, sitDown }), [stepAway, sitDown]);
   const inRoom = view !== 'screen';
 
   return (
     <RoomContext.Provider value={value}>
       {inRoom && (
-        <Suspense fallback={null}>
-          <RoomScene
-            returning={view === 'returning'}
-            onProject={project}
-            onScreenClick={sitDown}
-            onSeatedAtScreen={onSeatedAtScreen}
-          />
-        </Suspense>
+        <RoomBoundary onError={backAtScreen}>
+          <Suspense fallback={null}>
+            <RoomScene
+              returning={view === 'returning'}
+              onProject={project}
+              onScreenClick={sitDown}
+              onSeatedAtScreen={backAtScreen}
+            />
+          </Suspense>
+        </RoomBoundary>
       )}
       <Lens ref={lens} $inRoom={inRoom} inert={inRoom}>
         <div ref={cameraLayer}>
           <div ref={screenLayer}>{children}</div>
         </div>
       </Lens>
-      <Hud ref={setHud}>
+      <Hud>
+        {hud}
         {view === 'room' && (
           <RoomBar>
             {t('os.room.hint')}

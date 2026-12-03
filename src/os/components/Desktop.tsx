@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { createPortal } from 'react-dom';
 import type { MouseEvent } from 'react';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
@@ -20,7 +19,6 @@ import BootScreen from './BootScreen';
 import LoginScreen from './LoginScreen';
 import WipedScreen from './WipedScreen';
 import { isWiped } from '../wipe';
-import Narrator from '../narrator/Narrator';
 import { useDiscoveries } from '../discoveries/discoveriesContext';
 import { useRoom } from '../room/roomContext';
 import ContextMenu from './ContextMenu';
@@ -106,7 +104,7 @@ const Desktop = () => {
   const [signInOpen, setSignInOpen] = useState(false);
   const [sketchActive, setSketchActive] = useState(false);
   const { discover } = useDiscoveries();
-  const { hud, stepAway } = useRoom();
+  const { stepAway } = useRoom();
 
   const onSketchActive = useCallback(
     (active: boolean) => {
@@ -208,7 +206,6 @@ const Desktop = () => {
 
       {state.screen === 'boot' && <BootScreen onDone={onBootDone} />}
       {state.screen === 'wiped' && <WipedScreen onRestored={startSession} />}
-      {state.screen !== 'boot' && hud && createPortal(<Narrator />, hud)}
 
       {state.screen === 'desktop' && (
         <>

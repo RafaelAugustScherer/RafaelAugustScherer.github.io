@@ -48,7 +48,12 @@ const paintSunset = (): HTMLCanvasElement => {
   return canvas;
 };
 
-const Room = ({ onScreenClick }: { onScreenClick: () => void }) => {
+interface RoomProps {
+  onScreenClick: () => void;
+  onPoint: (pointing: boolean) => void;
+}
+
+const Room = ({ onScreenClick, onPoint }: RoomProps) => {
   const { size } = useThree();
   const screenWidth = (SCREEN_HEIGHT * size.width) / size.height;
   const [screenX, screenY, screenZ] = SCREEN_CENTER.toArray();
@@ -59,11 +64,6 @@ const Room = ({ onScreenClick }: { onScreenClick: () => void }) => {
     return texture;
   }, []);
   useEffect(() => () => sunset.dispose(), [sunset]);
-
-  const pointAtScreen = (pointing: boolean) => {
-    document.body.style.cursor = pointing ? 'pointer' : '';
-  };
-  useEffect(() => () => pointAtScreen(false), []);
 
   return (
     <>
@@ -96,8 +96,8 @@ const Room = ({ onScreenClick }: { onScreenClick: () => void }) => {
         onClick={(e) => {
           if (e.delta < 6) onScreenClick();
         }}
-        onPointerOver={() => pointAtScreen(true)}
-        onPointerOut={() => pointAtScreen(false)}
+        onPointerOver={() => onPoint(true)}
+        onPointerOut={() => onPoint(false)}
       >
         <planeGeometry args={[screenWidth, SCREEN_HEIGHT]} />
         <meshBasicMaterial color="#05040a" />

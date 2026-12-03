@@ -1,10 +1,6 @@
 import { createContext, useContext } from 'react';
 
-export type RoomView = 'screen' | 'room' | 'returning';
-
 export interface RoomContextValue {
-  view: RoomView;
-  hud: HTMLElement | null;
   stepAway: () => void;
   sitDown: () => void;
 }

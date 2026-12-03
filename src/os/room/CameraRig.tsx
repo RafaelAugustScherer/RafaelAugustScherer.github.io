@@ -6,6 +6,7 @@ import type { ScreenProjection } from './cssProjection';
 import { FOV, SCREEN_CENTER, SCREEN_HEIGHT, SEAT } from './layout';
 
 const TRAVEL_SECONDS = 2.6;
+const MAX_FRAME_SECONDS = 0.05;
 const LOOK_SPEED = 0.004;
 const MAX_YAW = 2.5;
 const MAX_PITCH = 0.55;
@@ -13,7 +14,7 @@ const SEAT_PITCH = Math.atan2(SCREEN_CENTER.y - SEAT.y, SEAT.z - SCREEN_CENTER.z
 const FILL_DISTANCE = SCREEN_HEIGHT / 2 / Math.tan(MathUtils.degToRad(FOV / 2));
 const AT_SCREEN = SCREEN_CENTER.clone().add(new Vector3(0, 0, FILL_DISTANCE));
 
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 export interface CameraRigProps {
   returning: boolean;
@@ -22,36 +23,33 @@ export interface CameraRigProps {
 }
 
 const CameraRig = ({ returning, onProject, onSeatedAtScreen }: CameraRigProps) => {
-  const { camera, size, gl } = useThree();
+  const { camera, size, gl, invalidate } = useThree();
   const travel = useRef(0);
   const look = useRef({ yaw: 0, pitch: 0 });
 
   useEffect(() => {
     const canvas = gl.domElement;
-    let dragging = false;
-    const onDown = () => {
-      dragging = true;
-    };
-    const onUp = () => {
-      dragging = false;
-    };
+    const onDown = (e: PointerEvent) => canvas.setPointerCapture(e.pointerId);
     const onMove = (e: PointerEvent) => {
-      if (!dragging) return;
+      if (!canvas.hasPointerCapture(e.pointerId)) return;
       look.current.yaw = MathUtils.clamp(look.current.yaw + e.movementX * LOOK_SPEED, -MAX_YAW, MAX_YAW);
       look.current.pitch = MathUtils.clamp(look.current.pitch + e.movementY * LOOK_SPEED, -MAX_PITCH, MAX_PITCH);
+      invalidate();
     };
     canvas.addEventListener('pointerdown', onDown);
-    window.addEventListener('pointerup', onUp);
-    window.addEventListener('pointermove', onMove);
+    canvas.addEventListener('pointermove', onMove);
     return () => {
       canvas.removeEventListener('pointerdown', onDown);
-      window.removeEventListener('pointerup', onUp);
-      window.removeEventListener('pointermove', onMove);
+      canvas.removeEventListener('pointermove', onMove);
     };
-  }, [gl]);
+  }, [gl, invalidate]);
+
+  useEffect(() => {
+    invalidate();
+  }, [returning, invalidate]);
 
   useFrame((_, delta) => {
-    const step = prefersReducedMotion() ? 1 : delta / TRAVEL_SECONDS;
+    const step = reducedMotion.matches ? 1 : Math.min(delta, MAX_FRAME_SECONDS) / TRAVEL_SECONDS;
     travel.current = MathUtils.clamp(travel.current + (returning ? -step : step), 0, 1);
     const eased = MathUtils.smootherstep(travel.current, 0, 1);
 
@@ -60,7 +58,8 @@ const CameraRig = ({ returning, onProject, onSeatedAtScreen }: CameraRigProps) =
     camera.updateMatrixWorld();
     onProject(projectScreen(camera, size.width, size.height));
 
-    if (returning && travel.current === 0) onSeatedAtScreen();
+    if (travel.current !== (returning ? 0 : 1)) invalidate();
+    else if (returning) onSeatedAtScreen();
   });
 
   return null;
