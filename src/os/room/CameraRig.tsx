@@ -38,11 +38,13 @@ const CameraRig = ({ returning, onProject, onSeatedAtScreen }: CameraRigProps) =
     };
     canvas.addEventListener('pointerdown', onDown);
     canvas.addEventListener('pointermove', onMove);
+    canvas.addEventListener('webglcontextlost', onSeatedAtScreen);
     return () => {
       canvas.removeEventListener('pointerdown', onDown);
       canvas.removeEventListener('pointermove', onMove);
+      canvas.removeEventListener('webglcontextlost', onSeatedAtScreen);
     };
-  }, [gl, invalidate]);
+  }, [gl, invalidate, onSeatedAtScreen]);
 
   useEffect(() => {
     invalidate();

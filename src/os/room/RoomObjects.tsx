@@ -29,8 +29,16 @@ export const Pickable = ({ id, onPick, onPoint, children }: PickHandlers & { id:
   </group>
 );
 
-export const Box = ({ at, size, color, glow }: { at: Triple; size: Triple; color: string; glow?: string }) => (
-  <mesh position={at}>
+interface BoxProps {
+  at: Triple;
+  size: Triple;
+  color: string;
+  glow?: string;
+  rotation?: Triple;
+}
+
+export const Box = ({ at, size, color, glow, rotation }: BoxProps) => (
+  <mesh position={at} rotation={rotation}>
     <boxGeometry args={size} />
     <meshLambertMaterial color={color} emissive={glow ?? '#000000'} />
   </mesh>
@@ -65,14 +73,8 @@ export const Bike = () => (
     <Wheel at={[0, WHEEL_RADIUS, -0.52]} />
     <Wheel at={[0, WHEEL_RADIUS, 0.52]} />
     <Box at={[0, 0.62, 0.02]} size={[0.03, 0.03, 0.62]} color="#01fbfb" />
-    <mesh position={[0, 0.48, -0.2]} rotation={[0.72, 0, 0]}>
-      <boxGeometry args={[0.03, 0.03, 0.62]} />
-      <meshLambertMaterial color="#01fbfb" />
-    </mesh>
-    <mesh position={[0, 0.48, 0.3]} rotation={[-0.9, 0, 0]}>
-      <boxGeometry args={[0.03, 0.03, 0.56]} />
-      <meshLambertMaterial color="#01fbfb" />
-    </mesh>
+    <Box at={[0, 0.48, -0.2]} size={[0.03, 0.03, 0.62]} color="#01fbfb" rotation={[0.72, 0, 0]} />
+    <Box at={[0, 0.48, 0.3]} size={[0.03, 0.03, 0.56]} color="#01fbfb" rotation={[-0.9, 0, 0]} />
     <Box at={[0, 0.72, 0.32]} size={[0.03, 0.22, 0.03]} color="#cfc8b4" />
     <Box at={[0, 0.84, 0.3]} size={[0.07, 0.03, 0.2]} color="#17132a" />
     <Box at={[0, 0.78, -0.42]} size={[0.03, 0.34, 0.03]} color="#cfc8b4" />
