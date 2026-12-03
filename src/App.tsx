@@ -2,6 +2,7 @@ import './translation/i18n';
 import { GlobalOSStyle } from './os/GlobalOSStyle';
 import { OSProvider } from './os/osStore';
 import { DiscoveriesProvider } from './os/discoveries/DiscoveriesProvider';
+import { RoomStage } from './os/room/RoomStage';
 import { NarratorProvider } from './os/narrator/NarratorProvider';
 import { useIsMobile } from './os/useBreakpoint';
 import { BOTTOM_DEPTH, nestingDepth } from './os/nesting';
@@ -34,7 +35,9 @@ const App = () => {
         <DiscoveriesProvider>
           <OSProvider>
             <NarratorProvider>
-              <Desktop />
+              <RoomStage>
+                <Desktop />
+              </RoomStage>
             </NarratorProvider>
           </OSProvider>
         </DiscoveriesProvider>

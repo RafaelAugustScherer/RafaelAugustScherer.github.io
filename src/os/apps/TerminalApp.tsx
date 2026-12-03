@@ -8,6 +8,7 @@ import type { FsNode } from '../types';
 import { useOS } from '../osContext';
 import { DISCOVERIES, useDiscoveries } from '../discoveries/discoveriesContext';
 import GIT_LOG from '../../data/gitLog';
+import { useRoom } from '../room/roomContext';
 
 const Screen = styled.div`
   height: 100%;
@@ -48,6 +49,7 @@ const TerminalApp = () => {
   const { t } = useTranslation();
   const { state, childrenOf, nodeById, createNode, deleteNode, wipe } = useOS();
   const { found, discover } = useDiscoveries();
+  const { stepAway } = useRoom();
   const user = state.user ?? 'guest';
 
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -180,6 +182,10 @@ const TerminalApp = () => {
     whoami: () => out(user),
     date: () => out(new Date().toString()),
     git: (arg) => gitCmd(arg),
+    exit: () => {
+      stepAway();
+      return out(t('os.terminal.exit'));
+    },
     sudo: () => err(t('os.terminal.sudo', { user })),
     neofetch: () => {
       discover('neofetch');

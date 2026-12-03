@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { MouseEvent } from 'react';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
-import { FilePlus2, FolderPlus, Pencil, SquareArrowOutUpRight, Trash2 } from 'lucide-react';
+import { FilePlus2, FolderPlus, Monitor, Pencil, SquareArrowOutUpRight, Trash2 } from 'lucide-react';
 import type { AppId, FsNode } from '../types';
 import { useOS } from '../osContext';
 import projectsData, { PROJECT_PREFIX } from '../../data/projects';
@@ -21,6 +22,7 @@ import WipedScreen from './WipedScreen';
 import { isWiped } from '../wipe';
 import Narrator from '../narrator/Narrator';
 import { useDiscoveries } from '../discoveries/discoveriesContext';
+import { useRoom } from '../room/roomContext';
 import ContextMenu from './ContextMenu';
 import type { MenuItem } from './ContextMenu';
 
@@ -104,6 +106,7 @@ const Desktop = () => {
   const [signInOpen, setSignInOpen] = useState(false);
   const [sketchActive, setSketchActive] = useState(false);
   const { discover } = useDiscoveries();
+  const { hud, stepAway } = useRoom();
 
   const onSketchActive = useCallback(
     (active: boolean) => {
@@ -178,6 +181,7 @@ const Desktop = () => {
       items: [
         { label: t('os.context.newFile'), icon: FilePlus2, onClick: () => makeNode('file') },
         { label: t('os.context.newFolder'), icon: FolderPlus, onClick: () => makeNode('dir') },
+        { label: t('os.context.stepAway'), icon: Monitor, onClick: stepAway },
       ],
     });
   };
@@ -204,7 +208,7 @@ const Desktop = () => {
 
       {state.screen === 'boot' && <BootScreen onDone={onBootDone} />}
       {state.screen === 'wiped' && <WipedScreen onRestored={startSession} />}
-      {state.screen !== 'boot' && <Narrator />}
+      {state.screen !== 'boot' && hud && createPortal(<Narrator />, hud)}
 
       {state.screen === 'desktop' && (
         <>

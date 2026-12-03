@@ -125,7 +125,8 @@
       "newFolder": "Nova Pasta",
       "open": "Abrir",
       "rename": "Renomear",
-      "delete": "Excluir"
+      "delete": "Excluir",
+      "stepAway": "Afastar-se da tela"
     },
     "sketchpad": {
       "title": "Sketchpad",
@@ -208,7 +209,8 @@
       "exists": "{{name}}: já existe",
       "motd": "Um portfólio disfarçado de sistema operacional. Digite 'help' para começar.",
       "gitUsage": "uso: git log",
-      "sudo": "{{user}} não está no arquivo sudoers. Este incidente será reportado."
+      "sudo": "{{user}} não está no arquivo sudoers. Este incidente será reportado.",
+      "exit": "Saindo da tela…"
     },
     "about": {
       "subtitle": "Engenheiro de Software @ Gupy",
@@ -239,6 +241,10 @@
     "bottom": {
       "title": "Fundo da pilha",
       "body": "Nada é renderizado abaixo deste ponto. Volte para cima."
+    },
+    "room": {
+      "hint": "Arraste para olhar em volta",
+      "sitDown": "Sentar de novo"
     }
   },
   "narrator": {
@@ -258,7 +264,8 @@
       "file": "Um arquivo novo. Cuidado: tudo o que você escreve nesta máquina é público.",
       "signIn": "Agora você tem um nome aqui. Quem digitar o mesmo nome vê os mesmos arquivos, então não guarde segredos neles.",
       "wipe": "Você apagou o meu portfólio. Inteiro. Eu já trabalhei clonando e restaurando máquinas, então é claro que eu guardo uma imagem. Aperte restaurar.",
-      "bottom": "Esse é o fundo. Dois portfólios de profundidade, e nada embaixo deste. Bom. Não nesta direção."
+      "bottom": "Esse é o fundo. Dois portfólios de profundidade, e nada embaixo deste. Bom. Não nesta direção.",
+      "room": "Surpresa. Era uma tela o tempo todo. Esta é a minha mesa. Arraste para olhar em volta, e clique na tela quando quiser sentar de novo."
     }
   },
   "discoveries": {
@@ -278,7 +285,8 @@
       "comeback": "Voltou em outro dia",
       "gitLog": "Leu o histórico de commits",
       "wipe": "Apagou o sistema operacional",
-      "bottom": "Chegou ao fundo da pilha"
+      "bottom": "Chegou ao fundo da pilha",
+      "room": "Saiu da frente da tela"
     }
   }
 }

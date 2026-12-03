@@ -72,6 +72,7 @@ const Corner = styled.div`
   display: flex;
   align-items: center;
   gap: 12px;
+  pointer-events: auto;
 `;
 
 const Button = styled.button<{ $mode: NarratorMode }>`

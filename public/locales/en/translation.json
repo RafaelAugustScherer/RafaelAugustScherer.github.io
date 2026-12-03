@@ -125,7 +125,8 @@
       "newFolder": "New Folder",
       "open": "Open",
       "rename": "Rename",
-      "delete": "Delete"
+      "delete": "Delete",
+      "stepAway": "Step back from the screen"
     },
     "sketchpad": {
       "title": "Sketchpad",
@@ -208,7 +209,8 @@
       "exists": "{{name}}: already exists",
       "motd": "A portfolio disguised as an operating system. Type 'help' to get started.",
       "gitUsage": "usage: git log",
-      "sudo": "{{user}} is not in the sudoers file. This incident will be reported."
+      "sudo": "{{user}} is not in the sudoers file. This incident will be reported.",
+      "exit": "Leaving the screen…"
     },
     "about": {
       "subtitle": "Software Engineer @ Gupy",
@@ -239,6 +241,10 @@
     "bottom": {
       "title": "Bottom of the stack",
       "body": "Nothing renders below this point. Go back up."
+    },
+    "room": {
+      "hint": "Drag to look around",
+      "sitDown": "Sit back down"
     }
   },
   "narrator": {
@@ -258,7 +264,8 @@
       "file": "A new file. Careful: everything you write on this machine is public.",
       "signIn": "Now you have a name here. Anyone who types the same name sees the same files, so do not keep secrets in them.",
       "wipe": "You deleted my portfolio. All of it. I used to clone and restore machines for a living, so of course I keep an image. Press restore.",
-      "bottom": "That is the bottom. Two portfolios deep, and nothing under this one. Well. Not in this direction."
+      "bottom": "That is the bottom. Two portfolios deep, and nothing under this one. Well. Not in this direction.",
+      "room": "Surprise. It was a screen the whole time. This is my desk. Drag to look around, and click the screen when you want to sit back down."
     }
   },
   "discoveries": {
@@ -278,7 +285,8 @@
       "comeback": "Came back another day",
       "gitLog": "Read the commit history",
       "wipe": "Deleted the operating system",
-      "bottom": "Reached the bottom of the stack"
+      "bottom": "Reached the bottom of the stack",
+      "room": "Stepped away from the screen"
     }
   }
 }
