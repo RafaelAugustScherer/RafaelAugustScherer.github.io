@@ -14,6 +14,10 @@ export const REACTION_LINES = [
   'deck',
   'bike',
   'window',
+  'tower',
+  'bios',
+  'dos',
+  'noOs',
 ] as const;
 
 export type LineId =

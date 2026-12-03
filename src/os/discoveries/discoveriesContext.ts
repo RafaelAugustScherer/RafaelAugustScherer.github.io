@@ -19,6 +19,10 @@ export const DISCOVERIES = [
   'deck',
   'bike',
   'window',
+  'tower',
+  'bios',
+  'dos',
+  'noOs',
 ] as const;
 
 export type DiscoveryId = (typeof DISCOVERIES)[number];

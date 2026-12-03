@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { DESK_TOP } from './layout';
 
-export type RoomObjectId = 'pipBoy' | 'deck' | 'bike' | 'window';
+export type RoomObjectId = 'pipBoy' | 'deck' | 'bike' | 'window' | 'tower';
 export type PickableId = 'screen' | RoomObjectId;
 
 type Triple = [number, number, number];

@@ -11,6 +11,7 @@ import { APPS } from './registry';
 import { clearUser, loadUser, saveUser } from './storage';
 import { OSContext } from './osContext';
 import { rememberWipe } from './wipe';
+import { forgetBoot } from './boot';
 import { useDiscoveries } from './discoveries/discoveriesContext';
 import type { OSContextValue } from './osContext';
 
@@ -278,6 +279,10 @@ export const OSProvider = ({ children }: { children: ReactNode }) => {
         dispatch({ type: 'SET_SCREEN', screen: 'wiped' });
       },
       signIn,
+      reboot: () => {
+        forgetBoot();
+        dispatch({ type: 'LOGOUT' });
+      },
       signOut: () => dispatch({ type: 'LOGOUT' }),
       open: (appId, props, title, bounds) => dispatch({ type: 'OPEN', appId, props, title, bounds }),
       openBrowser: (url) => dispatch({ type: 'OPEN', appId: 'browser', props: { url } }),

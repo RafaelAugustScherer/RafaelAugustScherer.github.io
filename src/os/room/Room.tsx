@@ -90,9 +90,11 @@ const Room = (pick: PickHandlers) => {
       <Box at={[0.36, DESK_TOP + 0.014, -1.27]} size={[0.06, 0.028, 0.1]} color="#cfc8b4" />
       <Box at={[0.72, DESK_TOP + 0.05, -1.4]} size={[0.08, 0.1, 0.08]} color="#ff00ea" />
 
-      <Box at={[0.66, 0.24, -1.6]} size={[0.2, 0.46, 0.46]} color="#cfc8b4" />
-      <Box at={[0.66, 0.4, -1.366]} size={[0.012, 0.012, 0.004]} color="#92e42e" glow="#92e42e" />
-      <Box at={[0.66, 0.3, -1.366]} size={[0.14, 0.03, 0.004]} color="#8a8474" />
+      <Pickable id="tower" {...pick}>
+        <Box at={[0.66, 0.24, -1.6]} size={[0.2, 0.46, 0.46]} color="#cfc8b4" />
+        <Box at={[0.66, 0.4, -1.366]} size={[0.012, 0.012, 0.004]} color="#92e42e" glow="#92e42e" />
+        <Box at={[0.66, 0.3, -1.366]} size={[0.14, 0.03, 0.004]} color="#8a8474" />
+      </Pickable>
 
       <Pickable id="window" {...pick}>
         <Box at={[-2, 1.5, -0.5]} size={[0.06, 1.14, 1.54]} color="#17132a" />

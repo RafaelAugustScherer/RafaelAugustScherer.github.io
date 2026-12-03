@@ -89,7 +89,8 @@
         "CARREGANDO <span class=\"em\">Rafael Scherer</span> ..."
       ],
       "skip": "Pular",
-      "aria": "Iniciando o portfólio"
+      "aria": "Iniciando o portfólio",
+      "setup": "Pressione <span class=\"em\">DEL</span> para entrar no SETUP"
     },
     "welcome": {
       "eyebrow": "~/bem-vindo",
@@ -245,6 +246,42 @@
     "room": {
       "hint": "Arraste para olhar em volta",
       "sitDown": "Sentar de novo"
+    },
+    "bios": {
+      "title": "Utilitário de Setup do RAS/OS",
+      "year": "Ano do sistema",
+      "records": "Registros no disco",
+      "boots": "Inicia em",
+      "eras": {
+        "os": "RAS/OS, o desktop de onde você veio",
+        "dos": "RAS-DOS, somente modo texto",
+        "none": "Nada. Nenhum sistema estava instalado ainda"
+      },
+      "change": "↑ ↓  Mudar o ano",
+      "save": "F10  Salvar e reiniciar",
+      "exit": "Esc  Sair sem salvar",
+      "earlier": "Ano anterior",
+      "later": "Ano seguinte"
+    },
+    "dos": {
+      "banner": "RAS-DOS {{year}}",
+      "hint": "Digite HELP para ver os comandos. Digite EXIT para voltar a {{year}}.",
+      "help": [
+        "DIR      lista os arquivos deste disco",
+        "TYPE     mostra um arquivo, como em TYPE KUNDEN.TXT",
+        "VER      mostra a versão do sistema",
+        "CLS      limpa a tela",
+        "SETUP    abre o utilitário de setup",
+        "EXIT     volta para o presente"
+      ],
+      "badCommand": "Comando ou nome de arquivo inválido",
+      "fileNotFound": "Arquivo não encontrado",
+      "dirTotal": "{{count}} arquivo(s)"
+    },
+    "noOs": {
+      "title": "Nenhum sistema operacional encontrado.",
+      "body": "Nada estava instalado em {{year}}.",
+      "action": "Pressione qualquer tecla para entrar no SETUP."
     }
   },
   "narrator": {
@@ -269,7 +306,11 @@
       "pipBoy": "Esse é o meu Pip-Boy. Bom, um timer fantasiado de Pip-Boy. Quando chega a zero, ele detona. Vai lá, coloquei na tela para você.",
       "deck": "Meu deck de Commander. Eu queria saber o quão forte ele era de verdade, então escrevi um motor de regras em Rust para jogar com ele alguns milhares de vezes. Está na tela agora.",
       "bike": "A bike. Alguns bugs só se resolvem a uns dez quilômetros do teclado.",
-      "window": "Sim, esse é o papel de parede. Nunca foi um papel de parede. É só o que está lá fora."
+      "window": "Sim, esse é o papel de parede. Nunca foi um papel de parede. É só o que está lá fora.",
+      "tower": "O botão de reset. Preste atenção desta vez.",
+      "bios": "Ah, você apertou Delete. Quase ninguém faz isso. É aqui que mora o relógio. Volte o ano e veja o que eu rodava naquela época.",
+      "dos": "Antes do portfólio, antes da web, era só isso que eu tinha. Texto em uma tela preta e muita curiosidade. Digite help.",
+      "noOs": "Não tem nada aqui. Eu ainda não tinha escrito uma linha sequer. Volte para o setup e escolha um ano mais recente."
     }
   },
   "discoveries": {
@@ -294,7 +335,11 @@
       "pipBoy": "Pegou o Pip-Boy",
       "deck": "Embaralhou o deck de Commander",
       "bike": "Encontrou a bike",
-      "window": "Olhou pela janela"
+      "window": "Olhou pela janela",
+      "tower": "Apertou o botão de reset",
+      "bios": "Entrou na BIOS",
+      "dos": "Iniciou um ano antigo",
+      "noOs": "Voltou longe demais"
     }
   }
 }

@@ -47,7 +47,7 @@ const commonPrefix = (items: string[]): string =>
 
 const TerminalApp = () => {
   const { t } = useTranslation();
-  const { state, childrenOf, nodeById, createNode, deleteNode, wipe } = useOS();
+  const { state, childrenOf, nodeById, createNode, deleteNode, wipe, reboot } = useOS();
   const { found, discover } = useDiscoveries();
   const { stepAway } = useRoom();
   const user = state.user ?? 'guest';
@@ -187,6 +187,10 @@ const TerminalApp = () => {
       return out(t('os.terminal.exit'));
     },
     sudo: () => err(t('os.terminal.sudo', { user })),
+    reboot: () => {
+      reboot();
+      return [];
+    },
     neofetch: () => {
       discover('neofetch');
       return neofetchCmd();

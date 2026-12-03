@@ -18,7 +18,11 @@ import Dock from './Dock';
 import BootScreen from './BootScreen';
 import LoginScreen from './LoginScreen';
 import WipedScreen from './WipedScreen';
+import BiosScreen from './BiosScreen';
+import DosScreen from './DosScreen';
+import NoOsScreen from './NoOsScreen';
 import { isWiped } from '../wipe';
+import { THIS_YEAR, eraOf, readYear, rememberYear } from '../era';
 import { useDiscoveries } from '../discoveries/discoveriesContext';
 import { useRoom } from '../room/roomContext';
 import ContextMenu from './ContextMenu';
@@ -122,8 +126,18 @@ const Desktop = () => {
   };
 
   const onBootDone = () => {
-    if (isWiped()) setScreen('wiped');
+    const era = eraOf(readYear());
+    if (era === 'none') setScreen('noOs');
+    else if (era === 'dos') setScreen('dos');
+    else if (isWiped()) setScreen('wiped');
     else startSession();
+  };
+
+  const openSetup = () => setScreen('bios');
+  const bootAgain = () => setScreen('boot');
+  const bootThisYear = () => {
+    rememberYear(THIS_YEAR);
+    setScreen('boot');
   };
 
   useEffect(() => {
@@ -204,7 +218,10 @@ const Desktop = () => {
     <Screen>
       <Wallpaper />
 
-      {state.screen === 'boot' && <BootScreen onDone={onBootDone} />}
+      {state.screen === 'boot' && <BootScreen onDone={onBootDone} onSetup={openSetup} />}
+      {state.screen === 'bios' && <BiosScreen onExit={bootAgain} />}
+      {state.screen === 'dos' && <DosScreen onExit={bootThisYear} onSetup={openSetup} />}
+      {state.screen === 'noOs' && <NoOsScreen onSetup={openSetup} />}
       {state.screen === 'wiped' && <WipedScreen onRestored={startSession} />}
 
       {state.screen === 'desktop' && (

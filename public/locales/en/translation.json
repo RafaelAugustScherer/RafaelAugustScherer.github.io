@@ -89,7 +89,8 @@
         "LOADING <span class=\"em\">Rafael Scherer</span> ..."
       ],
       "skip": "Skip",
-      "aria": "Starting the portfolio"
+      "aria": "Starting the portfolio",
+      "setup": "Press <span class=\"em\">DEL</span> to enter SETUP"
     },
     "welcome": {
       "eyebrow": "~/welcome",
@@ -245,6 +246,42 @@
     "room": {
       "hint": "Drag to look around",
       "sitDown": "Sit back down"
+    },
+    "bios": {
+      "title": "RAS/OS Setup Utility",
+      "year": "System year",
+      "records": "Records on disk",
+      "boots": "Boots into",
+      "eras": {
+        "os": "RAS/OS, the desktop you just left",
+        "dos": "RAS-DOS, text mode only",
+        "none": "Nothing. No system was installed yet"
+      },
+      "change": "↑ ↓  Change year",
+      "save": "F10  Save and restart",
+      "exit": "Esc  Exit without saving",
+      "earlier": "Earlier year",
+      "later": "Later year"
+    },
+    "dos": {
+      "banner": "RAS-DOS {{year}}",
+      "hint": "Type HELP for the commands. Type EXIT to return to {{year}}.",
+      "help": [
+        "DIR      list the files on this disk",
+        "TYPE     print a file, as in TYPE KUNDEN.TXT",
+        "VER      show the system version",
+        "CLS      clear the screen",
+        "SETUP    open the setup utility",
+        "EXIT     return to the present"
+      ],
+      "badCommand": "Bad command or file name",
+      "fileNotFound": "File not found",
+      "dirTotal": "{{count}} file(s)"
+    },
+    "noOs": {
+      "title": "No operating system found.",
+      "body": "Nothing was installed in {{year}}.",
+      "action": "Press any key to enter SETUP."
     }
   },
   "narrator": {
@@ -269,7 +306,11 @@
       "pipBoy": "That is my Pip-Boy. Well, a timer dressed as one. When it hits zero, it detonates. Go on, I put it on the screen for you.",
       "deck": "My Commander deck. I wanted to know how strong it really was, so I wrote a rules engine in Rust to play it a few thousand times. It is on the screen now.",
       "bike": "The bike. Some bugs only get solved about ten kilometers away from the keyboard.",
-      "window": "Yes, that is the wallpaper. It was never a wallpaper. It is just what is outside."
+      "window": "Yes, that is the wallpaper. It was never a wallpaper. It is just what is outside.",
+      "tower": "The reset button. Watch closely this time.",
+      "bios": "Ah, you pressed Delete. Almost nobody does. This is where the clock lives. Turn the year back and see what I was running then.",
+      "dos": "Before the portfolio, before the web, this was all I had. Text on a black screen and a lot of curiosity. Type help.",
+      "noOs": "There is nothing here. I had not written a single line yet. Go back to setup and pick a later year."
     }
   },
   "discoveries": {
@@ -294,7 +335,11 @@
       "pipBoy": "Picked up the Pip-Boy",
       "deck": "Shuffled the Commander deck",
       "bike": "Found the bike",
-      "window": "Looked out the window"
+      "window": "Looked out the window",
+      "tower": "Pressed the reset button",
+      "bios": "Entered the BIOS",
+      "dos": "Booted an older year",
+      "noOs": "Went back too far"
     }
   }
 }

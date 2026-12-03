@@ -64,12 +64,13 @@ const RoomBar = styled.div`
 export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNode }) => {
   const { t } = useTranslation();
   const { discover } = useDiscoveries();
-  const { open } = useOS();
+  const { open, reboot } = useOS();
   const [view, setView] = useState<RoomView>('screen');
   const lens = useRef<HTMLDivElement>(null);
   const cameraLayer = useRef<HTMLDivElement>(null);
   const screenLayer = useRef<HTMLDivElement>(null);
   const projected = useRef(false);
+  const onceSeated = useRef<(() => void) | null>(null);
 
   const stepAway = useCallback(() => {
     setView('room');
@@ -80,6 +81,8 @@ export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNo
     projected.current = false;
     setView('screen');
     [lens, cameraLayer, screenLayer].forEach((layer) => layer.current?.removeAttribute('style'));
+    onceSeated.current?.();
+    onceSeated.current = null;
   }, []);
 
   const sitDown = useCallback(() => {
@@ -105,8 +108,12 @@ export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNo
       discover(id);
       if (id === 'pipBoy') showProject('timer');
       if (id === 'deck') showProject('commander-playtester');
+      if (id === 'tower') {
+        onceSeated.current = reboot;
+        sitDown();
+      }
     },
-    [discover, sitDown, showProject]
+    [discover, sitDown, showProject, reboot]
   );
 
   const project = useCallback((projection: ScreenProjection) => {
