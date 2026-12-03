@@ -282,6 +282,9 @@
       "title": "Nenhum sistema operacional encontrado.",
       "body": "Nada estava instalado em {{year}}.",
       "action": "Pressione qualquer tecla para entrar no SETUP."
+    },
+    "mobile": {
+      "pocket": "Edição de bolso. O sistema completo, e tudo o que está escondido nele, precisa de uma tela maior."
     }
   },
   "narrator": {

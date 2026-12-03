@@ -282,6 +282,9 @@
       "title": "No operating system found.",
       "body": "Nothing was installed in {{year}}.",
       "action": "Press any key to enter SETUP."
+    },
+    "mobile": {
+      "pocket": "Pocket edition. The full system, and everything hidden in it, needs a bigger screen."
     }
   },
   "narrator": {

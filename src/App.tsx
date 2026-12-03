@@ -5,6 +5,7 @@ import { DiscoveriesProvider } from './os/discoveries/DiscoveriesProvider';
 import { RoomStage } from './os/room/RoomStage';
 import { NarratorProvider } from './os/narrator/NarratorProvider';
 import Narrator from './os/narrator/Narrator';
+import DiscoveryToast from './os/discoveries/DiscoveryToast';
 import { useIsMobile } from './os/useBreakpoint';
 import { BOTTOM_DEPTH, nestingDepth } from './os/nesting';
 import Bottom from './os/components/Bottom';
@@ -36,7 +37,14 @@ const App = () => {
         <DiscoveriesProvider>
           <OSProvider>
             <NarratorProvider>
-              <RoomStage hud={<Narrator />}>
+              <RoomStage
+                hud={
+                  <>
+                    <Narrator />
+                    <DiscoveryToast />
+                  </>
+                }
+              >
                 <Desktop />
               </RoomStage>
             </NarratorProvider>
