@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useDiscoveries } from '../discoveries/discoveriesContext';
 import { readYear } from '../era';
 
-const Screen = styled.button`
+const Screen = styled.div`
   position: absolute;
   inset: 0;
   z-index: 10;
@@ -17,8 +17,11 @@ const Screen = styled.button`
   font-family: var(--mono);
   font-size: 14px;
   line-height: 1.6;
-  text-align: left;
   color: #c8c8c8;
+  button {
+    font: inherit;
+    color: #fff;
+  }
 `;
 
 const NoOsScreen = ({ onSetup }: { onSetup: () => void }) => {
@@ -30,15 +33,21 @@ const NoOsScreen = ({ onSetup }: { onSetup: () => void }) => {
   }, [discover]);
 
   useEffect(() => {
-    window.addEventListener('keydown', onSetup);
-    return () => window.removeEventListener('keydown', onSetup);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+      onSetup();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, [onSetup]);
 
   return (
-    <Screen onClick={onSetup}>
+    <Screen>
       <span>{t('os.noOs.title')}</span>
       <span>{t('os.noOs.body', { year: readYear() })}</span>
-      <span>{t('os.noOs.action')}</span>
+      <button onClick={onSetup} autoFocus>
+        {t('os.noOs.action')}
+      </button>
     </Screen>
   );
 };

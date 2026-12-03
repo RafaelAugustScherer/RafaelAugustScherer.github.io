@@ -5,7 +5,7 @@ const FIRST_PORTFOLIO_YEAR = 2022;
 
 export type Era = 'os' | 'dos' | 'none';
 
-export const THIS_YEAR = new Date().getFullYear();
+export const THIS_YEAR = Math.max(new Date().getFullYear(), FIRST_PORTFOLIO_YEAR);
 export const EARLIEST_YEAR = 2010;
 
 const records = [...academicExperience, ...professionalExperience]
@@ -30,7 +30,8 @@ export const readYear = (): number => {
 
 export const rememberYear = (year: number) => {
   try {
-    localStorage.setItem(YEAR_KEY, String(year));
+    if (year === THIS_YEAR) localStorage.removeItem(YEAR_KEY);
+    else localStorage.setItem(YEAR_KEY, String(year));
   } catch {
     // ignore: private mode / storage disabled
   }

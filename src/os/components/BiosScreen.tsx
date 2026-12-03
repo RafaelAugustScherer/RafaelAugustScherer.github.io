@@ -97,7 +97,7 @@ const BiosScreen = ({ onExit }: { onExit: () => void }) => {
       <Fields>
         <dt>{t('os.bios.year')}</dt>
         <dd>
-          <button onClick={earlier} aria-label={t('os.bios.earlier')}>
+          <button onClick={earlier} aria-label={t('os.bios.earlier')} autoFocus>
             ◄
           </button>
           <span aria-live="polite"> {year} </span>

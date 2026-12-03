@@ -97,7 +97,7 @@ const DosScreen = ({ onExit, onSetup }: DosScreenProps) => {
 
   return (
     <Screen onClick={() => input.current?.focus()}>
-      <pre>
+      <pre role="log">
         {[t('os.dos.banner', { year }), t('os.dos.hint', { year: THIS_YEAR }), '', ...lines].join('\n')}
       </pre>
       <form onSubmit={submit}>

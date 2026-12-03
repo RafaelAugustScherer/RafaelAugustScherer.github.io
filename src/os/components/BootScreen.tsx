@@ -81,10 +81,17 @@ const Cursor = styled.span`
   animation: ${blink} 1s step-end infinite;
 `;
 
-const Setup = styled(Line)`
+const Setup = styled.button`
   position: absolute;
   left: clamp(20px, 6vw, 68px);
   bottom: clamp(16px, 4vw, 40px);
+  font-family: var(--mono);
+  font-size: clamp(11.5px, 1.7vw, 13.5px);
+  letter-spacing: 0.02em;
+  color: var(--text-dim);
+  .em {
+    color: var(--text);
+  }
 `;
 
 const Skip = styled.button`
@@ -127,7 +134,7 @@ const BootScreen = ({ onDone, onSetup }: BootScreenProps) => {
 
   useEffect(() => {
     if (reduced || seen) {
-      const id = window.setTimeout(finish, 360);
+      const id = window.setTimeout(finish, HOLD_MS);
       return () => window.clearTimeout(id);
     }
     const timers: number[] = [];
@@ -140,7 +147,7 @@ const BootScreen = ({ onDone, onSetup }: BootScreenProps) => {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Delete') onSetup();
+      if (e.key === 'Delete' || e.key === 'Backspace') onSetup();
       else finish();
     };
     window.addEventListener('keydown', onKey);
@@ -156,7 +163,13 @@ const BootScreen = ({ onDone, onSetup }: BootScreenProps) => {
         <Line key={i} dangerouslySetInnerHTML={{ __html: line }} />
       ))}
       {shown >= lines.length && <Cursor aria-hidden />}
-      <Setup dangerouslySetInnerHTML={{ __html: t('os.boot.setup') }} />
+      <Setup
+        onClick={(e) => {
+          e.stopPropagation();
+          onSetup();
+        }}
+        dangerouslySetInnerHTML={{ __html: t('os.boot.setup') }}
+      />
       <Skip
         onClick={(e) => {
           e.stopPropagation();

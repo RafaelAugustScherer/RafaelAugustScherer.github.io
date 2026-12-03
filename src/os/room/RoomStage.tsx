@@ -70,7 +70,7 @@ export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNo
   const cameraLayer = useRef<HTMLDivElement>(null);
   const screenLayer = useRef<HTMLDivElement>(null);
   const projected = useRef(false);
-  const onceSeated = useRef<(() => void) | null>(null);
+  const rebootOnceSeated = useRef(false);
 
   const stepAway = useCallback(() => {
     setView('room');
@@ -81,9 +81,14 @@ export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNo
     projected.current = false;
     setView('screen');
     [lens, cameraLayer, screenLayer].forEach((layer) => layer.current?.removeAttribute('style'));
-    onceSeated.current?.();
-    onceSeated.current = null;
+    rebootOnceSeated.current = false;
   }, []);
+
+  const onSeatedAtScreen = useCallback(() => {
+    const rebooting = rebootOnceSeated.current;
+    backAtScreen();
+    if (rebooting) reboot();
+  }, [backAtScreen, reboot]);
 
   const sitDown = useCallback(() => {
     if (projected.current) setView((now) => (now === 'room' ? 'returning' : now));
@@ -101,6 +106,7 @@ export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNo
 
   const pick = useCallback(
     (id: PickableId) => {
+      if (view !== 'room') return;
       if (id === 'screen') {
         sitDown();
         return;
@@ -109,11 +115,11 @@ export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNo
       if (id === 'pipBoy') showProject('timer');
       if (id === 'deck') showProject('commander-playtester');
       if (id === 'tower') {
-        onceSeated.current = reboot;
+        rebootOnceSeated.current = true;
         sitDown();
       }
     },
-    [discover, sitDown, showProject, reboot]
+    [view, discover, sitDown, showProject]
   );
 
   const project = useCallback((projection: ScreenProjection) => {
@@ -136,7 +142,7 @@ export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNo
               returning={view === 'returning'}
               onProject={project}
               onPick={pick}
-              onSeatedAtScreen={backAtScreen}
+              onSeatedAtScreen={onSeatedAtScreen}
             />
           </Suspense>
         </RoomBoundary>
