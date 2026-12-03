@@ -39,6 +39,11 @@ const foundAtStart = (): DiscoveryId[] => {
   return cameBackAnotherDay() && !found.includes('comeback') ? [...found, 'comeback'] : found;
 };
 
+const withStored = (found: DiscoveryId[]): DiscoveryId[] => {
+  const missing = readFound().filter((id) => !found.includes(id));
+  return missing.length ? [...found, ...missing] : found;
+};
+
 export const DiscoveriesProvider = ({ children }: { children: ReactNode }) => {
   const [found, setFound] = useState(foundAtStart);
 
@@ -47,9 +52,14 @@ export const DiscoveriesProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   useEffect(() => {
-    const foundInOtherFrames = readFound().filter((id) => !found.includes(id));
-    writeFound([...found, ...foundInOtherFrames]);
+    writeFound(withStored(found));
   }, [found]);
+
+  useEffect(() => {
+    const syncFromOtherFrames = () => setFound(withStored);
+    window.addEventListener('storage', syncFromOtherFrames);
+    return () => window.removeEventListener('storage', syncFromOtherFrames);
+  }, []);
 
   const value = useMemo(() => ({ found, discover }), [found, discover]);
 

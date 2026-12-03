@@ -250,7 +250,6 @@
   "discoveries": {
     "title": "Discoveries",
     "count": "{{found}} of {{total}} discovered",
-    "unfound": "Not discovered yet",
     "rest": "The rest is still in here somewhere.",
     "names": {
       "narrator": "Gave the machine a voice",

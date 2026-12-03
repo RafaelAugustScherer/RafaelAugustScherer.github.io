@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NarratorContext } from './narratorContext';
 import type { LineId, NarratorMode, SpokenLine } from './narratorContext';
-import { rememberSaid, wasSaid } from './memory';
+import { heardIntroOnEarlierVisit, rememberSaid, wasSaid } from './memory';
 import { useDiscoveries } from '../discoveries/discoveriesContext';
 import { createVoice } from './voice';
 import type { Voice } from './voice';
@@ -76,7 +76,7 @@ export const NarratorProvider = ({ children }: { children: ReactNode }) => {
       return;
     }
     discover('narrator');
-    say(wasSaid('intro') ? 'returning' : 'intro');
+    say(heardIntroOnEarlierVisit ? 'returning' : 'intro');
   }, [mode, say, discover]);
 
   useEffect(

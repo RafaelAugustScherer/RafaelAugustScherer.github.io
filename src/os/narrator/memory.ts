@@ -11,14 +11,16 @@ const readSaid = (): LineId[] => {
   }
 };
 
-const said = new Set<LineId>(readSaid());
+const saidThisVisit = new Set<LineId>();
 
-export const wasSaid = (id: LineId): boolean => said.has(id);
+export const heardIntroOnEarlierVisit = readSaid().includes('intro');
+
+export const wasSaid = (id: LineId): boolean => saidThisVisit.has(id) || readSaid().includes(id);
 
 export const rememberSaid = (id: LineId) => {
-  said.add(id);
+  saidThisVisit.add(id);
   try {
-    localStorage.setItem(SAID_KEY, JSON.stringify([...said]));
+    localStorage.setItem(SAID_KEY, JSON.stringify([...new Set([...readSaid(), ...saidThisVisit])]));
   } catch {
     // ignore: private mode / storage disabled
   }

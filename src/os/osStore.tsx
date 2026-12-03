@@ -299,7 +299,7 @@ export const OSProvider = ({ children }: { children: ReactNode }) => {
           createdAt: Date.now(),
         };
         dispatch({ type: 'FS_ADD', node });
-        discover('file');
+        if (type === 'file') discover('file');
         return node;
       },
       renameNode: (id, name) => {

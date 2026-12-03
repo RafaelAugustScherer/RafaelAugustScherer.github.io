@@ -250,7 +250,6 @@
   "discoveries": {
     "title": "Descobertas",
     "count": "{{found}} de {{total}} descobertas",
-    "unfound": "Ainda não descoberto",
     "rest": "O resto ainda está aqui dentro, em algum lugar.",
     "names": {
       "narrator": "Deu voz à máquina",

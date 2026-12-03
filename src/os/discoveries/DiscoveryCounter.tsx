@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import styled, { keyframes } from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import { DISCOVERIES, useDiscoveries } from './discoveriesContext';
@@ -78,15 +78,19 @@ const DiscoveryCounter = () => {
   const { t } = useTranslation();
   const { found } = useDiscoveries();
   const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const panelId = useId();
 
   useEffect(() => {
     if (!open) return;
-    const close = () => setOpen(false);
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
-    window.addEventListener('pointerdown', close);
+    const onPointerDown = (e: PointerEvent) => {
+      if (!wrap.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('keydown', onKey);
     return () => {
-      window.removeEventListener('pointerdown', close);
+      window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('keydown', onKey);
     };
   }, [open]);
@@ -94,9 +98,10 @@ const DiscoveryCounter = () => {
   const count = t('discoveries.count', { found: found.length, total: DISCOVERIES.length });
 
   return (
-    <Wrap onPointerDown={(e) => e.stopPropagation()}>
+    <Wrap ref={wrap}>
       <Chip
         aria-expanded={open}
+        aria-controls={panelId}
         aria-label={`${t('discoveries.title')}: ${count}`}
         title={t('discoveries.title')}
         onClick={() => setOpen(!open)}
@@ -104,14 +109,14 @@ const DiscoveryCounter = () => {
         ◆ <span key={found.length}>{found.length}/{DISCOVERIES.length}</span>
       </Chip>
       {open && (
-        <Panel>
+        <Panel id={panelId}>
           <h2>{t('discoveries.title')}</h2>
           <ul>
             {DISCOVERIES.map((id, index) =>
               found.includes(id) ? (
                 <li key={id}>▸ {t(`discoveries.names.${id}`)}</li>
               ) : (
-                <li key={id} className="unfound" aria-label={t('discoveries.unfound')}>
+                <li key={id} className="unfound" aria-hidden>
                   {redactedBar(index)}
                 </li>
               )

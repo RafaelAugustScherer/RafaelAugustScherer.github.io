@@ -134,17 +134,18 @@ const TerminalApp = () => {
     }),
   ];
 
-  const foundWithNeofetch = found.includes('neofetch') ? found.length : found.length + 1;
-
-  const neofetchCmd = (): OutLine[] => [
-    { kind: 'out', text: `${user}@portfolio` },
-    { kind: 'out', text: 'os .....  web desktop' },
-    { kind: 'out', text: 'host ...  GitHub Pages, static' },
-    { kind: 'out', text: 'store ..  Worker + Durable Object' },
-    { kind: 'out', text: 'shell ..  xterm.js' },
-    { kind: 'out', text: `found ..  ${t('discoveries.count', { found: foundWithNeofetch, total: DISCOVERIES.length })}` },
-    { kind: 'out', text: t('os.terminal.motd') },
-  ];
+  const neofetchCmd = (): OutLine[] => {
+    const foundCount = new Set([...found, 'neofetch']).size;
+    return [
+      { kind: 'out', text: `${user}@portfolio` },
+      { kind: 'out', text: 'os .....  web desktop' },
+      { kind: 'out', text: 'host ...  GitHub Pages, static' },
+      { kind: 'out', text: 'store ..  Worker + Durable Object' },
+      { kind: 'out', text: 'shell ..  xterm.js' },
+      { kind: 'out', text: `found ..  ${t('discoveries.count', { found: foundCount, total: DISCOVERIES.length })}` },
+      { kind: 'out', text: t('os.terminal.motd') },
+    ];
+  };
 
   const handlers: Record<string, (arg: string, args: string[], cmd: string) => OutLine[]> = {
     help: () => helpCmd(),
