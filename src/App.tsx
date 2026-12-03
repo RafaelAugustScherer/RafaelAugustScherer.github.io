@@ -12,7 +12,8 @@ import Bottom from './os/components/Bottom';
 import Desktop from './os/components/Desktop';
 import MobilePortfolio from './mobile/MobilePortfolio';
 
-const atBottom = nestingDepth() >= BOTTOM_DEPTH;
+const depth = nestingDepth();
+const atBottom = depth >= BOTTOM_DEPTH;
 
 const App = () => {
   const isMobile = useIsMobile();
@@ -41,7 +42,7 @@ const App = () => {
                 hud={
                   <>
                     <Narrator />
-                    <DiscoveryToast />
+                    {depth === 0 && <DiscoveryToast />}
                   </>
                 }
               >
