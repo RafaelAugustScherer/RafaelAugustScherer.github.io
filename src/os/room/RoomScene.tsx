@@ -5,6 +5,7 @@ import CameraRig from './CameraRig';
 import type { CameraRigProps } from './CameraRig';
 import Room from './Room';
 import { FOV } from './layout';
+import type { PickableId } from './RoomObjects';
 
 const PIXEL_RATIO = 0.4;
 
@@ -20,10 +21,10 @@ const Holder = styled.div<{ $pointing: boolean }>`
 `;
 
 interface RoomSceneProps extends CameraRigProps {
-  onScreenClick: () => void;
+  onPick: (id: PickableId) => void;
 }
 
-const RoomScene = ({ onScreenClick, ...rig }: RoomSceneProps) => {
+const RoomScene = ({ onPick, ...rig }: RoomSceneProps) => {
   const [pointing, setPointing] = useState(false);
 
   return (
@@ -35,7 +36,7 @@ const RoomScene = ({ onScreenClick, ...rig }: RoomSceneProps) => {
         camera={{ fov: FOV, near: 0.02, far: 30 }}
       >
         <CameraRig {...rig} />
-        <Room onScreenClick={onScreenClick} onPoint={setPointing} />
+        <Room onPick={onPick} onPoint={setPointing} />
       </Canvas>
     </Holder>
   );

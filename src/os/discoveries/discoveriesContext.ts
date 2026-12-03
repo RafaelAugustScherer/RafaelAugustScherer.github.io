@@ -15,6 +15,10 @@ export const DISCOVERIES = [
   'wipe',
   'bottom',
   'room',
+  'pipBoy',
+  'deck',
+  'bike',
+  'window',
 ] as const;
 
 export type DiscoveryId = (typeof DISCOVERIES)[number];

@@ -29,13 +29,12 @@ export const useNarratorGuide = () => {
     });
     const justOpened = [...nowOnScreen].find((line) => !onScreen.current.has(line));
     onScreen.current = nowOnScreen;
-    if (mode !== 'off' && justOpened) sayOnce(justOpened);
-  }, [state.windows, mode, sayOnce]);
 
-  useEffect(() => {
     const justFound = found.find((id) => !knownFound.current.includes(id));
     knownFound.current = found;
     const reaction = REACTION_LINES.find((line) => line === justFound);
-    if (mode !== 'off' && reaction) sayOnce(reaction);
-  }, [found, mode, sayOnce]);
+
+    const line = reaction ?? justOpened;
+    if (mode !== 'off' && line) sayOnce(line);
+  }, [state.windows, found, mode, sayOnce]);
 };

@@ -3,9 +3,12 @@ import type { ReactNode } from 'react';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import { useDiscoveries } from '../discoveries/discoveriesContext';
+import { useOS } from '../osContext';
+import { PROJECT_PREFIX, projectById } from '../../data/projects';
 import { RoomContext } from './roomContext';
 import { RoomBoundary } from './RoomBoundary';
 import type { ScreenProjection } from './cssProjection';
+import type { PickableId } from './RoomObjects';
 
 const RoomScene = lazy(() => import('./RoomScene'));
 
@@ -61,6 +64,7 @@ const RoomBar = styled.div`
 export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNode }) => {
   const { t } = useTranslation();
   const { discover } = useDiscoveries();
+  const { open } = useOS();
   const [view, setView] = useState<RoomView>('screen');
   const lens = useRef<HTMLDivElement>(null);
   const cameraLayer = useRef<HTMLDivElement>(null);
@@ -83,6 +87,28 @@ export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNo
     else backAtScreen();
   }, [backAtScreen]);
 
+  const showProject = useCallback(
+    (projectId: string) => {
+      const shown = projectById(t, projectId);
+      if (shown) open('browser', { url: `${PROJECT_PREFIX}${shown.id}` }, shown.name);
+      sitDown();
+    },
+    [open, sitDown, t]
+  );
+
+  const pick = useCallback(
+    (id: PickableId) => {
+      if (id === 'screen') {
+        sitDown();
+        return;
+      }
+      discover(id);
+      if (id === 'pipBoy') showProject('timer');
+      if (id === 'deck') showProject('commander-playtester');
+    },
+    [discover, sitDown, showProject]
+  );
+
   const project = useCallback((projection: ScreenProjection) => {
     if (!lens.current || !cameraLayer.current || !screenLayer.current) return;
     projected.current = true;
@@ -102,7 +128,7 @@ export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNo
             <RoomScene
               returning={view === 'returning'}
               onProject={project}
-              onScreenClick={sitDown}
+              onPick={pick}
               onSeatedAtScreen={backAtScreen}
             />
           </Suspense>

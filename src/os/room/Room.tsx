@@ -2,18 +2,11 @@ import { useEffect, useMemo } from 'react';
 import { useThree } from '@react-three/fiber';
 import { CanvasTexture, NearestFilter } from 'three';
 import { DESK_TOP, SCREEN_CENTER, SCREEN_HEIGHT } from './layout';
-
-type Triple = [number, number, number];
+import { Bike, Box, CommanderDeck, Pickable, PipBoy } from './RoomObjects';
+import type { PickHandlers } from './RoomObjects';
 
 const BEZEL = 0.035;
 const MONITOR_DEPTH = 0.38;
-
-const Box = ({ at, size, color, glow }: { at: Triple; size: Triple; color: string; glow?: string }) => (
-  <mesh position={at}>
-    <boxGeometry args={size} />
-    <meshLambertMaterial color={color} emissive={glow ?? '#000000'} />
-  </mesh>
-);
 
 const paintSunset = (): HTMLCanvasElement => {
   const canvas = document.createElement('canvas');
@@ -48,12 +41,7 @@ const paintSunset = (): HTMLCanvasElement => {
   return canvas;
 };
 
-interface RoomProps {
-  onScreenClick: () => void;
-  onPoint: (pointing: boolean) => void;
-}
-
-const Room = ({ onScreenClick, onPoint }: RoomProps) => {
+const Room = (pick: PickHandlers) => {
   const { size } = useThree();
   const screenWidth = (SCREEN_HEIGHT * size.width) / size.height;
   const [screenX, screenY, screenZ] = SCREEN_CENTER.toArray();
@@ -91,17 +79,12 @@ const Room = ({ onScreenClick, onPoint }: RoomProps) => {
       />
       <Box at={[screenX, DESK_TOP + 0.09, screenZ - 0.2]} size={[0.12, 0.18, 0.12]} color="#a9a290" />
       <Box at={[screenX, DESK_TOP + 0.012, screenZ - 0.2]} size={[0.34, 0.024, 0.26]} color="#a9a290" />
-      <mesh
-        position={[screenX, screenY, screenZ - 0.002]}
-        onClick={(e) => {
-          if (e.delta < 6) onScreenClick();
-        }}
-        onPointerOver={() => onPoint(true)}
-        onPointerOut={() => onPoint(false)}
-      >
-        <planeGeometry args={[screenWidth, SCREEN_HEIGHT]} />
-        <meshBasicMaterial color="#05040a" />
-      </mesh>
+      <Pickable id="screen" {...pick}>
+        <mesh position={[screenX, screenY, screenZ - 0.002]}>
+          <planeGeometry args={[screenWidth, SCREEN_HEIGHT]} />
+          <meshBasicMaterial color="#05040a" />
+        </mesh>
+      </Pickable>
 
       <Box at={[0, DESK_TOP + 0.012, -1.26]} size={[0.44, 0.024, 0.15]} color="#cfc8b4" />
       <Box at={[0.36, DESK_TOP + 0.014, -1.27]} size={[0.06, 0.028, 0.1]} color="#cfc8b4" />
@@ -111,13 +94,25 @@ const Room = ({ onScreenClick, onPoint }: RoomProps) => {
       <Box at={[0.66, 0.4, -1.366]} size={[0.012, 0.012, 0.004]} color="#92e42e" glow="#92e42e" />
       <Box at={[0.66, 0.3, -1.366]} size={[0.14, 0.03, 0.004]} color="#8a8474" />
 
-      <Box at={[-2, 1.5, -0.5]} size={[0.06, 1.14, 1.54]} color="#17132a" />
-      <mesh position={[-1.965, 1.5, -0.5]} rotation={[0, Math.PI / 2, 0]}>
-        <planeGeometry args={[1.4, 1]} />
-        <meshBasicMaterial map={sunset} />
-      </mesh>
-      <Box at={[-1.96, 1.5, -0.5]} size={[0.02, 1, 0.03]} color="#17132a" />
-      <Box at={[-1.96, 1.5, -0.5]} size={[0.02, 0.03, 1.4]} color="#17132a" />
+      <Pickable id="window" {...pick}>
+        <Box at={[-2, 1.5, -0.5]} size={[0.06, 1.14, 1.54]} color="#17132a" />
+        <mesh position={[-1.965, 1.5, -0.5]} rotation={[0, Math.PI / 2, 0]}>
+          <planeGeometry args={[1.4, 1]} />
+          <meshBasicMaterial map={sunset} />
+        </mesh>
+        <Box at={[-1.96, 1.5, -0.5]} size={[0.02, 1, 0.03]} color="#17132a" />
+        <Box at={[-1.96, 1.5, -0.5]} size={[0.02, 0.03, 1.4]} color="#17132a" />
+      </Pickable>
+
+      <Pickable id="pipBoy" {...pick}>
+        <PipBoy />
+      </Pickable>
+      <Pickable id="deck" {...pick}>
+        <CommanderDeck />
+      </Pickable>
+      <Pickable id="bike" {...pick}>
+        <Bike />
+      </Pickable>
     </>
   );
 };
