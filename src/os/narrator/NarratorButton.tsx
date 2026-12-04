@@ -50,6 +50,19 @@ const ARROW = [
   '...#.....',
 ];
 
+const QUESTION = [
+  '.#####.',
+  '##...##',
+  '##...##',
+  '....##.',
+  '...##..',
+  '..##...',
+  '..##...',
+  '.......',
+  '..##...',
+  '..##...',
+];
+
 const pixelPath = (rows: string[]) =>
   rows
     .flatMap((row, y) => [...row].map((cell, x) => (cell === '#' ? `M${x} ${y}h1v1h-1z` : '')))
@@ -58,10 +71,16 @@ const pixelPath = (rows: string[]) =>
 const MIC_PATH = pixelPath(MIC);
 const GAG_PATH = pixelPath(GAG);
 const ARROW_PATH = pixelPath(ARROW);
+const QUESTION_PATH = pixelPath(QUESTION);
 
-const nudge = keyframes`
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(-6px); }
+const breathe = keyframes`
+  0%, 100% { transform: scale(1); opacity: 0.72; }
+  50% { transform: scale(1.1); opacity: 1; }
+`;
+
+const glow = keyframes`
+  0%, 100% { box-shadow: 4px 4px 0 var(--ground-deep), 0 0 0 rgba(1, 251, 251, 0); }
+  50% { box-shadow: 4px 4px 0 var(--ground-deep), 0 0 22px rgba(1, 251, 251, 0.7); }
 `;
 
 const Corner = styled.div`
@@ -75,7 +94,7 @@ const Corner = styled.div`
   pointer-events: auto;
 `;
 
-const Button = styled.button<{ $mode: NarratorMode }>`
+const Button = styled.button<{ $mode: NarratorMode; $calling: boolean }>`
   display: grid;
   place-items: center;
   width: 52px;
@@ -83,7 +102,8 @@ const Button = styled.button<{ $mode: NarratorMode }>`
   background: var(--surface);
   border: 2px solid ${({ $mode }) => ($mode === 'on' ? 'var(--cyan)' : 'var(--line)')};
   box-shadow: 4px 4px 0 var(--ground-deep);
-  color: ${({ $mode }) => ($mode === 'on' ? 'var(--cyan)' : 'var(--text-dim)')};
+  color: ${({ $mode, $calling }) => ($mode === 'on' || $calling ? 'var(--cyan)' : 'var(--text-dim)')};
+  animation: ${({ $calling }) => ($calling ? glow : 'none')} 2.6s ease-in-out infinite;
   &:hover {
     color: var(--cyan);
     border-color: var(--cyan-dim);
@@ -101,22 +121,51 @@ const Button = styled.button<{ $mode: NarratorMode }>`
   }
 `;
 
+const Repeat = styled.button`
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  box-shadow: 3px 3px 0 var(--ground-deep);
+  color: var(--text-dim);
+  &:hover {
+    color: var(--cyan);
+    border-color: var(--cyan-dim);
+  }
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ground-deep);
+  }
+  svg {
+    width: 11px;
+    height: 16px;
+  }
+`;
+
 const Hint = styled.div`
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 17px;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--cyan);
   text-shadow: 0 0 10px rgba(1, 251, 251, 0.45);
   pointer-events: none;
   user-select: none;
-  animation: ${nudge} 1.1s steps(3) infinite;
+  transform-origin: left center;
+  animation: ${breathe} 2.6s ease-in-out infinite;
   svg {
-    width: 27px;
-    height: 21px;
+    width: 45px;
+    height: 35px;
+  }
+  span {
+    width: min-content;
+    line-height: 1.15;
   }
 `;
 
@@ -138,8 +187,9 @@ const rememberStarted = () => {
 
 const NarratorButton = () => {
   const { t } = useTranslation();
-  const { mode, toggle } = useNarrator();
+  const { mode, toggle, repeat } = useNarrator();
   const [showHint] = useState(() => !startedBefore());
+  const calling = mode === 'off' && showHint;
 
   const label = {
     off: t('narrator.start'),
@@ -154,18 +204,25 @@ const NarratorButton = () => {
 
   return (
     <Corner>
-      <Button $mode={mode} aria-label={label} title={label} onClick={onClick}>
+      <Button $mode={mode} $calling={calling} aria-label={label} title={label} onClick={onClick}>
         <svg viewBox="0 0 11 14" shapeRendering="crispEdges" aria-hidden>
           <path d={MIC_PATH} fill="currentColor" />
           {mode === 'muffled' && <path className="gag" d={GAG_PATH} fill="currentColor" />}
         </svg>
       </Button>
-      {mode === 'off' && showHint && (
+      {mode === 'on' && (
+        <Repeat aria-label={t('narrator.repeat')} title={t('narrator.repeat')} onClick={repeat}>
+          <svg viewBox="0 0 7 10" shapeRendering="crispEdges" aria-hidden>
+            <path d={QUESTION_PATH} fill="currentColor" />
+          </svg>
+        </Repeat>
+      )}
+      {calling && (
         <Hint aria-hidden>
           <svg viewBox="0 0 9 7" shapeRendering="crispEdges">
             <path d={ARROW_PATH} fill="currentColor" />
           </svg>
-          {t('narrator.start')}
+          <span>{t('narrator.start')}</span>
         </Hint>
       )}
     </Corner>

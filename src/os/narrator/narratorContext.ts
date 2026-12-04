@@ -20,14 +20,17 @@ export const REACTION_LINES = [
   'noOs',
 ] as const;
 
+export const RETURNING_LINES = ['returning', 'returning2', 'returning3'] as const;
+export const UNMUFFLED_LINES = ['unmuffled', 'unmuffled2', 'unmuffled3'] as const;
+
 export type LineId =
   | 'intro'
-  | 'returning'
   | 'about'
   | 'project'
   | 'terminal'
   | 'muffled'
-  | 'unmuffled'
+  | (typeof RETURNING_LINES)[number]
+  | (typeof UNMUFFLED_LINES)[number]
   | (typeof REACTION_LINES)[number];
 
 export interface SpokenLine {
@@ -40,6 +43,7 @@ export interface NarratorContextValue {
   mode: NarratorMode;
   spoken: SpokenLine | null;
   toggle: () => void;
+  repeat: () => void;
   sayOnce: (id: LineId) => void;
   silence: () => void;
 }

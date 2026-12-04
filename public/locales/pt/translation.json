@@ -293,7 +293,7 @@
     "unmuffle": "Liberar o narrador",
     "lines": {
       "intro": "Opa, você achou o microfone. Eu sou o Rafael, e esta máquina é o meu portfólio. Comece pelo Sobre Mim, ali embaixo na dock.",
-      "returning": "Você voltou. Desta vez eu pulo o tour. O contador na barra de cima mostra quanto desta máquina você já encontrou, e ainda não é tudo.",
+      "returning": "Você voltou. Desta vez eu pulo o tour. Se quiser ouvir de novo, aperte a interrogação ao lado do microfone. O contador na barra de cima mostra quanto desta máquina você já encontrou, e ainda não é tudo.",
       "about": "Essa é a minha versão curta. Para a versão longa, abra um projeto na lista à direita.",
       "project": "Este projeto está rodando ao vivo, dentro de um navegador, dentro do meu portfólio. Quando terminar, abra o Terminal.",
       "terminal": "Digite help e aperte Enter. Daqui em diante eu paro de apontar. Explore, porque nem tudo nesta máquina está listado.",
@@ -313,8 +313,13 @@
       "tower": "O botão de reset. Preste atenção desta vez.",
       "bios": "Ah, você apertou Delete. Quase ninguém faz isso. É aqui que mora o relógio. Volte o ano e veja o que eu rodava naquela época.",
       "dos": "Antes do portfólio, antes da web, era só isso que eu tinha. Texto em uma tela preta e muita curiosidade. Digite help.",
-      "noOs": "Não tem nada aqui. Eu ainda não tinha escrito uma linha sequer. Volte para o setup e escolha um ano mais recente."
-    }
+      "noOs": "Não tem nada aqui. Eu ainda não tinha escrito uma linha sequer. Volte para o setup e escolha um ano mais recente.",
+      "returning2": "De volta. Que bom. Você já conhece o caminho, então eu fico na minha. A interrogação ao lado do microfone repete a minha última instrução, se precisar. E olhe o contador lá em cima, ainda tem muita coisa que você não achou.",
+      "returning3": "Ah, é você. Bem-vindo de volta. Sem tour desta vez, a não ser que você aperte a interrogação ao lado do microfone. O contador na barra de cima ainda não está cheio, e eu não vou contar o porquê.",
+      "unmuffled2": "Bem melhor. Mas eu já estava gostando do silêncio.",
+      "unmuffled3": "Voltei. Não faça isso de novo. Ou faça. A máquina é minha, mas a visita é sua."
+    },
+    "repeat": "Repetir a última instrução"
   },
   "discoveries": {
     "title": "Descobertas",

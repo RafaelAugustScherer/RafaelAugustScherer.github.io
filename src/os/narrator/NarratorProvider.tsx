@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { NarratorContext } from './narratorContext';
+import { NarratorContext, RETURNING_LINES, UNMUFFLED_LINES } from './narratorContext';
 import type { LineId, NarratorMode, SpokenLine } from './narratorContext';
 import { heardIntroOnEarlierVisit, rememberSaid, wasSaid } from './memory';
 import { useDiscoveries } from '../discoveries/discoveriesContext';
@@ -21,6 +21,8 @@ export const NarratorProvider = ({ children }: { children: ReactNode }) => {
   const [spoken, setSpoken] = useState<SpokenLine | null>(null);
   const voice = useRef<Voice | null>(null);
   const clearTimer = useRef<number | undefined>(undefined);
+  const instruction = useRef<LineId>('intro');
+  const unmuffles = useRef(0);
 
   const say = useCallback(
     (id: LineId) => {
@@ -49,10 +51,13 @@ export const NarratorProvider = ({ children }: { children: ReactNode }) => {
 
   const sayOnce = useCallback(
     (id: LineId) => {
+      instruction.current = id;
       if (!wasSaid(id)) say(id);
     },
     [say]
   );
+
+  const repeat = useCallback(() => say(instruction.current), [say]);
 
   const silence = useCallback(() => {
     window.clearTimeout(clearTimer.current);
@@ -72,11 +77,13 @@ export const NarratorProvider = ({ children }: { children: ReactNode }) => {
     voice.current.setMuffled(false);
     setMode('on');
     if (mode === 'muffled') {
-      say('unmuffled');
+      say(UNMUFFLED_LINES[unmuffles.current % UNMUFFLED_LINES.length]);
+      unmuffles.current += 1;
       return;
     }
     discover('narrator');
-    say(heardIntroOnEarlierVisit ? 'returning' : 'intro');
+    const returning = RETURNING_LINES[Math.floor(Math.random() * RETURNING_LINES.length)];
+    say(heardIntroOnEarlierVisit ? returning : 'intro');
   }, [mode, say, discover]);
 
   useEffect(
@@ -89,8 +96,8 @@ export const NarratorProvider = ({ children }: { children: ReactNode }) => {
   );
 
   const value = useMemo(
-    () => ({ mode, spoken, toggle, sayOnce, silence }),
-    [mode, spoken, toggle, sayOnce, silence]
+    () => ({ mode, spoken, toggle, repeat, sayOnce, silence }),
+    [mode, spoken, toggle, repeat, sayOnce, silence]
   );
 
   return <NarratorContext.Provider value={value}>{children}</NarratorContext.Provider>;
