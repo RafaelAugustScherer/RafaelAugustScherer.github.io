@@ -19,7 +19,7 @@ const Bar = styled.div`
   left: 50%;
   bottom: 14px;
   transform: translateX(-50%);
-  z-index: 300;
+  z-index: 70;
   display: flex;
   align-items: flex-end;
   gap: 4px;
@@ -58,6 +58,33 @@ const Btn = styled.button<{ $open: boolean }>`
     height: 2px;
     background: ${({ $open }) => ($open ? 'var(--cyan)' : 'transparent')};
     box-shadow: ${({ $open }) => ($open ? '0 0 7px var(--cyan)' : 'none')};
+  }
+`;
+
+const Item = styled.div`
+  position: relative;
+  flex: none;
+`;
+
+const Name = styled.span`
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 30px);
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  ${Item}:hover &,
+  ${Item}:focus-within & {
+    opacity: 1;
   }
 `;
 
@@ -109,17 +136,19 @@ const Dock = () => {
     <Bar className="os-dock" ref={barRef} onPointerMove={onMove} onPointerLeave={onLeave}>
       {DOCK_APPS.map((appId) => {
         const Glyph = APPS[appId].icon;
+        const name = t(`os.apps.${appId}`);
         return (
-          <Btn
-            key={appId}
-            className="dock-btn"
-            $open={windowsFor(appId).length > 0}
-            title={t(`os.apps.${appId}`)}
-            aria-label={t(`os.apps.${appId}`)}
-            onClick={() => onClick(appId)}
-          >
-            <Glyph size={20} className="" />
-          </Btn>
+          <Item key={appId}>
+            <Btn
+              className="dock-btn"
+              $open={windowsFor(appId).length > 0}
+              aria-label={name}
+              onClick={() => onClick(appId)}
+            >
+              <Glyph size={20} className="" />
+            </Btn>
+            <Name aria-hidden>{name}</Name>
+          </Item>
         );
       })}
     </Bar>

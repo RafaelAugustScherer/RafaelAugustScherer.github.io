@@ -233,10 +233,10 @@ const Window = ({ win, active }: WindowProps) => {
       $active={active}
       $anim={anim}
       style={{
-        left: win.x,
-        top: win.y + BAR_H,
-        width: win.w,
-        height: win.h,
+        left: win.maximized ? 0 : win.x,
+        top: win.maximized ? 0 : win.y,
+        width: win.maximized ? '100%' : win.w,
+        height: win.maximized ? '100%' : win.h,
         zIndex: win.z,
         display: hidden ? 'none' : 'flex',
       }}
