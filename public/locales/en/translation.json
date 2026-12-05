@@ -371,6 +371,7 @@
       "bottom": "Reached the bottom of the stack",
       "room": "Stepped away from the screen",
       "pipBoy": "Picked up the Pip-Boy",
+      "detonation": "Let the Pip-Boy reach zero",
       "deck": "Shuffled the Commander deck",
       "bike": "Found the bike",
       "window": "Looked out the window",

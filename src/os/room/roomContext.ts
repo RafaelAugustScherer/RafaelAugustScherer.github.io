@@ -2,6 +2,7 @@ import { createContext, useContext } from 'react';
 
 export interface RoomContextValue {
   stepAway: (year: number) => void;
+  detonate: () => void;
 }
 
 export const RoomContext = createContext<RoomContextValue | undefined>(undefined);

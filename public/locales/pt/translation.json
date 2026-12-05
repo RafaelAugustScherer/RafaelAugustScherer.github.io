@@ -371,6 +371,7 @@
       "bottom": "Chegou ao fundo da pilha",
       "room": "Saiu da frente da tela",
       "pipBoy": "Pegou o Pip-Boy",
+      "detonation": "Deixou o Pip-Boy chegar a zero",
       "deck": "Embaralhou o deck de Commander",
       "bike": "Encontrou a bike",
       "window": "Olhou pela janela",

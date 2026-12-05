@@ -16,6 +16,7 @@ export const DISCOVERIES = [
   'bottom',
   'room',
   'pipBoy',
+  'detonation',
   'deck',
   'bike',
   'window',
