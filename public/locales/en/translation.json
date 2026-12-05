@@ -341,7 +341,13 @@
       "notes": "Trybe. Fifteen hundred hours of learning how to learn, one sticky note at a time.",
       "boxes": "MadeiraMadeira. Carriers, shipping, and Go services handling close to a million events a day. The boxes are a coincidence. Mostly.",
       "textbooks": "Computer Science, at Feevale. I went back to study what sits underneath everything I had been using.",
-      "laptop": "Gupy. The Admission product: everything between getting hired and actually starting. This laptop has seen a lot of TypeScript."
+      "laptop": "Gupy. The Admission product: everything between getting hired and actually starting. This laptop has seen a lot of TypeScript.",
+      "company": "You are not alone in here. Somebody else is on this machine right now. If you see a cursor that is not yours, wave.",
+      "othersWipe": "Someone else was here and deleted my whole portfolio. I restored it. Please do not take that as a suggestion.",
+      "othersSketch": "Another visitor has been drawing on my wallpaper. I am starting to think I should have locked it.",
+      "othersBottom": "Somebody else went two portfolios deep and hit the bottom. You are not the only curious one.",
+      "othersBios": "Another visitor turned the clock back to see what I used to run. Nobody respects the present anymore.",
+      "othersRoom": "Someone else found a way out of this screen. I am not going to tell you how."
     },
     "repeat": "Repeat the last instruction"
   },

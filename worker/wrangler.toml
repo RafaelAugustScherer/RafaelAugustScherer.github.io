@@ -9,3 +9,11 @@ class_name = "UserStore"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["UserStore"]
+
+[[durable_objects.bindings]]
+name = "LOBBY"
+class_name = "Lobby"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Lobby"]

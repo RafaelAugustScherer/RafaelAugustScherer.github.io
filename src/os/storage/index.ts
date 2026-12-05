@@ -1,6 +1,6 @@
 import type { FsNode, UserData } from '../types';
 
-const BASE = (import.meta.env.VITE_STORAGE_URL as string | undefined)?.replace(/\/$/, '');
+export const WORKER_URL = (import.meta.env.VITE_STORAGE_URL as string | undefined)?.replace(/\/$/, '');
 const cacheKey = (user: string) => `rasos:fs:${user}`;
 
 const readCache = (user: string): FsNode[] | null => {
@@ -23,9 +23,9 @@ const writeCache = (user: string, nodes: FsNode[]) => {
 };
 
 export const loadUser = async (user: string): Promise<FsNode[] | null> => {
-  if (BASE) {
+  if (WORKER_URL) {
     try {
-      const res = await fetch(`${BASE}/fs/${encodeURIComponent(user)}`);
+      const res = await fetch(`${WORKER_URL}/fs/${encodeURIComponent(user)}`);
       if (res.ok) {
         const data = (await res.json()) as UserData;
         const nodes = Array.isArray(data.nodes) ? data.nodes : [];
@@ -41,9 +41,9 @@ export const loadUser = async (user: string): Promise<FsNode[] | null> => {
 
 export const saveUser = async (user: string, nodes: FsNode[]): Promise<void> => {
   writeCache(user, nodes);
-  if (!BASE) return;
+  if (!WORKER_URL) return;
   try {
-    await fetch(`${BASE}/fs/${encodeURIComponent(user)}`, {
+    await fetch(`${WORKER_URL}/fs/${encodeURIComponent(user)}`, {
       method: 'PUT',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ version: 1, nodes } satisfies UserData),
@@ -61,4 +61,4 @@ export const clearUser = (user: string): void => {
   }
 };
 
-export const storageMode = (): 'worker' | 'local' => (BASE ? 'worker' : 'local');
+export const storageMode = (): 'worker' | 'local' => (WORKER_URL ? 'worker' : 'local');

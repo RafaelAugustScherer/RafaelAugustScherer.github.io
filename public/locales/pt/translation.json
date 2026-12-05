@@ -341,7 +341,13 @@
       "notes": "Trybe. Mil e quinhentas horas aprendendo a aprender, um post-it de cada vez.",
       "boxes": "MadeiraMadeira. Transportadoras, fretes e serviços em Go processando quase um milhão de eventos por dia. As caixas são coincidência. Quase.",
       "textbooks": "Ciência da Computação, na Feevale. Voltei a estudar o que existe por baixo de tudo que eu já usava.",
-      "laptop": "Gupy. O produto de Admissão: tudo que acontece entre ser contratado e começar de verdade. Este notebook já viu muito TypeScript."
+      "laptop": "Gupy. O produto de Admissão: tudo que acontece entre ser contratado e começar de verdade. Este notebook já viu muito TypeScript.",
+      "company": "Você não está sozinho aqui. Tem mais alguém nesta máquina agora. Se vir um cursor que não é o seu, dê um oi.",
+      "othersWipe": "Outra pessoa passou por aqui e apagou meu portfólio inteiro. Eu restaurei. Por favor, não encare isso como uma sugestão.",
+      "othersSketch": "Outro visitante andou desenhando no meu papel de parede. Estou começando a achar que devia ter trancado isso.",
+      "othersBottom": "Outra pessoa desceu dois portfólios e chegou ao fundo. Você não é o único curioso por aqui.",
+      "othersBios": "Outro visitante voltou o relógio para ver o que eu rodava antes. Ninguém mais respeita o presente.",
+      "othersRoom": "Outra pessoa achou uma saída desta tela. Não vou te contar como."
     },
     "repeat": "Repetir a última instrução"
   },
