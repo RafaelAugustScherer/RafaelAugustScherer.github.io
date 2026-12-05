@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import styled, { keyframes } from 'styled-components';
 import { useTranslation } from 'react-i18next';
+import { rememberBoot, wasBooted } from '../boot';
 
-const SESSION_KEY = 'ras-os-booted';
 const LINE_MS = 260;
 const HOLD_MS = 720;
 
@@ -81,6 +81,19 @@ const Cursor = styled.span`
   animation: ${blink} 1s step-end infinite;
 `;
 
+const Setup = styled.button`
+  position: absolute;
+  left: clamp(20px, 6vw, 68px);
+  bottom: clamp(16px, 4vw, 40px);
+  font-family: var(--mono);
+  font-size: clamp(11.5px, 1.7vw, 13.5px);
+  letter-spacing: 0.02em;
+  color: var(--text-dim);
+  .em {
+    color: var(--text);
+  }
+`;
+
 const Skip = styled.button`
   position: absolute;
   right: clamp(16px, 4vw, 40px);
@@ -98,17 +111,16 @@ const Skip = styled.button`
   }
 `;
 
-const BootScreen = ({ onDone }: { onDone: () => void }) => {
+interface BootScreenProps {
+  onDone: () => void;
+  onSetup: () => void;
+}
+
+const BootScreen = ({ onDone, onSetup }: BootScreenProps) => {
   const { t } = useTranslation();
   const lines = t('os.boot.lines', { returnObjects: true }) as string[];
   const reduced = prefersReducedMotion();
-  const seen = (() => {
-    try {
-      return sessionStorage.getItem(SESSION_KEY) === '1';
-    } catch {
-      return false;
-    }
-  })();
+  const seen = wasBooted();
 
   const [shown, setShown] = useState(reduced || seen ? lines.length : 0);
   const done = useRef(false);
@@ -116,17 +128,13 @@ const BootScreen = ({ onDone }: { onDone: () => void }) => {
   const finish = useCallback(() => {
     if (done.current) return;
     done.current = true;
-    try {
-      sessionStorage.setItem(SESSION_KEY, '1');
-    } catch {
-      // ignore: private mode / storage disabled
-    }
+    rememberBoot();
     onDone();
   }, [onDone]);
 
   useEffect(() => {
     if (reduced || seen) {
-      const id = window.setTimeout(finish, 360);
+      const id = window.setTimeout(finish, HOLD_MS);
       return () => window.clearTimeout(id);
     }
     const timers: number[] = [];
@@ -138,10 +146,13 @@ const BootScreen = ({ onDone }: { onDone: () => void }) => {
   }, [finish, lines.length, reduced, seen]);
 
   useEffect(() => {
-    const onKey = () => finish();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Delete' || e.key === 'Backspace') onSetup();
+      else finish();
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [finish]);
+  }, [finish, onSetup]);
 
   const visible = lines.slice(0, shown);
 
@@ -152,6 +163,13 @@ const BootScreen = ({ onDone }: { onDone: () => void }) => {
         <Line key={i} dangerouslySetInnerHTML={{ __html: line }} />
       ))}
       {shown >= lines.length && <Cursor aria-hidden />}
+      <Setup
+        onClick={(e) => {
+          e.stopPropagation();
+          onSetup();
+        }}
+        dangerouslySetInnerHTML={{ __html: t('os.boot.setup') }}
+      />
       <Skip
         onClick={(e) => {
           e.stopPropagation();

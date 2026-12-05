@@ -1,0 +1,7 @@
+import { Vector3 } from 'three';
+
+export const FOV = 50;
+export const SCREEN_HEIGHT = 0.32;
+export const SCREEN_CENTER = new Vector3(0, 1.12, -1.5);
+export const SEAT = new Vector3(0, 1.28, -0.3);
+export const DESK_TOP = 0.76;

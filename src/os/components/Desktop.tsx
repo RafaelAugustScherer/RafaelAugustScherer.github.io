@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { MouseEvent } from 'react';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
-import { FilePlus2, FolderPlus, Pencil, SquareArrowOutUpRight, Trash2 } from 'lucide-react';
+import { FilePlus2, FolderPlus, Monitor, Pencil, SquareArrowOutUpRight, Trash2 } from 'lucide-react';
 import type { AppId, FsNode } from '../types';
 import { useOS } from '../osContext';
-import projectsData from '../../data/projects';
+import projectsData, { PROJECT_PREFIX } from '../../data/projects';
 import type { Project } from '../../data/projects';
 import Wallpaper from './Wallpaper';
 import MenuBar from './MenuBar';
@@ -17,6 +17,14 @@ import Window from './Window';
 import Dock from './Dock';
 import BootScreen from './BootScreen';
 import LoginScreen from './LoginScreen';
+import WipedScreen from './WipedScreen';
+import BiosScreen from './BiosScreen';
+import DosScreen from './DosScreen';
+import NoOsScreen from './NoOsScreen';
+import { isWiped } from '../wipe';
+import { THIS_YEAR, eraOf, readYear, rememberYear } from '../era';
+import { useDiscoveries } from '../discoveries/discoveriesContext';
+import { useRoom } from '../room/roomContext';
 import ContextMenu from './ContextMenu';
 import type { MenuItem } from './ContextMenu';
 
@@ -93,18 +101,43 @@ interface MenuState {
 const Desktop = () => {
   const { t } = useTranslation();
   const os = useOS();
-  const { state, open, close, signIn, createNode, renameNode, deleteNode, nodeById, childrenOf } = os;
+  const { state, open, close, signIn, setScreen, createNode, renameNode, deleteNode, nodeById, childrenOf } = os;
   const [menu, setMenu] = useState<MenuState | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
   const [signInOpen, setSignInOpen] = useState(false);
   const [sketchActive, setSketchActive] = useState(false);
+  const { discover } = useDiscoveries();
+  const { stepAway } = useRoom();
+
+  const onSketchActive = useCallback(
+    (active: boolean) => {
+      setSketchActive(active);
+      if (active) discover('sketch');
+    },
+    [discover]
+  );
 
   const openWelcome = () => open('welcome', undefined, undefined, centerBounds(520, 470));
 
-  const onBootDone = () => {
+  const startSession = () => {
     void signIn('guest');
     openWelcome();
+  };
+
+  const onBootDone = () => {
+    const era = eraOf(readYear());
+    if (era === 'none') setScreen('noOs');
+    else if (era === 'dos') setScreen('dos');
+    else if (isWiped()) setScreen('wiped');
+    else startSession();
+  };
+
+  const openSetup = () => setScreen('bios');
+  const bootAgain = () => setScreen('boot');
+  const bootThisYear = () => {
+    rememberYear(THIS_YEAR);
+    setScreen('boot');
   };
 
   useEffect(() => {
@@ -124,7 +157,7 @@ const Desktop = () => {
   const topZ = Math.max(0, ...state.windows.filter((w) => !w.minimized).map((w) => w.z));
 
   const openProject = (project: Project) =>
-    open('browser', { url: `ras://project/${project.id}` }, project.name);
+    open('browser', { url: `${PROJECT_PREFIX}${project.id}` }, project.name);
 
   const beginRename = (node: FsNode) => {
     setDraft(node.name);
@@ -160,6 +193,7 @@ const Desktop = () => {
       items: [
         { label: t('os.context.newFile'), icon: FilePlus2, onClick: () => makeNode('file') },
         { label: t('os.context.newFolder'), icon: FolderPlus, onClick: () => makeNode('dir') },
+        { label: t('os.context.stepAway'), icon: Monitor, onClick: stepAway },
       ],
     });
   };
@@ -184,14 +218,18 @@ const Desktop = () => {
     <Screen>
       <Wallpaper />
 
-      {state.screen === 'boot' && <BootScreen onDone={onBootDone} />}
+      {state.screen === 'boot' && <BootScreen onDone={onBootDone} onSetup={openSetup} />}
+      {state.screen === 'bios' && <BiosScreen onExit={bootAgain} />}
+      {state.screen === 'dos' && <DosScreen onExit={bootThisYear} onSetup={openSetup} />}
+      {state.screen === 'noOs' && <NoOsScreen onSetup={openSetup} />}
+      {state.screen === 'wiped' && <WipedScreen onRestored={startSession} />}
 
       {state.screen === 'desktop' && (
         <>
           <MenuBar onSignIn={() => setSignInOpen(true)} />
           <Surface className="os-surface" onContextMenu={onSurfaceContext}>
             <CursorTrail paused={sketchActive} />
-            <Sketchpad onActiveChange={setSketchActive} />
+            <Sketchpad onActiveChange={onSketchActive} />
             <Identity aria-hidden>
               <div className="name">Rafael Augusto Scherer</div>
               <div className="role">{t('os.about.subtitle')}</div>

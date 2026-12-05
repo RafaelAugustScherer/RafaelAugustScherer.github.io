@@ -89,7 +89,8 @@
         "CARREGANDO <span class=\"em\">Rafael Scherer</span> ..."
       ],
       "skip": "Pular",
-      "aria": "Iniciando o portfólio"
+      "aria": "Iniciando o portfólio",
+      "setup": "Pressione <span class=\"em\">DEL</span> para entrar no SETUP"
     },
     "welcome": {
       "eyebrow": "~/bem-vindo",
@@ -125,7 +126,8 @@
       "newFolder": "Nova Pasta",
       "open": "Abrir",
       "rename": "Renomear",
-      "delete": "Excluir"
+      "delete": "Excluir",
+      "stepAway": "Afastar-se da tela"
     },
     "sketchpad": {
       "title": "Sketchpad",
@@ -206,7 +208,10 @@
       "isDir": "{{name}}: é um diretório",
       "missingOperand": "{{cmd}}: operando ausente",
       "exists": "{{name}}: já existe",
-      "motd": "Um portfólio disfarçado de sistema operacional. Digite 'help' para começar."
+      "motd": "Um portfólio disfarçado de sistema operacional. Digite 'help' para começar.",
+      "gitUsage": "uso: git log",
+      "sudo": "{{user}} não está no arquivo sudoers. Este incidente será reportado.",
+      "exit": "Saindo da tela…"
     },
     "about": {
       "subtitle": "Engenheiro de Software @ Gupy",
@@ -227,6 +232,122 @@
     },
     "contact": {
       "location": "localização"
+    },
+    "wiped": {
+      "title": "Nenhum sistema operacional encontrado",
+      "body": "O RAS/OS foi removido desta máquina pelo último visitante. Foi você. Seus arquivos não foram tocados.",
+      "restore": "Restaurar do backup",
+      "restoring": "Restaurando a imagem do RAS/OS…"
+    },
+    "bottom": {
+      "title": "Fundo da pilha",
+      "body": "Nada é renderizado abaixo deste ponto. Volte para cima."
+    },
+    "room": {
+      "hint": "Arraste para olhar em volta",
+      "sitDown": "Sentar de novo"
+    },
+    "bios": {
+      "title": "Utilitário de Setup do RAS/OS",
+      "year": "Ano do sistema",
+      "records": "Registros no disco",
+      "boots": "Inicia em",
+      "eras": {
+        "os": "RAS/OS, o desktop de onde você veio",
+        "dos": "RAS-DOS, somente modo texto",
+        "none": "Nada. Nenhum sistema estava instalado ainda"
+      },
+      "change": "↑ ↓  Mudar o ano",
+      "save": "F10  Salvar e reiniciar",
+      "exit": "Esc  Sair sem salvar",
+      "earlier": "Ano anterior",
+      "later": "Ano seguinte"
+    },
+    "dos": {
+      "banner": "RAS-DOS {{year}}",
+      "hint": "Digite HELP para ver os comandos. Digite EXIT para voltar a {{year}}.",
+      "help": [
+        "DIR      lista os arquivos deste disco",
+        "TYPE     mostra um arquivo, como em TYPE KUNDEN.TXT",
+        "VER      mostra a versão do sistema",
+        "CLS      limpa a tela",
+        "SETUP    abre o utilitário de setup",
+        "EXIT     volta para o presente"
+      ],
+      "badCommand": "Comando ou nome de arquivo inválido",
+      "fileNotFound": "Arquivo não encontrado",
+      "dirTotal": "{{count}} arquivo(s)"
+    },
+    "noOs": {
+      "title": "Nenhum sistema operacional encontrado.",
+      "body": "Nada estava instalado em {{year}}.",
+      "action": "Pressione qualquer tecla para entrar no SETUP."
+    },
+    "mobile": {
+      "pocket": "Edição de bolso. O sistema completo, e tudo o que está escondido nele, precisa de uma tela maior."
+    }
+  },
+  "narrator": {
+    "start": "Iniciar o narrador",
+    "muffle": "Abafar o narrador",
+    "unmuffle": "Liberar o narrador",
+    "lines": {
+      "intro": "Opa, você achou o microfone. Eu sou o Rafael, e esta máquina é o meu portfólio. Comece pelo Sobre Mim, ali embaixo na dock.",
+      "returning": "Você voltou. Desta vez eu pulo o tour. Se você se perder, a interrogação ao lado do microfone repete a minha última instrução. O contador na barra de cima mostra quanto desta máquina você já encontrou, e ainda não é tudo.",
+      "about": "Essa é a minha versão curta. Para a versão longa, abra um projeto na lista à direita.",
+      "project": "Este projeto está rodando ao vivo, dentro de um navegador, dentro do meu portfólio. Quando terminar, abra o Terminal.",
+      "terminal": "Digite help e aperte Enter. Daqui em diante eu paro de apontar. Explore, porque nem tudo nesta máquina está listado.",
+      "muffled": "Ei! Eu ainda consigo falar, sabia? Você só não me ouve direito.",
+      "unmuffled": "Obrigado. Então, onde a gente estava?",
+      "nested": "Meu portfólio, dentro de um navegador, dentro do meu portfólio. Vai em frente, veja até onde isso desce.",
+      "sketch": "Sim, dá para desenhar no meu papel de parede. Vou fingir que não vi.",
+      "file": "Um arquivo novo. Cuidado: tudo o que você escreve nesta máquina é público.",
+      "signIn": "Agora você tem um nome aqui. Quem digitar o mesmo nome vê os mesmos arquivos, então não guarde segredos neles.",
+      "wipe": "Você apagou o meu portfólio. Inteiro. Eu já trabalhei clonando e restaurando máquinas, então é claro que eu guardo uma imagem. Aperte restaurar.",
+      "bottom": "Esse é o fundo. Dois portfólios de profundidade, e nada embaixo deste. Bom. Não nesta direção.",
+      "room": "Surpresa. Era uma tela o tempo todo. Esta é a minha mesa. Arraste para olhar em volta. Algumas coisas aqui podem ser pegas. Clique na tela quando quiser sentar de novo.",
+      "pipBoy": "Esse é o meu Pip-Boy. Bom, um timer fantasiado de Pip-Boy. Quando chega a zero, ele detona. Vai lá, coloquei na tela para você.",
+      "deck": "Meu deck de Commander. Eu queria saber o quão forte ele era de verdade, então escrevi um motor de regras em Rust para jogar com ele alguns milhares de vezes. Está na tela agora.",
+      "bike": "A bike. Alguns bugs só se resolvem a uns dez quilômetros do teclado.",
+      "window": "Sim, esse é o papel de parede. Nunca foi um papel de parede. É só o que está lá fora.",
+      "tower": "O botão de reset. Preste atenção desta vez.",
+      "bios": "Ah, você apertou Delete. Quase ninguém faz isso. É aqui que mora o relógio. Volte o ano e veja o que eu rodava naquela época.",
+      "dos": "Antes do portfólio, antes da web, era só isso que eu tinha. Texto em uma tela preta e muita curiosidade. Digite help.",
+      "noOs": "Não tem nada aqui. Eu ainda não tinha escrito uma linha sequer. Volte para o setup e escolha um ano mais recente.",
+      "returning2": "De volta. Que bom. Você já conhece o caminho, então eu fico na minha. A interrogação ao lado do microfone repete a minha última instrução, se precisar. E olhe o contador lá em cima, ainda tem muita coisa que você não achou.",
+      "returning3": "Ah, é você. Bem-vindo de volta. Sem tour desta vez. Se você se perder, aperte a interrogação ao lado do microfone e eu repito a minha última instrução. O contador na barra de cima ainda não está cheio, e eu não vou contar o porquê.",
+      "unmuffled2": "Bem melhor. Mas eu já estava gostando do silêncio.",
+      "unmuffled3": "Voltei. Não faça isso de novo. Ou faça. A máquina é minha, mas a visita é sua."
+    },
+    "repeat": "Repetir a última instrução"
+  },
+  "discoveries": {
+    "title": "Descobertas",
+    "count": "{{found}} de {{total}} descobertas",
+    "rest": "O resto ainda está aqui dentro, em algum lugar.",
+    "names": {
+      "narrator": "Deu voz à máquina",
+      "muffle": "Abafou o narrador",
+      "neofetch": "Perguntou ao sistema quem ele é",
+      "sketch": "Desenhou no papel de parede",
+      "file": "Deixou um arquivo para trás",
+      "signIn": "Reivindicou um nome",
+      "music": "Colocou um som para tocar",
+      "nested": "Abriu o portfólio dentro dele mesmo",
+      "language": "Trocou de idioma",
+      "comeback": "Voltou em outro dia",
+      "gitLog": "Leu o histórico de commits",
+      "wipe": "Apagou o sistema operacional",
+      "bottom": "Chegou ao fundo da pilha",
+      "room": "Saiu da frente da tela",
+      "pipBoy": "Pegou o Pip-Boy",
+      "deck": "Embaralhou o deck de Commander",
+      "bike": "Encontrou a bike",
+      "window": "Olhou pela janela",
+      "tower": "Apertou o botão de reset",
+      "bios": "Entrou na BIOS",
+      "dos": "Iniciou um ano antigo",
+      "noOs": "Voltou longe demais"
     }
   }
 }

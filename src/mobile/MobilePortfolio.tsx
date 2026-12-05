@@ -77,6 +77,17 @@ const Main = styled.main`
   padding: 0 20px 64px;
 `;
 
+const PocketNote = styled.p`
+  margin: 0 0 26px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--text-dim);
+`;
+
 const Hero = styled.section`
   padding: 40px 0 30px;
   text-align: center;
@@ -358,6 +369,7 @@ const MobilePortfolio = () => {
             <a href={`mailto:${EMAIL}`}>Email</a>
           </HeroLinks>
         </Hero>
+        <PocketNote>{t('os.mobile.pocket')}</PocketNote>
 
         <RevealSection label="~/about.md">
           <Prose>

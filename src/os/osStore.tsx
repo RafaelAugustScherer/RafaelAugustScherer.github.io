@@ -10,6 +10,9 @@ import type { AppId, FsNode, Screen, WindowBounds, WindowInstance } from './type
 import { APPS } from './registry';
 import { clearUser, loadUser, saveUser } from './storage';
 import { OSContext } from './osContext';
+import { rememberWipe } from './wipe';
+import { forgetBoot } from './boot';
+import { useDiscoveries } from './discoveries/discoveriesContext';
 import type { OSContextValue } from './osContext';
 
 const uid = () => crypto.randomUUID();
@@ -224,6 +227,7 @@ const reducer = (state: State, action: Action): State => {
 
 export const OSProvider = ({ children }: { children: ReactNode }) => {
   const [state, dispatch] = useReducer(reducer, initialState);
+  const { discover } = useDiscoveries();
   const saveTimer = useRef<number | undefined>(undefined);
   const dirty = useRef(false);
 
@@ -235,7 +239,8 @@ export const OSProvider = ({ children }: { children: ReactNode }) => {
     }
     const loaded = await loadUser(user);
     dispatch({ type: 'LOGIN', user, nodes: loaded ?? seedNodes() });
-  }, []);
+    discover('signIn');
+  }, [discover]);
 
   useEffect(() => {
     if (!state.user || state.user === 'guest' || !dirty.current) return;
@@ -269,7 +274,15 @@ export const OSProvider = ({ children }: { children: ReactNode }) => {
     return {
       state,
       setScreen: (screen) => dispatch({ type: 'SET_SCREEN', screen }),
+      wipe: () => {
+        rememberWipe();
+        dispatch({ type: 'SET_SCREEN', screen: 'wiped' });
+      },
       signIn,
+      reboot: () => {
+        forgetBoot();
+        dispatch({ type: 'LOGOUT' });
+      },
       signOut: () => dispatch({ type: 'LOGOUT' }),
       open: (appId, props, title, bounds) => dispatch({ type: 'OPEN', appId, props, title, bounds }),
       openBrowser: (url) => dispatch({ type: 'OPEN', appId: 'browser', props: { url } }),
@@ -296,6 +309,7 @@ export const OSProvider = ({ children }: { children: ReactNode }) => {
           createdAt: Date.now(),
         };
         dispatch({ type: 'FS_ADD', node });
+        if (type === 'file') discover('file');
         return node;
       },
       renameNode: (id, name) => {
@@ -319,7 +333,7 @@ export const OSProvider = ({ children }: { children: ReactNode }) => {
           }),
       nodeById: (id) => state.nodes.find((n) => n.id === id),
     };
-  }, [state, signIn, uniqueName]);
+  }, [state, signIn, uniqueName, discover]);
 
   return <OSContext.Provider value={value}>{children}</OSContext.Provider>;
 };

@@ -6,6 +6,9 @@ import { FitAddon } from '@xterm/addon-fit';
 import '@xterm/xterm/css/xterm.css';
 import type { FsNode } from '../types';
 import { useOS } from '../osContext';
+import { DISCOVERIES, useDiscoveries } from '../discoveries/discoveriesContext';
+import GIT_LOG from '../../data/gitLog';
+import { useRoom } from '../room/roomContext';
 
 const Screen = styled.div`
   height: 100%;
@@ -28,6 +31,11 @@ const CYAN = '\x1b[38;2;1;251;251m';
 const MAGENTA = '\x1b[38;2;255;0;234m';
 const RESET = '\x1b[0m';
 
+const wipesSystem = (args: string[]): boolean => {
+  const flags = args.filter((a) => a.startsWith('-')).join('');
+  return /r/i.test(flags) && flags.includes('f') && args.some((a) => a === '/' || a === '/*');
+};
+
 const stripQuotes = (s: string): string => s.replace(/^["']|["']$/g, '');
 
 const commonPrefix = (items: string[]): string =>
@@ -39,7 +47,9 @@ const commonPrefix = (items: string[]): string =>
 
 const TerminalApp = () => {
   const { t } = useTranslation();
-  const { state, childrenOf, nodeById, createNode, deleteNode } = useOS();
+  const { state, childrenOf, nodeById, createNode, deleteNode, wipe, reboot } = useOS();
+  const { found, discover } = useDiscoveries();
+  const { stepAway } = useRoom();
   const user = state.user ?? 'guest';
 
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -116,7 +126,20 @@ const TerminalApp = () => {
     return [];
   };
 
-  const rmCmd = (arg: string): OutLine[] => {
+  const wipeCmd = (): OutLine[] => {
+    discover('wipe');
+    wipe();
+    return [];
+  };
+
+  const gitCmd = (arg: string): OutLine[] => {
+    if (arg !== 'log') return err(t('os.terminal.gitUsage'));
+    discover('gitLog');
+    return GIT_LOG.map((text) => ({ kind: 'out', text }));
+  };
+
+  const rmCmd = (arg: string, args: string[]): OutLine[] => {
+    if (wipesSystem(args)) return wipeCmd();
     if (!arg) return err(t('os.terminal.missingOperand', { cmd: 'rm' }));
     const node = childByName(cwdRef.current, arg);
     if (!node) return err(t('os.terminal.noSuchFile', { name: arg }));
@@ -132,14 +155,18 @@ const TerminalApp = () => {
     }),
   ];
 
-  const neofetchCmd = (): OutLine[] => [
-    { kind: 'out', text: `${user}@portfolio` },
-    { kind: 'out', text: 'os .....  web desktop' },
-    { kind: 'out', text: 'host ...  GitHub Pages, static' },
-    { kind: 'out', text: 'store ..  Worker + Durable Object' },
-    { kind: 'out', text: 'shell ..  xterm.js' },
-    { kind: 'out', text: t('os.terminal.motd') },
-  ];
+  const neofetchCmd = (): OutLine[] => {
+    const foundCount = new Set([...found, 'neofetch']).size;
+    return [
+      { kind: 'out', text: `${user}@portfolio` },
+      { kind: 'out', text: 'os .....  web desktop' },
+      { kind: 'out', text: 'host ...  GitHub Pages, static' },
+      { kind: 'out', text: 'store ..  Worker + Durable Object' },
+      { kind: 'out', text: 'shell ..  xterm.js' },
+      { kind: 'out', text: `found ..  ${t('discoveries.count', { found: foundCount, total: DISCOVERIES.length })}` },
+      { kind: 'out', text: t('os.terminal.motd') },
+    ];
+  };
 
   const handlers: Record<string, (arg: string, args: string[], cmd: string) => OutLine[]> = {
     help: () => helpCmd(),
@@ -149,12 +176,25 @@ const TerminalApp = () => {
     cat: (arg) => catCmd(arg),
     mkdir: (arg, _args, cmd) => makeCmd('dir', arg, cmd),
     touch: (arg, _args, cmd) => makeCmd('file', arg, cmd),
-    rm: (arg) => rmCmd(arg),
+    rm: (arg, args) => rmCmd(arg, args),
     echo: (_arg, args) => out(args.map(stripQuotes).join(' ')),
     clear: () => [],
     whoami: () => out(user),
     date: () => out(new Date().toString()),
-    neofetch: () => neofetchCmd(),
+    git: (arg) => gitCmd(arg),
+    exit: () => {
+      stepAway();
+      return out(t('os.terminal.exit'));
+    },
+    sudo: () => err(t('os.terminal.sudo', { user })),
+    reboot: () => {
+      reboot();
+      return [];
+    },
+    neofetch: () => {
+      discover('neofetch');
+      return neofetchCmd();
+    },
   };
 
   const run = (raw: string): OutLine[] => {

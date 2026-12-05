@@ -3,12 +3,12 @@ import styled from 'styled-components';
 import { ArrowLeft, ArrowRight, Compass, ExternalLink, Frown, Globe, Lock, RotateCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { WindowInstance } from '../types';
-import projectsData from '../../data/projects';
+import projectsData, { PROJECT_PREFIX } from '../../data/projects';
 import ProjectPage from './ProjectPage';
+import { useDiscoveries } from '../discoveries/discoveriesContext';
 
 const HOME = 'home';
 const LINKEDIN = 'https://www.linkedin.com/in/rafaelaugustscherer/';
-const PROJECT_PREFIX = 'ras://project/';
 const isProjectUrl = (url: string) => url.startsWith(PROJECT_PREFIX);
 const projectIdOf = (url: string) => url.slice(PROJECT_PREFIX.length);
 
@@ -217,6 +217,7 @@ const embedSrcOf = (url: string): string => {
 
 const EmbedView = ({ url, title, onHome }: { url: string; title: string; onHome: () => void }) => {
   const { t } = useTranslation();
+  const { discover } = useDiscoveries();
   const embedSrc = useMemo(() => embedSrcOf(url), [url]);
   const [status, setStatus] = useState<'loading' | 'ok' | 'blocked'>(() =>
     blocksEmbed(url) ? 'blocked' : 'loading'
@@ -230,6 +231,10 @@ const EmbedView = ({ url, title, onHome }: { url: string; title: string; onHome:
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (sameOrigin(url)) discover('nested');
+  }, [url, discover]);
 
   if (status === 'blocked') {
     return (

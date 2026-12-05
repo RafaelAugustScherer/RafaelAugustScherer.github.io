@@ -4,6 +4,8 @@ import { LogIn, Power } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { APPS } from '../registry';
 import { useOS } from '../osContext';
+import { useDiscoveries } from '../discoveries/discoveriesContext';
+import DiscoveryCounter from '../discoveries/DiscoveryCounter';
 
 const Bar = styled.div`
   position: absolute;
@@ -102,9 +104,16 @@ const useClock = () => {
 const MenuBar = ({ onSignIn }: { onSignIn: () => void }) => {
   const { state, signOut } = useOS();
   const { t, i18n } = useTranslation();
+  const { discover } = useDiscoveries();
   const isGuest = state.user === 'guest';
   const time = useClock();
   const lang = i18n.resolvedLanguage === 'pt' ? 'pt' : 'en';
+
+  const switchLanguage = (next: 'en' | 'pt') => {
+    if (next === lang) return;
+    void i18n.changeLanguage(next);
+    discover('language');
+  };
 
   const top = state.windows
     .filter((w) => !w.minimized)
@@ -117,11 +126,12 @@ const MenuBar = ({ onSignIn }: { onSignIn: () => void }) => {
     <Bar>
       <AppName>{appName}</AppName>
       <Right>
+        <DiscoveryCounter />
         <Lang>
-          <button aria-pressed={lang === 'en'} onClick={() => i18n.changeLanguage('en')}>
+          <button aria-pressed={lang === 'en'} onClick={() => switchLanguage('en')}>
             EN
           </button>
-          <button aria-pressed={lang === 'pt'} onClick={() => i18n.changeLanguage('pt')}>
+          <button aria-pressed={lang === 'pt'} onClick={() => switchLanguage('pt')}>
             PT
           </button>
         </Lang>

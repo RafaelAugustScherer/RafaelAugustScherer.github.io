@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { Pause, Play, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import playlist from '../../data/playlist';
+import { useDiscoveries } from '../discoveries/discoveriesContext';
 
 const Wrap = styled.div`
   display: flex;
@@ -157,6 +158,11 @@ const MusicApp = () => {
   const [duration, setDuration] = useState(0);
   const track = playlist[index];
   const startedRef = useRef(false);
+  const { discover } = useDiscoveries();
+
+  useEffect(() => {
+    if (playing) discover('music');
+  }, [playing, discover]);
 
   useEffect(() => {
     const el = audioRef.current;

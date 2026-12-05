@@ -89,7 +89,8 @@
         "LOADING <span class=\"em\">Rafael Scherer</span> ..."
       ],
       "skip": "Skip",
-      "aria": "Starting the portfolio"
+      "aria": "Starting the portfolio",
+      "setup": "Press <span class=\"em\">DEL</span> to enter SETUP"
     },
     "welcome": {
       "eyebrow": "~/welcome",
@@ -125,7 +126,8 @@
       "newFolder": "New Folder",
       "open": "Open",
       "rename": "Rename",
-      "delete": "Delete"
+      "delete": "Delete",
+      "stepAway": "Step back from the screen"
     },
     "sketchpad": {
       "title": "Sketchpad",
@@ -206,7 +208,10 @@
       "isDir": "{{name}}: is a directory",
       "missingOperand": "{{cmd}}: missing operand",
       "exists": "{{name}}: already exists",
-      "motd": "A portfolio disguised as an operating system. Type 'help' to get started."
+      "motd": "A portfolio disguised as an operating system. Type 'help' to get started.",
+      "gitUsage": "usage: git log",
+      "sudo": "{{user}} is not in the sudoers file. This incident will be reported.",
+      "exit": "Leaving the screen…"
     },
     "about": {
       "subtitle": "Software Engineer @ Gupy",
@@ -227,6 +232,122 @@
     },
     "contact": {
       "location": "location"
+    },
+    "wiped": {
+      "title": "No operating system found",
+      "body": "RAS/OS was removed from this machine by its last visitor. That was you. Your files were not touched.",
+      "restore": "Restore from backup",
+      "restoring": "Restoring RAS/OS image…"
+    },
+    "bottom": {
+      "title": "Bottom of the stack",
+      "body": "Nothing renders below this point. Go back up."
+    },
+    "room": {
+      "hint": "Drag to look around",
+      "sitDown": "Sit back down"
+    },
+    "bios": {
+      "title": "RAS/OS Setup Utility",
+      "year": "System year",
+      "records": "Records on disk",
+      "boots": "Boots into",
+      "eras": {
+        "os": "RAS/OS, the desktop you just left",
+        "dos": "RAS-DOS, text mode only",
+        "none": "Nothing. No system was installed yet"
+      },
+      "change": "↑ ↓  Change year",
+      "save": "F10  Save and restart",
+      "exit": "Esc  Exit without saving",
+      "earlier": "Earlier year",
+      "later": "Later year"
+    },
+    "dos": {
+      "banner": "RAS-DOS {{year}}",
+      "hint": "Type HELP for the commands. Type EXIT to return to {{year}}.",
+      "help": [
+        "DIR      list the files on this disk",
+        "TYPE     print a file, as in TYPE KUNDEN.TXT",
+        "VER      show the system version",
+        "CLS      clear the screen",
+        "SETUP    open the setup utility",
+        "EXIT     return to the present"
+      ],
+      "badCommand": "Bad command or file name",
+      "fileNotFound": "File not found",
+      "dirTotal": "{{count}} file(s)"
+    },
+    "noOs": {
+      "title": "No operating system found.",
+      "body": "Nothing was installed in {{year}}.",
+      "action": "Press any key to enter SETUP."
+    },
+    "mobile": {
+      "pocket": "Pocket edition. The full system, and everything hidden in it, needs a bigger screen."
+    }
+  },
+  "narrator": {
+    "start": "Start the narrator",
+    "muffle": "Muffle the narrator",
+    "unmuffle": "Unmuffle the narrator",
+    "lines": {
+      "intro": "Hey, you found the microphone. I'm Rafael, and this machine is my portfolio. Start with About Me, down in the dock.",
+      "returning": "You came back. I will skip the tour this time. If you get lost, the question mark next to the microphone repeats my last instruction. The counter in the top bar shows how much of this machine you have found, and it is not everything.",
+      "about": "That is the short version of me. For the longer one, open a project from the list on the right.",
+      "project": "This project is running live, inside a browser, inside my portfolio. When you are done here, open the Terminal.",
+      "terminal": "Type help and press Enter. From here I stop pointing. Look around, because not everything in this machine is listed.",
+      "muffled": "Hey! I can still talk, you know. You just can't hear me properly.",
+      "unmuffled": "Thank you. Now, where were we?",
+      "nested": "My portfolio, inside a browser, inside my portfolio. Go ahead, see how deep it goes.",
+      "sketch": "Yes, you can draw on my wallpaper. I will pretend I did not see that.",
+      "file": "A new file. Careful: everything you write on this machine is public.",
+      "signIn": "Now you have a name here. Anyone who types the same name sees the same files, so do not keep secrets in them.",
+      "wipe": "You deleted my portfolio. All of it. I used to clone and restore machines for a living, so of course I keep an image. Press restore.",
+      "bottom": "That is the bottom. Two portfolios deep, and nothing under this one. Well. Not in this direction.",
+      "room": "Surprise. It was a screen the whole time. This is my desk. Drag to look around. Some things in here can be picked up. Click the screen when you want to sit back down.",
+      "pipBoy": "That is my Pip-Boy. Well, a timer dressed as one. When it hits zero, it detonates. Go on, I put it on the screen for you.",
+      "deck": "My Commander deck. I wanted to know how strong it really was, so I wrote a rules engine in Rust to play it a few thousand times. It is on the screen now.",
+      "bike": "The bike. Some bugs only get solved about ten kilometers away from the keyboard.",
+      "window": "Yes, that is the wallpaper. It was never a wallpaper. It is just what is outside.",
+      "tower": "The reset button. Watch closely this time.",
+      "bios": "Ah, you pressed Delete. Almost nobody does. This is where the clock lives. Turn the year back and see what I was running then.",
+      "dos": "Before the portfolio, before the web, this was all I had. Text on a black screen and a lot of curiosity. Type help.",
+      "noOs": "There is nothing here. I had not written a single line yet. Go back to setup and pick a later year.",
+      "returning2": "Back again. Good. You already know the way around, so I will stay out of it. The question mark next to the microphone repeats my last instruction if you need it. And check the counter up top, there is still plenty you have not found.",
+      "returning3": "Oh, it is you. Welcome back. No tour this time. If you get lost, press the question mark next to the microphone and I will repeat my last instruction. The counter in the top bar is still not full, and I am not telling you why.",
+      "unmuffled2": "Much better. I was starting to like the quiet, though.",
+      "unmuffled3": "There I am. Do not do that again. Or do. It is my machine, but it is your visit."
+    },
+    "repeat": "Repeat the last instruction"
+  },
+  "discoveries": {
+    "title": "Discoveries",
+    "count": "{{found}} of {{total}} discovered",
+    "rest": "The rest is still in here somewhere.",
+    "names": {
+      "narrator": "Gave the machine a voice",
+      "muffle": "Muffled the narrator",
+      "neofetch": "Asked the system who it is",
+      "sketch": "Drew on the wallpaper",
+      "file": "Left a file behind",
+      "signIn": "Claimed a name",
+      "music": "Put a record on",
+      "nested": "Opened the portfolio inside itself",
+      "language": "Switched languages",
+      "comeback": "Came back another day",
+      "gitLog": "Read the commit history",
+      "wipe": "Deleted the operating system",
+      "bottom": "Reached the bottom of the stack",
+      "room": "Stepped away from the screen",
+      "pipBoy": "Picked up the Pip-Boy",
+      "deck": "Shuffled the Commander deck",
+      "bike": "Found the bike",
+      "window": "Looked out the window",
+      "tower": "Pressed the reset button",
+      "bios": "Entered the BIOS",
+      "dos": "Booted an older year",
+      "noOs": "Went back too far"
     }
   }
 }

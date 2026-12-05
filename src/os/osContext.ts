@@ -5,6 +5,8 @@ import type { State } from './osStore';
 export interface OSContextValue {
   state: State;
   setScreen: (screen: Screen) => void;
+  wipe: () => void;
+  reboot: () => void;
   signIn: (user: string) => Promise<void>;
   signOut: () => void;
   open: (appId: AppId, props?: Record<string, unknown>, title?: string, bounds?: WindowBounds) => void;
