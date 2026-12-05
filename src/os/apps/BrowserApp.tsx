@@ -1,22 +1,73 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import styled from 'styled-components';
-import { ArrowLeft, ArrowRight, Compass, ExternalLink, Frown, Globe, Lock, RotateCw } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Compass, ExternalLink, Frown, Globe, Lock, Plus, RotateCw, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { WindowInstance } from '../types';
 import projectsData, { PROJECT_PREFIX } from '../../data/projects';
 import ProjectPage from './ProjectPage';
+import { HOME, currentOf, startTabs, tabsReducer } from './browserTabs';
+import type { Tab } from './browserTabs';
 import { useDiscoveries } from '../discoveries/discoveriesContext';
 
-const HOME = 'home';
 const LINKEDIN = 'https://www.linkedin.com/in/rafaelaugustscherer/';
 const isProjectUrl = (url: string) => url.startsWith(PROJECT_PREFIX);
 const projectIdOf = (url: string) => url.slice(PROJECT_PREFIX.length);
+const projectUrlOf = (id: string) => `${PROJECT_PREFIX}${id}`;
 
 const Wrap = styled.div`
   display: flex;
   flex-direction: column;
   height: 100%;
   background: var(--surface);
+`;
+
+const TabStrip = styled.div`
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 5px 8px 0;
+  flex: none;
+  background: var(--surface-3);
+`;
+
+const TabItem = styled.div<{ $active: boolean }>`
+  display: flex;
+  align-items: center;
+  flex: 0 1 180px;
+  min-width: 0;
+  height: 26px;
+  padding-right: 3px;
+  border: 1px solid ${({ $active }) => ($active ? 'var(--line)' : 'transparent')};
+  border-bottom: none;
+  background: ${({ $active }) => ($active ? 'var(--surface-2)' : 'transparent')};
+  color: ${({ $active }) => ($active ? 'var(--text)' : 'var(--text-dim)')};
+  &:hover { color: var(--text); }
+`;
+
+const TabName = styled.button`
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px 0 10px;
+  font-family: var(--ui);
+  font-size: 12px;
+  color: inherit;
+  text-align: left;
+  svg { flex: none; }
+  span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+`;
+
+const TabBtn = styled.button`
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--text-faint);
+  &:hover { color: var(--cyan); background: var(--surface); }
 `;
 
 const Toolbar = styled.div`
@@ -70,6 +121,11 @@ const Screen = styled.div`
   position: relative;
   background: #fff;
   iframe { width: 100%; height: 100%; border: 0; display: block; }
+`;
+
+const Pane = styled.div`
+  position: absolute;
+  inset: 0;
 `;
 
 const Oops = styled.div`
@@ -198,9 +254,10 @@ const blocksEmbed = (url: string): boolean => {
   }
 };
 
-const sameOrigin = (url: string): boolean => {
+const isThisPortfolio = (url: string): boolean => {
   try {
-    return new URL(url).origin === window.location.origin;
+    const { origin, pathname } = new URL(url);
+    return origin === window.location.origin && pathname === import.meta.env.BASE_URL;
   } catch {
     return false;
   }
@@ -209,11 +266,18 @@ const sameOrigin = (url: string): boolean => {
 const nestToken = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 
 const embedSrcOf = (url: string): string => {
-  if (!sameOrigin(url)) return url;
+  if (!isThisPortfolio(url)) return url;
   const u = new URL(url);
   u.searchParams.set('__nest', nestToken());
   return u.toString();
 };
+
+const PageIcon = ({ url, size }: { url: string; size: number }) =>
+  url === HOME || isProjectUrl(url) ? (
+    <Globe size={size} color="var(--text-faint)" />
+  ) : (
+    <Lock size={size} color="var(--green)" />
+  );
 
 const EmbedView = ({ url, title, onHome }: { url: string; title: string; onHome: () => void }) => {
   const { t } = useTranslation();
@@ -233,7 +297,7 @@ const EmbedView = ({ url, title, onHome }: { url: string; title: string; onHome:
   }, []);
 
   useEffect(() => {
-    if (sameOrigin(url)) discover('nested');
+    if (isThisPortfolio(url)) discover('nested');
   }, [url, discover]);
 
   if (status === 'blocked') {
@@ -268,66 +332,105 @@ const EmbedView = ({ url, title, onHome }: { url: string; title: string; onHome:
 const BrowserApp = ({ win }: { win: WindowInstance }) => {
   const { t } = useTranslation();
   const projects = useMemo(() => projectsData(t), [t]);
-  const initial = normalize((win.props.url as string) ?? HOME);
-  const [history, setHistory] = useState<string[]>([initial]);
-  const [index, setIndex] = useState(0);
-  const [draft, setDraft] = useState(initial === HOME ? '' : initial);
-  const [reloadKey, setReloadKey] = useState(0);
+  const [{ tabs, activePosition }, dispatch] = useReducer(
+    tabsReducer,
+    normalize((win.props.url as string) ?? HOME),
+    startTabs
+  );
   const lastProp = useRef<string | undefined>(win.props.url as string | undefined);
 
-  const current = history[index];
-
-  const go = (rawUrl: string) => {
-    const url = normalize(rawUrl);
-    setHistory((h) => [...h.slice(0, index + 1), url]);
-    setIndex((i) => i + 1);
-    setDraft(url === HOME ? '' : url);
-  };
+  const active = tabs[activePosition];
+  const current = currentOf(active);
+  const go = (rawUrl: string) => dispatch({ type: 'GO', url: normalize(rawUrl) });
+  const show = (rawUrl: string) => dispatch({ type: 'SHOW', url: normalize(rawUrl) });
 
   useEffect(() => {
     const incoming = win.props.url as string | undefined;
     if (incoming && incoming !== lastProp.current) {
       lastProp.current = incoming;
-      go(incoming);
+      dispatch({ type: 'SHOW', url: normalize(incoming) });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [win.props.url]);
 
-  const back = () => {
-    if (index > 0) {
-      setIndex(index - 1);
-      setDraft(history[index - 1] === HOME ? '' : history[index - 1]);
-    }
-  };
-  const forward = () => {
-    if (index < history.length - 1) {
-      setIndex(index + 1);
-      setDraft(history[index + 1] === HOME ? '' : history[index + 1]);
-    }
-  };
-
   const bookmarks = [
-    ...projects.map((p) => ({ label: p.name, url: `${PROJECT_PREFIX}${p.id}`, sub: p.tech.join(' · ') })),
+    ...projects.map((p) => ({ label: p.name, url: projectUrlOf(p.id), sub: p.tech.join(' · ') })),
     { label: 'GitHub', url: 'https://github.com/RafaelAugustScherer', sub: 'github.com' },
     { label: 'LinkedIn', url: LINKEDIN, sub: 'linkedin.com' },
   ];
 
-  const nonHomeScreen = isProjectUrl(current) ? (
-    <ProjectPage id={projectIdOf(current)} />
-  ) : (
-    <EmbedView key={`${current}-${reloadKey}`} url={current} title={win.title} onHome={() => go(HOME)} />
-  );
+  const titleOf = (url: string): string => {
+    if (url === HOME) return t('os.browser.start');
+    const project = projects.find((p) => url === projectUrlOf(p.id) || url === p.website);
+    return project ? project.name : hostOf(url);
+  };
+
+  const screenOf = (tab: Tab) => {
+    const url = currentOf(tab);
+    if (url === HOME) {
+      return (
+        <Start>
+          <StartTitle>{t('os.browser.title')}</StartTitle>
+          <Grid>
+            {bookmarks.map((b) => (
+              <Tile key={b.label} onClick={() => go(b.url)}>
+                <strong>{b.label}</strong>
+                <span>{b.sub}</span>
+              </Tile>
+            ))}
+          </Grid>
+        </Start>
+      );
+    }
+    if (isProjectUrl(url)) return <ProjectPage id={projectIdOf(url)} onOpenWebsite={show} />;
+    return <EmbedView key={`${url}-${tab.reloadKey}`} url={url} title={titleOf(url)} onHome={() => go(HOME)} />;
+  };
 
   return (
     <Wrap>
+      <TabStrip>
+        {tabs.map((tab, position) => {
+          const url = currentOf(tab);
+          const title = titleOf(url);
+          return (
+            <TabItem key={tab.id} $active={position === activePosition}>
+              <TabName
+                aria-current={position === activePosition}
+                onClick={() => dispatch({ type: 'SELECT', position })}
+              >
+                <PageIcon url={url} size={11} />
+                <span>{title}</span>
+              </TabName>
+              {tabs.length > 1 && (
+                <TabBtn
+                  aria-label={t('os.browser.closeTab', { title })}
+                  onClick={() => dispatch({ type: 'CLOSE', position })}
+                >
+                  <X size={12} />
+                </TabBtn>
+              )}
+            </TabItem>
+          );
+        })}
+        <TabBtn aria-label={t('os.browser.addTab')} onClick={() => dispatch({ type: 'OPEN', url: HOME })}>
+          <Plus size={13} />
+        </TabBtn>
+      </TabStrip>
       <Toolbar>
-        <NavBtn aria-label={t('os.browser.back')} disabled={index === 0} onClick={back}>
+        <NavBtn
+          aria-label={t('os.browser.back')}
+          disabled={active.index === 0}
+          onClick={() => dispatch({ type: 'STEP', delta: -1 })}
+        >
           <ArrowLeft size={15} />
         </NavBtn>
-        <NavBtn aria-label={t('os.browser.forward')} disabled={index >= history.length - 1} onClick={forward}>
+        <NavBtn
+          aria-label={t('os.browser.forward')}
+          disabled={active.index >= active.history.length - 1}
+          onClick={() => dispatch({ type: 'STEP', delta: 1 })}
+        >
           <ArrowRight size={15} />
         </NavBtn>
-        <NavBtn aria-label={t('os.browser.reload')} onClick={() => setReloadKey((k) => k + 1)}>
+        <NavBtn aria-label={t('os.browser.reload')} onClick={() => dispatch({ type: 'RELOAD' })}>
           <RotateCw size={14} />
         </NavBtn>
         <NavBtn aria-label={t('os.browser.start')} onClick={() => go(HOME)}>
@@ -336,21 +439,17 @@ const BrowserApp = ({ win }: { win: WindowInstance }) => {
         <Address
           onSubmit={(e) => {
             e.preventDefault();
-            go(draft);
+            go(active.draft);
           }}
         >
-          {current === HOME || isProjectUrl(current) ? (
-            <Globe size={13} color="var(--text-faint)" />
-          ) : (
-            <Lock size={12} color="var(--green)" />
-          )}
+          <PageIcon url={current} size={13} />
           <input
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
+            value={active.draft}
+            onChange={(e) => dispatch({ type: 'DRAFT', draft: e.target.value })}
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
                 e.preventDefault();
-                go(draft);
+                go(active.draft);
               }
             }}
             placeholder={t('os.browser.address')}
@@ -365,21 +464,11 @@ const BrowserApp = ({ win }: { win: WindowInstance }) => {
         )}
       </Toolbar>
       <Screen>
-        {current === HOME ? (
-          <Start>
-            <StartTitle>{t('os.browser.title')}</StartTitle>
-            <Grid>
-              {bookmarks.map((b) => (
-                <Tile key={b.label} onClick={() => go(b.url)}>
-                  <strong>{b.label}</strong>
-                  <span>{b.sub}</span>
-                </Tile>
-              ))}
-            </Grid>
-          </Start>
-        ) : (
-          nonHomeScreen
-        )}
+        {tabs.map((tab, position) => (
+          <Pane key={tab.id} hidden={position !== activePosition}>
+            {screenOf(tab)}
+          </Pane>
+        ))}
       </Screen>
     </Wrap>
   );

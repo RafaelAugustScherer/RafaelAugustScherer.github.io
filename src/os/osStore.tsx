@@ -55,7 +55,7 @@ type Action =
   | { type: 'CLOSE'; id: string }
   | { type: 'FOCUS'; id: string }
   | { type: 'MINIMIZE'; id: string }
-  | { type: 'TOGGLE_MAX'; id: string; bounds: { w: number; h: number } }
+  | { type: 'TOGGLE_MAX'; id: string }
   | { type: 'MOVE'; id: string; x: number; y: number }
   | { type: 'RESIZE'; id: string; w: number; h: number }
   | { type: 'SET_PROPS'; id: string; props: Record<string, unknown>; title?: string }
@@ -151,21 +151,9 @@ const reducer = (state: State, action: Action): State => {
     case 'TOGGLE_MAX':
       return {
         ...state,
-        windows: state.windows.map((w) => {
-          if (w.id !== action.id) return w;
-          if (w.maximized && w.prev) {
-            return { ...w, maximized: false, ...w.prev, prev: undefined };
-          }
-          return {
-            ...w,
-            maximized: true,
-            prev: { x: w.x, y: w.y, w: w.w, h: w.h },
-            x: 0,
-            y: 0,
-            w: action.bounds.w,
-            h: action.bounds.h,
-          };
-        }),
+        windows: state.windows.map((w) =>
+          w.id === action.id ? { ...w, maximized: !w.maximized } : w
+        ),
       };
     case 'MOVE':
       return {
@@ -289,7 +277,7 @@ export const OSProvider = ({ children }: { children: ReactNode }) => {
       close: (id) => dispatch({ type: 'CLOSE', id }),
       focus: (id) => dispatch({ type: 'FOCUS', id }),
       minimize: (id) => dispatch({ type: 'MINIMIZE', id }),
-      toggleMax: (id, bounds) => dispatch({ type: 'TOGGLE_MAX', id, bounds }),
+      toggleMax: (id) => dispatch({ type: 'TOGGLE_MAX', id }),
       move: (id, x, y) => dispatch({ type: 'MOVE', id, x, y }),
       resize: (id, w, h) => dispatch({ type: 'RESIZE', id, w, h }),
       setProps: (id, props, title) => dispatch({ type: 'SET_PROPS', id, props, title }),

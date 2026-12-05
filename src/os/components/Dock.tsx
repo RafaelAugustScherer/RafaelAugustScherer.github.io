@@ -14,12 +14,12 @@ const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-const Bar = styled.div`
+const Bar = styled.div<{ $overSketch: boolean }>`
   position: absolute;
   left: 50%;
   bottom: 14px;
   transform: translateX(-50%);
-  z-index: 300;
+  z-index: ${({ $overSketch }) => ($overSketch ? 205 : 70)};
   display: flex;
   align-items: flex-end;
   gap: 4px;
@@ -61,7 +61,34 @@ const Btn = styled.button<{ $open: boolean }>`
   }
 `;
 
-const Dock = () => {
+const Item = styled.div`
+  position: relative;
+  flex: none;
+`;
+
+const Name = styled.span`
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 30px);
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  ${Btn}:hover + &,
+  ${Btn}:focus-visible + & {
+    opacity: 1;
+  }
+`;
+
+const Dock = ({ overSketch }: { overSketch: boolean }) => {
   const { t } = useTranslation();
   const { state, open, focus, minimize } = useOS();
   const barRef = useRef<HTMLDivElement>(null);
@@ -106,20 +133,28 @@ const Dock = () => {
   };
 
   return (
-    <Bar className="os-dock" ref={barRef} onPointerMove={onMove} onPointerLeave={onLeave}>
+    <Bar
+      className="os-dock"
+      ref={barRef}
+      $overSketch={overSketch}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+    >
       {DOCK_APPS.map((appId) => {
         const Glyph = APPS[appId].icon;
+        const name = t(`os.apps.${appId}`);
         return (
-          <Btn
-            key={appId}
-            className="dock-btn"
-            $open={windowsFor(appId).length > 0}
-            title={t(`os.apps.${appId}`)}
-            aria-label={t(`os.apps.${appId}`)}
-            onClick={() => onClick(appId)}
-          >
-            <Glyph size={20} className="" />
-          </Btn>
+          <Item key={appId}>
+            <Btn
+              className="dock-btn"
+              $open={windowsFor(appId).length > 0}
+              aria-label={name}
+              onClick={() => onClick(appId)}
+            >
+              <Glyph size={20} className="" />
+            </Btn>
+            <Name aria-hidden>{name}</Name>
+          </Item>
         );
       })}
     </Bar>

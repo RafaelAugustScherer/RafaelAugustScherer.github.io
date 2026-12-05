@@ -14,7 +14,7 @@ export interface OSContextValue {
   close: (id: string) => void;
   focus: (id: string) => void;
   minimize: (id: string) => void;
-  toggleMax: (id: string, bounds: { w: number; h: number }) => void;
+  toggleMax: (id: string) => void;
   move: (id: string, x: number, y: number) => void;
   resize: (id: string, w: number, h: number) => void;
   setProps: (id: string, props: Record<string, unknown>, title?: string) => void;

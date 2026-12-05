@@ -275,7 +275,7 @@ const Desktop = () => {
               ))}
             </WindowsLayer>
           </Surface>
-          <Dock />
+          <Dock overSketch={sketchActive} />
           {signInOpen && <LoginScreen onClose={() => setSignInOpen(false)} />}
         </>
       )}

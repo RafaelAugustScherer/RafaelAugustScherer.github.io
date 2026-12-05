@@ -29,7 +29,6 @@ export interface WindowInstance {
   z: number;
   minimized: boolean;
   maximized: boolean;
-  prev?: { x: number; y: number; w: number; h: number };
   props: Record<string, unknown>;
 }
 
