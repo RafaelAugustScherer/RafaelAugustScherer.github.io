@@ -130,8 +130,8 @@ export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNo
     screenLayer.current.style.cssText = projection.screenLayer;
   }, []);
 
-  const value = useMemo(() => ({ stepAway }), [stepAway]);
   const inRoom = view !== 'screen';
+  const value = useMemo(() => ({ stepAway, inRoom }), [stepAway, inRoom]);
 
   return (
     <RoomContext.Provider value={value}>

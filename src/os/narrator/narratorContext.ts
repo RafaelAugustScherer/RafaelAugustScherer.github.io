@@ -18,6 +18,7 @@ export const REACTION_LINES = [
   'bios',
   'dos',
   'noOs',
+  'classic',
 ] as const;
 
 export const RETURNING_LINES = ['returning', 'returning2', 'returning3'] as const;

@@ -23,6 +23,7 @@ export const DISCOVERIES = [
   'bios',
   'dos',
   'noOs',
+  'classic',
 ] as const;
 
 export type DiscoveryId = (typeof DISCOVERIES)[number];

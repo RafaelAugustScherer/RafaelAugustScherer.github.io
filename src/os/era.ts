@@ -3,7 +3,7 @@ import { academicExperience, professionalExperience } from '../data/experience';
 const YEAR_KEY = 'ras-os-year';
 const FIRST_PORTFOLIO_YEAR = 2022;
 
-export type Era = 'os' | 'dos' | 'none';
+export type Era = 'os' | 'classic' | 'dos' | 'none';
 
 export const THIS_YEAR = Math.max(new Date().getFullYear(), FIRST_PORTFOLIO_YEAR);
 
@@ -18,7 +18,8 @@ const records = [...academicExperience, ...professionalExperience]
 export const recordsUntil = (year: number) => records.filter((record) => record.year <= year);
 
 export const eraOf = (year: number): Era => {
-  if (year >= FIRST_PORTFOLIO_YEAR) return 'os';
+  if (year === THIS_YEAR) return 'os';
+  if (year >= FIRST_PORTFOLIO_YEAR) return 'classic';
   return recordsUntil(year).length > 0 ? 'dos' : 'none';
 };
 

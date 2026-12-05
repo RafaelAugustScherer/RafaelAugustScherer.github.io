@@ -255,7 +255,8 @@
       "eras": {
         "os": "RAS/OS, o desktop de onde você veio",
         "dos": "RAS-DOS, somente modo texto",
-        "none": "Nada. Nenhum sistema estava instalado ainda"
+        "none": "Nada. Nenhum sistema estava instalado ainda",
+        "classic": "O portfólio que eu tinha naquele ano"
       },
       "change": "↑ ↓  Mudar o ano",
       "save": "F10  Salvar e reiniciar",
@@ -299,6 +300,13 @@
       "2023": "Começa Ciência da Computação na Feevale.",
       "2024": "Entrada na Gupy.",
       "now": "Hoje."
+    },
+    "era": {
+      "setup": "Setup",
+      "present": "Voltar para {{year}}"
+    },
+    "classic": {
+      "title": "O portfólio de {{year}}"
     }
   },
   "narrator": {
@@ -331,7 +339,8 @@
       "returning2": "De volta. Que bom. Você já conhece o caminho, então eu fico na minha. A interrogação ao lado do microfone repete a minha última instrução, se precisar. E olhe o contador lá em cima, ainda tem muita coisa que você não achou.",
       "returning3": "Ah, é você. Bem-vindo de volta. Sem tour desta vez. Se você se perder, aperte a interrogação ao lado do microfone e eu repito a minha última instrução. O contador na barra de cima ainda não está cheio, e eu não vou contar o porquê.",
       "unmuffled2": "Bem melhor. Mas eu já estava gostando do silêncio.",
-      "unmuffled3": "Voltei. Não faça isso de novo. Ou faça. A máquina é minha, mas a visita é sua."
+      "unmuffled3": "Voltei. Não faça isso de novo. Ou faça. A máquina é minha, mas a visita é sua.",
+      "classic": "Este é o portfólio que eu tinha antes desta máquina. Um vídeo em loop, uma playlist e todos os selos que eu tinha conquistado. Tudo ainda funciona. Pode rolar a página."
     },
     "repeat": "Repetir a última instrução"
   },
@@ -361,7 +370,8 @@
       "tower": "Apertou o botão de reset",
       "bios": "Entrou na BIOS",
       "dos": "Iniciou um ano antigo",
-      "noOs": "Voltou longe demais"
+      "noOs": "Voltou longe demais",
+      "classic": "Abriu um portfólio antigo"
     }
   }
 }
