@@ -1,8 +1,8 @@
+import { INK } from '../colors';
 import { DESK_TOP, FACE_UP } from '../layout';
 import { Box, Cable, Picture, Tube } from '../RoomObjects';
 import type { Paint } from '../useCanvasTexture';
 
-const INK = '#17132a';
 const HOLE_ROWS = [6, 8, 13, 15];
 const APP_ROWS = [44, 50, 56];
 const LEDS = [

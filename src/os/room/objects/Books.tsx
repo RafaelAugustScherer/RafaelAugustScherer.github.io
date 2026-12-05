@@ -1,10 +1,9 @@
+import { INK, PAPER } from '../colors';
 import { DESK_TOP, FACE_UP } from '../layout';
 import { Box, Picture, Tube } from '../RoomObjects';
 import type { Triple } from '../RoomObjects';
 import type { Paint } from '../useCanvasTexture';
 
-const PAGES = '#f4efe2';
-const INK = '#17132a';
 const BOARD = 0.006;
 const CODE_ROWS = [30, 34, 38, 42];
 
@@ -13,7 +12,7 @@ const paintEnglishCover: Paint = (ctx) => {
   ctx.fillRect(0, 0, 34, 46);
   ctx.fillStyle = '#c0392b';
   ctx.fillRect(0, 6, 34, 16);
-  ctx.fillStyle = PAGES;
+  ctx.fillStyle = PAPER;
   ctx.font = 'bold 8px monospace';
   ctx.textAlign = 'center';
   ctx.fillText('TOP', 17, 13);
@@ -26,7 +25,7 @@ const paintEnglishCover: Paint = (ctx) => {
 const paintScienceCover: Paint = (ctx) => {
   ctx.fillStyle = '#1f8a8a';
   ctx.fillRect(0, 0, 38, 50);
-  ctx.fillStyle = PAGES;
+  ctx.fillStyle = PAPER;
   ctx.font = 'bold 14px monospace';
   ctx.textAlign = 'center';
   ctx.fillText('{ }', 19, 18);
@@ -53,9 +52,9 @@ const Book = ({ at, size, cover, turn = 0, front }: BookProps) => {
       <Box
         at={[-0.004, thickness / 2, 0]}
         size={[width - 0.016, thickness - BOARD * 2, depth - 0.012]}
-        color={PAGES}
+        color={PAPER}
       />
-      <Box at={[width / 2, thickness / 2, 0]} size={[0.002, thickness / 2, depth / 2]} color={PAGES} />
+      <Box at={[width / 2, thickness / 2, 0]} size={[0.002, thickness / 2, depth / 2]} color={PAPER} />
       {front && (
         <Picture
           at={[0, thickness + 0.001, 0]}

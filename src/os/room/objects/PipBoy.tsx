@@ -1,3 +1,4 @@
+import { INK } from '../colors';
 import { DESK_TOP } from '../layout';
 import { Box, Picture, Tube } from '../RoomObjects';
 import type { Paint } from '../useCanvasTexture';
@@ -6,7 +7,6 @@ const SHELL = '#6b7a3a';
 const CUFF = '#4f5b2a';
 const LEATHER = '#4a3626';
 const BRASS = '#b9a15a';
-const INK = '#17132a';
 const ARM_HEIGHT = 0.045;
 const STATUS_LIGHTS = [
   { x: -0.056, color: '#ff3b3b' },

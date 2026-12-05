@@ -1,3 +1,4 @@
+import { INK } from '../colors';
 import { Box, Cable, Tube } from '../RoomObjects';
 import type { Triple } from '../RoomObjects';
 
@@ -5,7 +6,6 @@ const CASE = '#cfc8b4';
 const PANEL = '#dcd6c4';
 const BAY = '#bdb6a2';
 const SHADE = '#8a8474';
-const INK = '#17132a';
 const GREEN = '#92e42e';
 const AMBER = '#ffb340';
 const NETWORK = '#2aa5c8';
@@ -83,12 +83,12 @@ export const ClonedTowers = () => (
 
 const RACK_FRONT = 0.255;
 const RACK_POSTS = [-0.2375, 0.2375];
-const RACK_FEET: [number, number][] = [
+const RACK_FEET = [
   [-0.2, -0.2],
   [-0.2, 0.2],
   [0.2, -0.2],
   [0.2, 0.2],
-];
+] satisfies [number, number][];
 const DISK_UNITS = [0.25, 0.36, 0.47];
 const DISK_BAYS = [-0.1, -0.02, 0.06, 0.14];
 const SWITCH_PORTS = [-0.17, -0.125, -0.08, -0.035, 0.01, 0.055, 0.1, 0.145];
@@ -97,7 +97,7 @@ const PATCH_CABLES = [
   { port: -0.17, to: [-0.185, 0.47], color: '#ffe14a' },
   { port: -0.08, to: [-0.185, 0.36], color: NETWORK },
   { port: 0.055, to: [-0.185, 0.25], color: '#ff7ac8' },
-];
+] satisfies { port: number; to: [number, number]; color: string }[];
 
 const DiskUnit = ({ height }: { height: number }) => (
   <>

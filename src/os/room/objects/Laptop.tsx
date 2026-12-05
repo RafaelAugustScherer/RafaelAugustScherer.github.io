@@ -1,9 +1,9 @@
+import { INK } from '../colors';
 import { DESK_TOP, FACE_UP } from '../layout';
 import { Box, Cable, Picture, Tube } from '../RoomObjects';
 import type { Paint } from '../useCanvasTexture';
 
 const SHELL = '#3a3d48';
-const INK = '#17132a';
 const KEY_ROWS = [1, 4, 7, 10, 13];
 const KEY_COLUMNS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 const CODE_COLORS = ['#ff7ac8', '#7ff3f3', '#ffe14a', '#92e42e', '#b9a8ff'];

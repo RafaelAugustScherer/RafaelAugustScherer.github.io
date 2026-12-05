@@ -1,10 +1,9 @@
+import { INK, PAPER } from '../colors';
 import { DESK_TOP, FACE_UP } from '../layout';
 import { Box, Picture } from '../RoomObjects';
 import type { Triple } from '../RoomObjects';
 import type { Paint } from '../useCanvasTexture';
 
-const INK = '#17132a';
-const PAPER = '#f4efe2';
 const SLEEVE = '#ff00ea';
 const CARD_WIDTH = 0.063;
 const CARD_LENGTH = 0.088;

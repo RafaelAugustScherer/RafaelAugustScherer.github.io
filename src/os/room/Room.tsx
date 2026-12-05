@@ -28,6 +28,7 @@ const Room = ({ year, ...pick }: PickHandlers & { year: number }) => {
 
   const surfaces = surfacesOf(year);
   const outrun = year >= FIRST_PORTFOLIO_YEAR;
+  const roomWindow = <Window outrun={outrun} />;
 
   return (
     <>
@@ -81,10 +82,10 @@ const Room = ({ year, ...pick }: PickHandlers & { year: number }) => {
 
       {outrun ? (
         <Pickable id="window" {...pick}>
-          <Window outrun />
+          {roomWindow}
         </Pickable>
       ) : (
-        <Window outrun={false} />
+        roomWindow
       )}
 
       <Calendar year={year} />

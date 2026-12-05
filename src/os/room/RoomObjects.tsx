@@ -90,7 +90,7 @@ interface CableProps {
 export const Cable = ({ points, color, radius = 0.004 }: CableProps) => (
   <>
     {points.slice(1).map((point, index) => (
-      <Tube key={point.join()} from={points[index]} to={point} radius={radius} color={color} />
+      <Tube key={index} from={points[index]} to={point} radius={radius} color={color} />
     ))}
   </>
 );

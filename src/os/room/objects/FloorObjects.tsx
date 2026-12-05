@@ -1,3 +1,4 @@
+import { INK, PAPER } from '../colors';
 import { Box, Picture, Tube } from '../RoomObjects';
 import type { Triple } from '../RoomObjects';
 import type { Paint } from '../useCanvasTexture';
@@ -5,14 +6,13 @@ import type { Paint } from '../useCanvasTexture';
 const CARDBOARD = '#b58a55';
 const SMALL_CARDBOARD = '#a87d49';
 const TAPE = '#e2c79a';
-const INK = '#17132a';
 const BARCODE = [3, 5, 6, 9, 11, 12, 15, 17];
 const LABEL_LINES = [13, 16];
 const ARROWS = [5, 13];
 const SIDE_ON: Triple = [0, Math.PI / 2, 0];
 
 const paintLabel: Paint = (ctx) => {
-  ctx.fillStyle = '#f4efe2';
+  ctx.fillStyle = PAPER;
   ctx.fillRect(0, 0, 32, 20);
   ctx.fillStyle = INK;
   BARCODE.forEach((x) => ctx.fillRect(x, 3, 1, 8));

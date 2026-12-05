@@ -1,21 +1,20 @@
 import { useCallback } from 'react';
+import { INK, PAPER } from '../colors';
 import { Box, Cable, Picture, Tube } from '../RoomObjects';
 import type { Triple } from '../RoomObjects';
-import { useCanvasTexture } from '../useCanvasTexture';
 import type { Paint } from '../useCanvasTexture';
 
-const INK = '#17132a';
 const DAY_COLUMNS = [0, 1, 2, 3, 4, 5, 6];
 const DAY_ROWS = [0, 1, 2, 3, 4];
 
 const paintCalendar = (ctx: CanvasRenderingContext2D, year: number) => {
-  ctx.fillStyle = '#f4efe2';
+  ctx.fillStyle = PAPER;
   ctx.fillRect(0, 0, 96, 120);
   ctx.fillStyle = '#c0392b';
   ctx.fillRect(0, 6, 96, 22);
   ctx.fillStyle = '#17132a';
   ctx.fillRect(0, 0, 96, 6);
-  ctx.fillStyle = '#f4efe2';
+  ctx.fillStyle = PAPER;
   for (let x = 6; x < 96; x += 12) ctx.fillRect(x, 2, 4, 2);
   ctx.font = 'bold 14px monospace';
   ctx.textAlign = 'center';
@@ -36,16 +35,12 @@ const paintCalendar = (ctx: CanvasRenderingContext2D, year: number) => {
 
 export const Calendar = ({ year }: { year: number }) => {
   const paint = useCallback((ctx: CanvasRenderingContext2D) => paintCalendar(ctx, year), [year]);
-  const page = useCanvasTexture(96, 120, paint);
 
   return (
     <group position={[-0.78, 1.52, -1.99]}>
       <Box at={[0, 0, 0]} size={[0.34, 0.42, 0.008]} color="#cfc8b4" />
       <Box at={[0, 0.215, 0.002]} size={[0.02, 0.02, 0.012]} color={INK} />
-      <mesh position={[0, 0, 0.006]}>
-        <planeGeometry args={[0.32, 0.4]} />
-        <meshBasicMaterial map={page} />
-      </mesh>
+      <Picture at={[0, 0, 0.006]} size={[0.32, 0.4]} pixels={[96, 120]} paint={paint} glowing />
     </group>
   );
 };
@@ -144,16 +139,19 @@ const CACTUS: Triple = [-1.9, 0.93, -1.08];
 const CACTUS_GREEN = '#3fa860';
 
 export const Window = ({ outrun }: { outrun: boolean }) => {
-  const outside = useCanvasTexture(96, 64, outrun ? paintSunset : paintDusk);
   const [cactusX, sill, cactusZ] = CACTUS;
 
   return (
     <>
       <Box at={[-2, 1.5, -0.5]} size={[0.06, 1.14, 1.54]} color={INK} />
-      <mesh position={[-1.965, 1.5, -0.5]} rotation={[0, Math.PI / 2, 0]}>
-        <planeGeometry args={[1.4, 1]} />
-        <meshBasicMaterial map={outside} />
-      </mesh>
+      <Picture
+        at={[-1.965, 1.5, -0.5]}
+        size={[1.4, 1]}
+        pixels={[96, 64]}
+        paint={outrun ? paintSunset : paintDusk}
+        rotation={[0, Math.PI / 2, 0]}
+        glowing
+      />
       <Box at={[-1.96, 1.5, -0.5]} size={[0.02, 1, 0.03]} color={INK} />
       <Box at={[-1.96, 1.5, -0.5]} size={[0.02, 0.03, 1.4]} color={INK} />
       <Box at={[-1.95, 1.44, -0.46]} size={[0.02, 0.08, 0.02]} color="#cfc8b4" />
