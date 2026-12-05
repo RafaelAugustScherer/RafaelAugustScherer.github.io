@@ -149,7 +149,7 @@ export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNo
   }, []);
 
   const inRoom = view !== 'screen';
-  const value = useMemo(() => ({ stepAway, inRoom }), [stepAway, inRoom]);
+  const value = useMemo(() => ({ stepAway }), [stepAway]);
 
   return (
     <RoomContext.Provider value={value}>

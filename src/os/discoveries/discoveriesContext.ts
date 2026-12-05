@@ -22,7 +22,6 @@ export const DISCOVERIES = [
   'tower',
   'bios',
   'dos',
-  'noOs',
   'classic',
   'pastRoom',
   'books',

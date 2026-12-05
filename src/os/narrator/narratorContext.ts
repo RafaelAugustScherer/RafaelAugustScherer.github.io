@@ -17,7 +17,6 @@ export const REACTION_LINES = [
   'tower',
   'bios',
   'dos',
-  'noOs',
   'classic',
   'pastRoom',
   'books',

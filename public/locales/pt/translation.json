@@ -255,7 +255,6 @@
       "eras": {
         "os": "RAS/OS, o desktop de onde você veio",
         "dos": "RAS-DOS, somente modo texto",
-        "none": "Nada. Nenhum sistema estava instalado ainda",
         "classic": "O portfólio que eu tinha naquele ano"
       },
       "change": "↑ ↓  Mudar o ano",
@@ -281,18 +280,10 @@
       "fileNotFound": "Arquivo não encontrado",
       "dirTotal": "{{count}} arquivo(s)"
     },
-    "noOs": {
-      "title": "Nenhum sistema operacional encontrado.",
-      "body": "Nada estava instalado em {{year}}.",
-      "action": "Pressione qualquer tecla para entrar no SETUP."
-    },
     "mobile": {
       "pocket": "Edição de bolso. O sistema completo, e tudo o que está escondido nele, precisa de uma tela maior."
     },
     "years": {
-      "2014": "Nada registrado. A história ainda não começou.",
-      "2015": "Começam as aulas de inglês na Success English.",
-      "2017": "Começa o IFSul. As primeiras linhas de código.",
       "2018": "Primeiro emprego: Kunden Systems.",
       "2020": "Técnico de TI na Renovare Telecom.",
       "2021": "Trybe: 1500 horas aprendendo a programar.",
@@ -335,7 +326,6 @@
       "tower": "O botão de reset. Preste atenção desta vez.",
       "bios": "Ah, você apertou Delete. Quase ninguém faz isso. É aqui que mora o relógio. Volte o ano e veja o que eu rodava naquela época.",
       "dos": "Antes do portfólio, antes da web, era só isso que eu tinha. Texto em uma tela preta e muita curiosidade. Digite help.",
-      "noOs": "Não tem nada aqui. Eu ainda não tinha escrito uma linha sequer. Volte para o setup e escolha um ano mais recente.",
       "returning2": "De volta. Que bom. Você já conhece o caminho, então eu fico na minha. A interrogação ao lado do microfone repete a minha última instrução, se precisar. E olhe o contador lá em cima, ainda tem muita coisa que você não achou.",
       "returning3": "Ah, é você. Bem-vindo de volta. Sem tour desta vez. Se você se perder, aperte a interrogação ao lado do microfone e eu repito a minha última instrução. O contador na barra de cima ainda não está cheio, e eu não vou contar o porquê.",
       "unmuffled2": "Bem melhor. Mas eu já estava gostando do silêncio.",
@@ -379,7 +369,6 @@
       "tower": "Apertou o botão de reset",
       "bios": "Entrou na BIOS",
       "dos": "Iniciou um ano antigo",
-      "noOs": "Voltou longe demais",
       "classic": "Abriu um portfólio antigo",
       "pastRoom": "Afastou-se da tela em outro ano",
       "books": "Abriu os livros de inglês",

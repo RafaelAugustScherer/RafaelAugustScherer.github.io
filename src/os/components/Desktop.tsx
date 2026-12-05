@@ -20,7 +20,6 @@ import LoginScreen from './LoginScreen';
 import WipedScreen from './WipedScreen';
 import BiosScreen from './BiosScreen';
 import DosScreen from './DosScreen';
-import NoOsScreen from './NoOsScreen';
 import ClassicScreen from './ClassicScreen';
 import EraBar from './EraBar';
 import { isWiped } from '../wipe';
@@ -143,14 +142,13 @@ const Desktop = () => {
 
   const onBootDone = () => {
     const era = eraOf(readYear());
-    if (era === 'none') setScreen('noOs');
-    else if (era === 'dos') setScreen('dos');
+    if (era === 'dos') setScreen('dos');
     else if (era === 'classic') setScreen('classic');
     else if (isWiped()) setScreen('wiped');
     else startSession();
   };
 
-  const inPast = state.screen === 'dos' || state.screen === 'noOs' || state.screen === 'classic';
+  const inPast = state.screen === 'dos' || state.screen === 'classic';
   const openSetup = () => setScreen('bios');
   const bootAgain = () => setScreen('boot');
   const bootThisYear = () => {
@@ -243,7 +241,6 @@ const Desktop = () => {
           <EraBar onSetup={openSetup} onPresent={bootThisYear} />
           <PastScreen>
             {state.screen === 'dos' && <DosScreen onExit={bootThisYear} onSetup={openSetup} />}
-            {state.screen === 'noOs' && <NoOsScreen onSetup={openSetup} />}
             {state.screen === 'classic' && <ClassicScreen />}
           </PastScreen>
         </Past>

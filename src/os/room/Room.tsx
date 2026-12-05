@@ -19,7 +19,6 @@ import { useCanvasTexture } from './useCanvasTexture';
 
 const BEZEL = 0.035;
 const MONITOR_DEPTH = 0.38;
-const CODE_SINCE = 2017;
 
 const paintSunset = (ctx: CanvasRenderingContext2D) => {
   const sky = ctx.createLinearGradient(0, 0, 0, 64);
@@ -61,31 +60,14 @@ const paintDusk = (ctx: CanvasRenderingContext2D) => {
   ctx.fillRect(66, 43, 18, 7);
 };
 
-const paintDay = (ctx: CanvasRenderingContext2D) => {
-  const sky = ctx.createLinearGradient(0, 0, 0, 64);
-  sky.addColorStop(0, '#5aa9f2');
-  sky.addColorStop(1, '#cfe9ff');
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, 96, 64);
-  ctx.fillStyle = '#ffe14a';
-  ctx.fillRect(68, 8, 10, 10);
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(14, 14, 22, 5);
-  ctx.fillRect(20, 10, 12, 4);
-  ctx.fillStyle = '#4f9a4a';
-  ctx.fillRect(0, 48, 96, 16);
-};
-
 const paintOutside = (ctx: CanvasRenderingContext2D, year: number) => {
   if (year >= FIRST_PORTFOLIO_YEAR) paintSunset(ctx);
-  else if (year >= CODE_SINCE) paintDusk(ctx);
-  else paintDay(ctx);
+  else paintDusk(ctx);
 };
 
 const surfacesOf = (year: number) => {
   if (year >= FIRST_PORTFOLIO_YEAR) return { floor: '#241d44', ceiling: '#17132a', wall: '#2a2350', sideWall: '#2f2668', rug: '#3b3270' };
-  if (year >= CODE_SINCE) return { floor: '#3a3340', ceiling: '#2b2d3c', wall: '#454c6a', sideWall: '#4c5474', rug: '#5a4a52' };
-  return { floor: '#6b5a48', ceiling: '#9aa0a8', wall: '#8b93a3', sideWall: '#959dad', rug: '#7a6a8c' };
+  return { floor: '#3a3340', ceiling: '#2b2d3c', wall: '#454c6a', sideWall: '#4c5474', rug: '#5a4a52' };
 };
 
 const Room = ({ year, ...pick }: PickHandlers & { year: number }) => {
@@ -169,17 +151,13 @@ const Room = ({ year, ...pick }: PickHandlers & { year: number }) => {
       )}
 
       <Calendar year={year} />
-      {year >= 2015 && (
-        <Pickable id="books" {...pick}>
-          <EnglishBooks />
-        </Pickable>
-      )}
-      {year >= 2017 && (
-        <Pickable id="firstProject" {...pick}>
-          <FirstProject />
-        </Pickable>
-      )}
-      {year >= 2017 && year <= 2021 && <Backpack />}
+      <Pickable id="books" {...pick}>
+        <EnglishBooks />
+      </Pickable>
+      <Pickable id="firstProject" {...pick}>
+        <FirstProject />
+      </Pickable>
+      {year <= 2021 && <Backpack />}
       {year >= 2018 && year <= 2020 && (
         <Pickable id="server" {...pick}>
           <Server />

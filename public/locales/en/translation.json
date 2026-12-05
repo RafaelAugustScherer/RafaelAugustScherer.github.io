@@ -255,7 +255,6 @@
       "eras": {
         "os": "RAS/OS, the desktop you just left",
         "dos": "RAS-DOS, text mode only",
-        "none": "Nothing. No system was installed yet",
         "classic": "The portfolio I had that year"
       },
       "change": "↑ ↓  Change year",
@@ -281,18 +280,10 @@
       "fileNotFound": "File not found",
       "dirTotal": "{{count}} file(s)"
     },
-    "noOs": {
-      "title": "No operating system found.",
-      "body": "Nothing was installed in {{year}}.",
-      "action": "Press any key to enter SETUP."
-    },
     "mobile": {
       "pocket": "Pocket edition. The full system, and everything hidden in it, needs a bigger screen."
     },
     "years": {
-      "2014": "Nothing on record. The story has not started.",
-      "2015": "English classes begin at Success English.",
-      "2017": "IFSul begins. The first lines of code.",
       "2018": "First job: Kunden Systems.",
       "2020": "IT technician at Renovare Telecom.",
       "2021": "Trybe: 1500 hours of learning to code.",
@@ -335,7 +326,6 @@
       "tower": "The reset button. Watch closely this time.",
       "bios": "Ah, you pressed Delete. Almost nobody does. This is where the clock lives. Turn the year back and see what I was running then.",
       "dos": "Before the portfolio, before the web, this was all I had. Text on a black screen and a lot of curiosity. Type help.",
-      "noOs": "There is nothing here. I had not written a single line yet. Go back to setup and pick a later year.",
       "returning2": "Back again. Good. You already know the way around, so I will stay out of it. The question mark next to the microphone repeats my last instruction if you need it. And check the counter up top, there is still plenty you have not found.",
       "returning3": "Oh, it is you. Welcome back. No tour this time. If you get lost, press the question mark next to the microphone and I will repeat my last instruction. The counter in the top bar is still not full, and I am not telling you why.",
       "unmuffled2": "Much better. I was starting to like the quiet, though.",
@@ -379,7 +369,6 @@
       "tower": "Pressed the reset button",
       "bios": "Entered the BIOS",
       "dos": "Booted an older year",
-      "noOs": "Went back too far",
       "classic": "Opened an older portfolio",
       "pastRoom": "Stepped back in another year",
       "books": "Opened the English books",
