@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Quaternion, Vector3 } from 'three';
 import { Box } from './RoomObjects';
 import type { Triple } from './RoomObjects';
@@ -31,6 +32,8 @@ const COG_RADIUS = 0.035;
 const CRANK_SIDE = 0.06;
 const PEDAL_SIDE = 0.11;
 const BAR_HALF_WIDTH = 0.27;
+const GRIP_START = 0.17;
+const SIDES = [-1, 1];
 
 const UP = new Vector3(0, 1, 0);
 const STEERING_AXIS = new Vector3(...HEAD_TOP).sub(new Vector3(...HEAD_BOTTOM)).normalize();
@@ -86,20 +89,32 @@ const Frame = () => (
     <Tube from={SEAT_JOINT} to={HEAD_TOP} radius={0.015} color={FRAME} />
     <Tube from={CRANK_AXLE} to={HEAD_BOTTOM} radius={0.018} color={FRAME} />
     <Tube from={HEAD_TOP} to={HEAD_BOTTOM} radius={0.021} color={FRAME} />
-    <Tube from={[REAR_DROPOUT, REAR_AXLE[1], REAR_AXLE[2]]} to={[0.014, SEAT_JOINT[1], SEAT_JOINT[2]]} radius={0.008} color={FRAME} />
-    <Tube from={[-REAR_DROPOUT, REAR_AXLE[1], REAR_AXLE[2]]} to={[-0.014, SEAT_JOINT[1], SEAT_JOINT[2]]} radius={0.008} color={FRAME} />
-    <Tube from={[REAR_DROPOUT, REAR_AXLE[1], REAR_AXLE[2]]} to={[0.025, CRANK_AXLE[1], CRANK_AXLE[2]]} radius={0.008} color={FRAME} />
-    <Tube from={[-REAR_DROPOUT, REAR_AXLE[1], REAR_AXLE[2]]} to={[-0.025, CRANK_AXLE[1], CRANK_AXLE[2]]} radius={0.008} color={FRAME} />
+    {SIDES.map((side) => (
+      <Fragment key={side}>
+        <Tube
+          from={[side * REAR_DROPOUT, REAR_AXLE[1], REAR_AXLE[2]]}
+          to={[side * 0.014, SEAT_JOINT[1], SEAT_JOINT[2]]}
+          radius={0.008}
+          color={FRAME}
+        />
+        <Tube
+          from={[side * REAR_DROPOUT, REAR_AXLE[1], REAR_AXLE[2]]}
+          to={[side * 0.025, CRANK_AXLE[1], CRANK_AXLE[2]]}
+          radius={0.008}
+          color={FRAME}
+        />
+      </Fragment>
+    ))}
     <Tube from={SEAT_TUBE_TOP} to={SADDLE_CLAMP} radius={0.011} color={METAL} />
   </>
 );
 
 const Saddle = () => (
-  <>
-    <Box at={[0, 0.915, -0.35]} size={[0.14, 0.03, 0.1]} color={RUBBER} />
-    <Box at={[0, 0.915, -0.265]} size={[0.09, 0.03, 0.07]} color={RUBBER} />
-    <Box at={[0, 0.915, -0.18]} size={[0.045, 0.03, 0.1]} color={RUBBER} />
-  </>
+  <group position={SADDLE_CLAMP}>
+    <Box at={[0, 0.015, -0.07]} size={[0.14, 0.03, 0.1]} color={RUBBER} />
+    <Box at={[0, 0.015, 0.015]} size={[0.09, 0.03, 0.07]} color={RUBBER} />
+    <Box at={[0, 0.015, 0.1]} size={[0.045, 0.03, 0.1]} color={RUBBER} />
+  </group>
 );
 
 const Drivetrain = () => {
@@ -109,8 +124,18 @@ const Drivetrain = () => {
   return (
     <>
       <Tube from={[-CRANK_SIDE, crankY, crankZ]} to={[CRANK_SIDE, crankY, crankZ]} radius={0.014} color={STEEL} />
-      <Tube from={[CHAIN_LINE - 0.003, crankY, crankZ]} to={[CHAIN_LINE + 0.003, crankY, crankZ]} radius={CHAINRING_RADIUS} color={STEEL} />
-      <Tube from={[CHAIN_LINE - 0.003, rearY, rearZ]} to={[CHAIN_LINE + 0.003, rearY, rearZ]} radius={COG_RADIUS} color={STEEL} />
+      <Tube
+        from={[CHAIN_LINE - 0.003, crankY, crankZ]}
+        to={[CHAIN_LINE + 0.003, crankY, crankZ]}
+        radius={CHAINRING_RADIUS}
+        color={STEEL}
+      />
+      <Tube
+        from={[CHAIN_LINE - 0.003, rearY, rearZ]}
+        to={[CHAIN_LINE + 0.003, rearY, rearZ]}
+        radius={COG_RADIUS}
+        color={STEEL}
+      />
       <Tube
         from={[CHAIN_LINE, crankY + CHAINRING_RADIUS, crankZ]}
         to={[CHAIN_LINE, rearY + COG_RADIUS, rearZ]}
@@ -123,10 +148,22 @@ const Drivetrain = () => {
         radius={0.004}
         color={RUBBER}
       />
-      <Tube from={[-CRANK_SIDE, crankY, crankZ]} to={[-CRANK_SIDE, crankY - 0.05, crankZ + 0.157]} radius={0.009} color={METAL} />
-      <Tube from={[CRANK_SIDE, crankY, crankZ]} to={[CRANK_SIDE, crankY + 0.05, crankZ - 0.157]} radius={0.009} color={METAL} />
-      <Box at={[-PEDAL_SIDE, crankY - 0.05, crankZ + 0.157]} size={[0.08, 0.018, 0.06]} color={RUBBER} />
-      <Box at={[PEDAL_SIDE, crankY + 0.05, crankZ - 0.157]} size={[0.08, 0.018, 0.06]} color={RUBBER} />
+      {SIDES.map((side) => {
+        const pedalY = crankY + side * 0.05;
+        const pedalZ = crankZ - side * 0.157;
+
+        return (
+          <Fragment key={side}>
+            <Tube
+              from={[side * CRANK_SIDE, crankY, crankZ]}
+              to={[side * CRANK_SIDE, pedalY, pedalZ]}
+              radius={0.009}
+              color={METAL}
+            />
+            <Box at={[side * PEDAL_SIDE, pedalY, pedalZ]} size={[0.08, 0.018, 0.06]} color={RUBBER} />
+          </Fragment>
+        );
+      })}
     </>
   );
 };
@@ -140,11 +177,23 @@ const Steering = () => {
       <Tube from={HEAD_TOP} to={STEERER_TOP} radius={0.016} color={RUBBER} />
       <Tube from={STEERER_TOP} to={BAR_CLAMP} radius={0.014} color={RUBBER} />
       <Tube from={[-BAR_HALF_WIDTH, barY, barZ]} to={[BAR_HALF_WIDTH, barY, barZ]} radius={0.011} color={METAL} />
-      <Tube from={[-BAR_HALF_WIDTH, barY, barZ]} to={[-0.17, barY, barZ]} radius={0.016} color={RUBBER} />
-      <Tube from={[0.17, barY, barZ]} to={[BAR_HALF_WIDTH, barY, barZ]} radius={0.016} color={RUBBER} />
       <Tube from={[-FORK_DROPOUT, crownY, crownZ]} to={[FORK_DROPOUT, crownY, crownZ]} radius={0.014} color={FRAME} />
-      <Tube from={[FORK_DROPOUT, crownY, crownZ]} to={[FORK_DROPOUT, FRONT_AXLE[1], FRONT_AXLE[2]]} radius={0.01} color={FRAME} />
-      <Tube from={[-FORK_DROPOUT, crownY, crownZ]} to={[-FORK_DROPOUT, FRONT_AXLE[1], FRONT_AXLE[2]]} radius={0.01} color={FRAME} />
+      {SIDES.map((side) => (
+        <Fragment key={side}>
+          <Tube
+            from={[side * GRIP_START, barY, barZ]}
+            to={[side * BAR_HALF_WIDTH, barY, barZ]}
+            radius={0.016}
+            color={RUBBER}
+          />
+          <Tube
+            from={[side * FORK_DROPOUT, crownY, crownZ]}
+            to={[side * FORK_DROPOUT, FRONT_AXLE[1], FRONT_AXLE[2]]}
+            radius={0.01}
+            color={FRAME}
+          />
+        </Fragment>
+      ))}
       <Wheel at={FRONT_AXLE} hubHalfWidth={FORK_DROPOUT} />
     </group>
   );
