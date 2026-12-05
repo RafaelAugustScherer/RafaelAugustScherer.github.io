@@ -6,6 +6,7 @@ import { APPS } from '../registry';
 import { useOS } from '../osContext';
 import { useDiscoveries } from '../discoveries/discoveriesContext';
 import DiscoveryCounter from '../discoveries/DiscoveryCounter';
+import { nameOnScreen } from '../presence/visitorName';
 
 const Bar = styled.div`
   position: absolute;
@@ -136,7 +137,7 @@ const MenuBar = ({ onSignIn }: { onSignIn: () => void }) => {
           </button>
         </Lang>
         <span>
-          <Dot /> {state.user}
+          <Dot /> {nameOnScreen(state.user)}
         </span>
         <span>{time}</span>
         {isGuest ? (

@@ -2,6 +2,7 @@ import './translation/i18n';
 import { GlobalOSStyle } from './os/GlobalOSStyle';
 import { OSProvider } from './os/osStore';
 import { DiscoveriesProvider } from './os/discoveries/DiscoveriesProvider';
+import { PresenceProvider } from './os/presence/PresenceProvider';
 import { RoomStage } from './os/room/RoomStage';
 import { NarratorProvider } from './os/narrator/NarratorProvider';
 import Narrator from './os/narrator/Narrator';
@@ -36,20 +37,22 @@ const App = () => {
         <MobilePortfolio />
       ) : (
         <DiscoveriesProvider>
-          <OSProvider>
-            <NarratorProvider>
-              <RoomStage
-                hud={
-                  <>
-                    <Narrator />
-                    {depth === 0 && <DiscoveryToast />}
-                  </>
-                }
-              >
-                <Desktop />
-              </RoomStage>
-            </NarratorProvider>
-          </OSProvider>
+          <PresenceProvider>
+            <OSProvider>
+              <NarratorProvider>
+                <RoomStage
+                  hud={
+                    <>
+                      <Narrator />
+                      {depth === 0 && <DiscoveryToast />}
+                    </>
+                  }
+                >
+                  <Desktop />
+                </RoomStage>
+              </NarratorProvider>
+            </OSProvider>
+          </PresenceProvider>
         </DiscoveriesProvider>
       )}
     </>

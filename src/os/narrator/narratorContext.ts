@@ -31,6 +31,14 @@ export const REACTION_LINES = [
 
 export const RETURNING_LINES = ['returning', 'returning2', 'returning3'] as const;
 export const UNMUFFLED_LINES = ['unmuffled', 'unmuffled2', 'unmuffled3'] as const;
+export const COMPANY_LINES = [
+  'company',
+  'othersWipe',
+  'othersSketch',
+  'othersBottom',
+  'othersBios',
+  'othersRoom',
+] as const;
 
 export type LineId =
   | 'intro'
@@ -40,6 +48,7 @@ export type LineId =
   | 'muffled'
   | (typeof RETURNING_LINES)[number]
   | (typeof UNMUFFLED_LINES)[number]
+  | (typeof COMPANY_LINES)[number]
   | (typeof REACTION_LINES)[number];
 
 export interface SpokenLine {

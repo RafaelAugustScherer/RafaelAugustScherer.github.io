@@ -1,7 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { NarratorContext, REACTION_LINES, RETURNING_LINES, UNMUFFLED_LINES } from './narratorContext';
+import {
+  COMPANY_LINES,
+  NarratorContext,
+  REACTION_LINES,
+  RETURNING_LINES,
+  UNMUFFLED_LINES,
+} from './narratorContext';
 import type { LineId, NarratorMode, SpokenLine } from './narratorContext';
 import { heardIntroOnEarlierVisit, rememberSaid, wasSaid } from './memory';
 import { useDiscoveries } from '../discoveries/discoveriesContext';
@@ -10,6 +16,7 @@ import type { Voice } from './voice';
 
 const HOLD_AFTER_LINE_MS = 900;
 const SILENT_LINE_MS = 6000;
+const ASIDES: readonly LineId[] = [...REACTION_LINES, ...COMPANY_LINES];
 
 const audioPath = (lang: string, id: LineId) =>
   `${import.meta.env.BASE_URL}narrator/${lang}/${id}.mp3`;
@@ -51,7 +58,7 @@ export const NarratorProvider = ({ children }: { children: ReactNode }) => {
 
   const sayOnce = useCallback(
     (id: LineId) => {
-      if (!REACTION_LINES.some((line) => line === id)) instruction.current = id;
+      if (!ASIDES.includes(id)) instruction.current = id;
       if (!wasSaid(id)) say(id);
     },
     [say]

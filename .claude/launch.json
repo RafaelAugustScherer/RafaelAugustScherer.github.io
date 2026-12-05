@@ -7,6 +7,18 @@
       "runtimeArgs": ["run", "dev"],
       "port": 5173,
       "autoPort": true
+    },
+    {
+      "name": "worker",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "worker", "run", "dev", "--", "--port", "8787"],
+      "port": 8787
+    },
+    {
+      "name": "dev-local-worker",
+      "runtimeExecutable": "env",
+      "runtimeArgs": ["VITE_STORAGE_URL=http://localhost:8787", "npx", "vite", "--port", "5174", "--strictPort"],
+      "port": 5174
     }
   ]
 }

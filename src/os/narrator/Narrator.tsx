@@ -4,10 +4,12 @@ import NarratorButton from './NarratorButton';
 import Captions from './Captions';
 import { useNarrator } from './narratorContext';
 import { useNarratorGuide } from './useNarratorGuide';
+import { useNarratorCompany } from './useNarratorCompany';
 
 const NarratorOnStage = () => {
   const { silence } = useNarrator();
   useNarratorGuide();
+  useNarratorCompany();
   useEffect(() => silence, [silence]);
 
   return (

@@ -1,5 +1,10 @@
+import { Lobby } from './lobby';
+
+export { Lobby };
+
 export interface Env {
   USER_STORE: DurableObjectNamespace;
+  LOBBY: DurableObjectNamespace<Lobby>;
 }
 
 const MAX_BODY = 256 * 1024;
@@ -59,6 +64,8 @@ export default {
     }
 
     const url = new URL(request.url);
+    if (url.pathname === '/lobby') return env.LOBBY.get(env.LOBBY.idFromName('lobby')).fetch(request);
+
     const match = url.pathname.match(/^\/fs\/([^/]+)$/);
     if (!match) return text('not found', 404);
 
