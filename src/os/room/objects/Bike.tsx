@@ -177,8 +177,8 @@ const Steering = () => {
   );
 };
 
-export const Bike = () => (
-  <group position={[1.585, 0, 0.35]} rotation={[0, 0, -0.14]}>
+export const Bike = ({ fallen }: { fallen: boolean }) => (
+  <group position={[1.585, 0, 0.35]} rotation={[0, 0, fallen ? 1.42 : -0.14]}>
     <Wheel at={REAR_AXLE} hubHalfWidth={REAR_DROPOUT} />
     <Frame />
     <Saddle />

@@ -6,6 +6,7 @@ import { useDiscoveries } from '../discoveries/discoveriesContext';
 import { useOS } from '../osContext';
 import { PROJECT_PREFIX, projectById } from '../../data/projects';
 import { THIS_YEAR, yearKey } from '../era';
+import { forgetFallout, hasFallout, rememberFallout } from '../fallout';
 import { RoomContext } from './roomContext';
 import { RoomBoundary } from './RoomBoundary';
 import Blast from './Blast';
@@ -156,11 +157,23 @@ export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNo
     screenLayer.current.style.cssText = projection.screenLayer;
   }, []);
 
+  const [fallout, setFallout] = useState(hasFallout);
+  const spreadFallout = useCallback(() => {
+    rememberFallout();
+    setFallout(true);
+  }, []);
+  const clearFallout = useCallback(() => {
+    forgetFallout();
+    setFallout(false);
+  }, []);
   const onBlastSettled = useCallback(() => discover('detonation'), [discover]);
-  const { phase, detonate } = useBlast(stage, onBlastSettled);
+  const { phase, detonate } = useBlast(stage, spreadFallout, onBlastSettled);
 
   const inRoom = view !== 'screen';
-  const value = useMemo(() => ({ stepAway, detonate }), [stepAway, detonate]);
+  const value = useMemo(
+    () => ({ stepAway, detonate, fallout, clearFallout }),
+    [stepAway, detonate, fallout, clearFallout]
+  );
 
   return (
     <RoomContext.Provider value={value}>
@@ -170,6 +183,8 @@ export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNo
             <Suspense fallback={null}>
               <RoomScene
                 year={year}
+                fallout={fallout}
+                blasting={phase === 'rumble'}
                 returning={view === 'returning'}
                 onProject={project}
                 onPick={pick}

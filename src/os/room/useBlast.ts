@@ -26,7 +26,11 @@ const QUAKE: Keyframe[] = Array.from({ length: Math.ceil(QUAKE_MS / FRAME_MS) + 
   return { transform: `translate(${x}px, ${y}px) rotate(${tilt}deg) scale(${1 + strength * 0.004})` };
 });
 
-export const useBlast = (stage: RefObject<HTMLDivElement | null>, onSettled: () => void) => {
+export const useBlast = (
+  stage: RefObject<HTMLDivElement | null>,
+  onShockwave: () => void,
+  onSettled: () => void
+) => {
   const [phase, setPhase] = useState<BlastPhase>('none');
 
   const detonate = useCallback(() => {
@@ -40,6 +44,7 @@ export const useBlast = (stage: RefObject<HTMLDivElement | null>, onSettled: () 
     const next = () => {
       if (phase === 'rumble') {
         setPhase('flash');
+        onShockwave();
         return;
       }
       setPhase('none');
@@ -47,7 +52,7 @@ export const useBlast = (stage: RefObject<HTMLDivElement | null>, onSettled: () 
     };
     const timer = window.setTimeout(next, phase === 'rumble' ? RUMBLE_MS : FLASH_MS);
     return () => window.clearTimeout(timer);
-  }, [phase, onSettled]);
+  }, [phase, onShockwave, onSettled]);
 
   return { phase, detonate };
 };

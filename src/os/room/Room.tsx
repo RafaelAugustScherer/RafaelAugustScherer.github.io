@@ -12,39 +12,95 @@ import { Backpack, ShippingBoxes } from './objects/FloorObjects';
 import { Laptop } from './objects/Laptop';
 import { PipBoy } from './objects/PipBoy';
 import { Calendar, StickyNotes, Window } from './objects/WallObjects';
+import { BlownOutWall, Wreckage } from './objects/Wreckage';
 
 const BEZEL = 0.035;
 const MONITOR_DEPTH = 0.38;
 
-const surfacesOf = (year: number) => {
+const FALLOUT_SURFACES = { floor: '#2b2620', ceiling: '#1c1915', wall: '#3d382e', sideWall: '#443e32', rug: '#3a2c2a' };
+
+const surfacesOf = (year: number, fallout: boolean) => {
+  if (fallout) return FALLOUT_SURFACES;
   if (year >= FIRST_PORTFOLIO_YEAR) return { floor: '#241d44', ceiling: '#17132a', wall: '#2a2350', sideWall: '#2f2668', rug: '#3b3270' };
   return { floor: '#3a3340', ceiling: '#2b2d3c', wall: '#454c6a', sideWall: '#4c5474', rug: '#5a4a52' };
 };
 
-const Room = ({ year, ...pick }: PickHandlers & { year: number }) => {
+interface Mood {
+  outrun: boolean;
+  fallout: boolean;
+  blasting: boolean;
+}
+
+const Lights = ({ outrun, fallout, blasting }: Mood) => {
+  if (blasting) {
+    return (
+      <>
+        <ambientLight color="#ffe9b8" intensity={2.2} />
+        <pointLight color="#fff1c0" intensity={30} decay={1.2} distance={8} position={[-1.6, 1.5, -0.5]} />
+      </>
+    );
+  }
+  if (fallout) {
+    return (
+      <>
+        <ambientLight color="#d9b98a" intensity={1.1} />
+        <pointLight color="#ff9a3c" intensity={9} decay={1.2} distance={6} position={[-1.5, 1.6, -0.5]} />
+        <pointLight color="#ffb066" intensity={5} decay={1.2} distance={5} position={[1.2, 2.4, -1.2]} />
+      </>
+    );
+  }
+  if (outrun) {
+    return (
+      <>
+        <ambientLight color="#b9a8ff" intensity={1.5} />
+        <pointLight color="#ff5fd0" intensity={7} decay={1.2} distance={6} position={[-1.4, 1.6, -0.4]} />
+        <pointLight color="#ffb340" intensity={6} decay={1.2} distance={6} position={[1.2, 2.3, 0.9]} />
+      </>
+    );
+  }
+  return (
+    <>
+      <ambientLight color="#fff1dc" intensity={1.7} />
+      <pointLight color="#ffe2b0" intensity={8} decay={1.2} distance={6} position={[0.4, 2.4, 0.2]} />
+    </>
+  );
+};
+
+const Outside = ({ outrun, fallout, blasting, wall, ...pick }: Mood & PickHandlers & { wall: string }) => {
+  if (fallout) {
+    return (
+      <Pickable id="wasteland" {...pick}>
+        <BlownOutWall wall={wall} blasting={blasting} />
+      </Pickable>
+    );
+  }
+  if (!outrun) return <Window view="dusk" />;
+  return (
+    <Pickable id="window" {...pick}>
+      <Window view={blasting ? 'blast' : 'sunset'} />
+    </Pickable>
+  );
+};
+
+interface RoomProps extends PickHandlers {
+  year: number;
+  fallout: boolean;
+  blasting: boolean;
+}
+
+const Room = ({ year, fallout, blasting, ...pick }: RoomProps) => {
   const { size } = useThree();
   const screenWidth = (SCREEN_HEIGHT * size.width) / size.height;
   const [screenX, screenY, screenZ] = SCREEN_CENTER.toArray();
 
-  const surfaces = surfacesOf(year);
+  const surfaces = surfacesOf(year, fallout);
   const outrun = year >= FIRST_PORTFOLIO_YEAR;
-  const roomWindow = <Window outrun={outrun} />;
+  const mood = { outrun, fallout, blasting };
 
   return (
     <>
       <pointLight color="#7ff3f3" intensity={2.4} decay={1.2} distance={4} position={[screenX, screenY + 0.1, screenZ + 0.7]} />
-      {outrun ? (
-        <>
-          <ambientLight color="#b9a8ff" intensity={1.5} />
-          <pointLight color="#ff5fd0" intensity={7} decay={1.2} distance={6} position={[-1.4, 1.6, -0.4]} />
-          <pointLight color="#ffb340" intensity={6} decay={1.2} distance={6} position={[1.2, 2.3, 0.9]} />
-        </>
-      ) : (
-        <>
-          <ambientLight color="#fff1dc" intensity={1.7} />
-          <pointLight color="#ffe2b0" intensity={8} decay={1.2} distance={6} position={[0.4, 2.4, 0.2]} />
-        </>
-      )}
+      <Lights {...mood} />
 
       <Box at={[0, -0.05, 0]} size={[4.4, 0.1, 4.4]} color={surfaces.floor} />
       <Box at={[0, 2.75, 0]} size={[4.4, 0.1, 4.4]} color={surfaces.ceiling} />
@@ -80,15 +136,10 @@ const Room = ({ year, ...pick }: PickHandlers & { year: number }) => {
         <PcTower at={[0.66, 0, -1.6]} />
       </Pickable>
 
-      {outrun ? (
-        <Pickable id="window" {...pick}>
-          {roomWindow}
-        </Pickable>
-      ) : (
-        roomWindow
-      )}
+      <Outside {...mood} wall={surfaces.sideWall} {...pick} />
+      {fallout && <Wreckage ceiling={surfaces.ceiling} />}
 
-      <Calendar year={year} />
+      <Calendar year={year} crooked={fallout} />
       <Pickable id="books" {...pick}>
         <EnglishBooks />
       </Pickable>
@@ -128,7 +179,7 @@ const Room = ({ year, ...pick }: PickHandlers & { year: number }) => {
       )}
       {outrun && (
         <Pickable id="bike" {...pick}>
-          <Bike />
+          <Bike fallen={fallout} />
         </Pickable>
       )}
       {year === THIS_YEAR && (

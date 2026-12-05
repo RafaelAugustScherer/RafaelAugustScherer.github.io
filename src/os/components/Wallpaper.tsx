@@ -1,13 +1,15 @@
 import styled, { keyframes } from 'styled-components';
+import { useRoom } from '../room/roomContext';
 
 const scroll = keyframes`
   to { background-position: 0 44px, 0 0; }
 `;
 
-const Root = styled.div`
+const Root = styled.div<{ $fallout: boolean }>`
   position: absolute;
   inset: 0;
   overflow: hidden;
+  filter: ${({ $fallout }) => ($fallout ? 'sepia(1) saturate(2.2) hue-rotate(-18deg) brightness(0.85)' : 'none')};
   background: radial-gradient(120% 80% at 50% 96%, #2a0b46 0%, #12082a 45%, var(--ground) 78%);
 `;
 
@@ -84,13 +86,17 @@ const Crt = styled.div`
   }
 `;
 
-const Wallpaper = () => (
-  <Root>
-    <Sun />
-    <Horizon />
-    <Floor />
-    <Crt />
-  </Root>
-);
+const Wallpaper = () => {
+  const { fallout } = useRoom();
+
+  return (
+    <Root $fallout={fallout}>
+      <Sun />
+      <Horizon />
+      <Floor />
+      <Crt />
+    </Root>
+  );
+};
 
 export default Wallpaper;

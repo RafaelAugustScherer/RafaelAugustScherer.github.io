@@ -20,6 +20,7 @@ export const DISCOVERIES = [
   'deck',
   'bike',
   'window',
+  'wasteland',
   'tower',
   'bios',
   'dos',

@@ -22,10 +22,12 @@ const Holder = styled.div<{ $pointing: boolean }>`
 
 interface RoomSceneProps extends CameraRigProps {
   year: number;
+  fallout: boolean;
+  blasting: boolean;
   onPick: (id: PickableId) => void;
 }
 
-const RoomScene = ({ year, onPick, ...rig }: RoomSceneProps) => {
+const RoomScene = ({ year, fallout, blasting, onPick, ...rig }: RoomSceneProps) => {
   const [pointing, setPointing] = useState(false);
 
   return (
@@ -37,7 +39,7 @@ const RoomScene = ({ year, onPick, ...rig }: RoomSceneProps) => {
         camera={{ fov: FOV, near: 0.02, far: 30 }}
       >
         <CameraRig {...rig} />
-        <Room year={year} onPick={onPick} onPoint={setPointing} />
+        <Room year={year} fallout={fallout} blasting={blasting} onPick={onPick} onPoint={setPointing} />
       </Canvas>
     </Holder>
   );

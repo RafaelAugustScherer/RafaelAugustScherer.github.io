@@ -3,6 +3,7 @@ import { INK, PAPER } from '../colors';
 import { Box, Cable, Picture, Tube } from '../RoomObjects';
 import type { Triple } from '../RoomObjects';
 import type { Paint } from '../useCanvasTexture';
+import { paintBlast, paintDusk, paintSunset } from './outside';
 
 const DAY_COLUMNS = [0, 1, 2, 3, 4, 5, 6];
 const DAY_ROWS = [0, 1, 2, 3, 4];
@@ -33,11 +34,11 @@ const paintCalendar = (ctx: CanvasRenderingContext2D, year: number) => {
   ctx.strokeRect(42, 68, 12, 12);
 };
 
-export const Calendar = ({ year }: { year: number }) => {
+export const Calendar = ({ year, crooked }: { year: number; crooked: boolean }) => {
   const paint = useCallback((ctx: CanvasRenderingContext2D) => paintCalendar(ctx, year), [year]);
 
   return (
-    <group position={[-0.78, 1.52, -1.99]}>
+    <group position={[-0.78, 1.52, -1.99]} rotation={[0, 0, crooked ? -0.4 : 0]}>
       <Box at={[0, 0, 0]} size={[0.34, 0.42, 0.008]} color="#cfc8b4" />
       <Box at={[0, 0.215, 0.002]} size={[0.02, 0.02, 0.012]} color={INK} />
       <Picture at={[0, 0, 0.006]} size={[0.32, 0.4]} pixels={[96, 120]} paint={paint} glowing />
@@ -95,50 +96,12 @@ export const StickyNotes = () => (
   </>
 );
 
-const paintSunset: Paint = (ctx) => {
-  const sky = ctx.createLinearGradient(0, 0, 0, 64);
-  sky.addColorStop(0, '#0b0620');
-  sky.addColorStop(0.62, '#3a1058');
-  sky.addColorStop(1, '#0b0912');
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, 96, 64);
-
-  const sun = ctx.createLinearGradient(0, 8, 0, 42);
-  sun.addColorStop(0, '#ffb340');
-  sun.addColorStop(1, '#ff00ea');
-  ctx.fillStyle = sun;
-  ctx.beginPath();
-  ctx.arc(48, 26, 17, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = '#3a1058';
-  for (let y = 26; y < 44; y += 4) ctx.fillRect(28, y, 40, 1);
-
-  ctx.fillStyle = '#0b0912';
-  ctx.fillRect(0, 42, 96, 22);
-  ctx.fillStyle = '#01fbfb';
-  for (let y = 44; y < 64; y += 5) ctx.fillRect(0, y, 96, 1);
-  for (let x = 0; x < 96; x += 12) ctx.fillRect(x, 42, 1, 22);
-};
-
-const paintDusk: Paint = (ctx) => {
-  const sky = ctx.createLinearGradient(0, 0, 0, 64);
-  sky.addColorStop(0, '#16224f');
-  sky.addColorStop(0.7, '#d9785a');
-  sky.addColorStop(1, '#f2b46a');
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, 96, 64);
-  ctx.fillStyle = '#141a2e';
-  ctx.fillRect(0, 50, 96, 14);
-  ctx.fillRect(10, 40, 14, 10);
-  ctx.fillRect(40, 34, 10, 16);
-  ctx.fillRect(66, 43, 18, 7);
-};
-
 const CACTUS: Triple = [-1.9, 0.93, -1.08];
 const CACTUS_GREEN = '#3fa860';
 
-export const Window = ({ outrun }: { outrun: boolean }) => {
+const VIEWS = { sunset: paintSunset, dusk: paintDusk, blast: paintBlast };
+
+export const Window = ({ view }: { view: keyof typeof VIEWS }) => {
   const [cactusX, sill, cactusZ] = CACTUS;
 
   return (
@@ -148,7 +111,7 @@ export const Window = ({ outrun }: { outrun: boolean }) => {
         at={[-1.965, 1.5, -0.5]}
         size={[1.4, 1]}
         pixels={[96, 64]}
-        paint={outrun ? paintSunset : paintDusk}
+        paint={VIEWS[view]}
         rotation={[0, Math.PI / 2, 0]}
         glowing
       />

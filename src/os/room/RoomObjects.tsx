@@ -8,6 +8,7 @@ export type RoomObjectId =
   | 'deck'
   | 'bike'
   | 'window'
+  | 'wasteland'
   | 'tower'
   | 'books'
   | 'firstProject'
