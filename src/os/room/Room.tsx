@@ -158,7 +158,7 @@ const Room = ({ year, ...pick }: PickHandlers & { year: number }) => {
         <FirstProject />
       </Pickable>
       {year <= 2021 && <Backpack />}
-      {year >= 2018 && year <= 2020 && (
+      {year <= 2020 && (
         <Pickable id="server" {...pick}>
           <Server />
         </Pickable>
@@ -188,7 +188,7 @@ const Room = ({ year, ...pick }: PickHandlers & { year: number }) => {
           <Laptop />
         </Pickable>
       )}
-      {year >= 2022 && (
+      {outrun && (
         <Pickable id="bike" {...pick}>
           <Bike />
         </Pickable>
