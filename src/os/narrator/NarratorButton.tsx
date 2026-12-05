@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import styled, { keyframes } from 'styled-components';
 import { useTranslation } from 'react-i18next';
+import { useOS } from '../osContext';
 import { useNarrator } from './narratorContext';
 import type { NarratorMode } from './narratorContext';
 
@@ -89,7 +90,7 @@ const Corner = styled.div`
   bottom: 18px;
   z-index: 350;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 12px;
   pointer-events: auto;
 `;
@@ -187,6 +188,7 @@ const rememberStarted = () => {
 
 const NarratorButton = () => {
   const { t } = useTranslation();
+  const { state } = useOS();
   const { mode, toggle, repeat } = useNarrator();
   const [showHint] = useState(() => !startedBefore());
   const calling = mode === 'off' && showHint;
@@ -210,7 +212,7 @@ const NarratorButton = () => {
           {mode === 'muffled' && <path className="gag" d={GAG_PATH} fill="currentColor" />}
         </svg>
       </Button>
-      {mode === 'on' && (
+      {mode === 'on' && state.screen === 'desktop' && (
         <Repeat aria-label={t('narrator.repeat')} title={t('narrator.repeat')} onClick={repeat}>
           <svg viewBox="0 0 7 10" shapeRendering="crispEdges" aria-hidden>
             <path d={QUESTION_PATH} fill="currentColor" />
