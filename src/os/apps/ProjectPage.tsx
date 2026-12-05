@@ -170,7 +170,7 @@ const Missing = styled.div`
   color: var(--text-faint);
 `;
 
-const ProjectPage = ({ id }: { id: string }) => {
+const ProjectPage = ({ id, onOpenWebsite }: { id: string; onOpenWebsite: (url: string) => void }) => {
   const { t } = useTranslation();
   const project = projectById(t, id);
   const [active, setActive] = useState(0);
@@ -178,6 +178,7 @@ const ProjectPage = ({ id }: { id: string }) => {
   if (!project) return <Missing>404 — {id}</Missing>;
 
   const shots = project.shots;
+  const website = project.website;
   const current = Math.min(active, shots.length - 1);
   const step = (delta: number) => setActive((i) => (i + delta + shots.length) % shots.length);
 
@@ -241,8 +242,14 @@ const ProjectPage = ({ id }: { id: string }) => {
         </Gallery>
 
         <Links>
-          {project.website && (
-            <a href={project.website} target="_blank" rel="noopener noreferrer">
+          {website && (
+            <a
+              href={website}
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenWebsite(website);
+              }}
+            >
               {t('os.projects.openWeb')}
             </a>
           )}
@@ -250,7 +257,7 @@ const ProjectPage = ({ id }: { id: string }) => {
             {t('os.projects.source')}
           </a>
         </Links>
-        {!project.website && <NoLive>{t('os.projects.noLive')}</NoLive>}
+        {!website && <NoLive>{t('os.projects.noLive')}</NoLive>}
       </Inner>
     </Scroll>
   );

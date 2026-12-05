@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import styled from 'styled-components';
-import { ArrowLeft, ArrowRight, Compass, ExternalLink, Frown, Globe, Lock, RotateCw } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Compass, ExternalLink, Frown, Globe, Lock, Plus, RotateCw, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { WindowInstance } from '../types';
 import projectsData, { PROJECT_PREFIX } from '../../data/projects';
@@ -11,12 +11,71 @@ const HOME = 'home';
 const LINKEDIN = 'https://www.linkedin.com/in/rafaelaugustscherer/';
 const isProjectUrl = (url: string) => url.startsWith(PROJECT_PREFIX);
 const projectIdOf = (url: string) => url.slice(PROJECT_PREFIX.length);
+const draftOf = (url: string) => (url === HOME ? '' : url);
+
+interface Tab {
+  id: number;
+  history: string[];
+  index: number;
+  reloadKey: number;
+}
+
+const currentOf = (tab: Tab) => tab.history[tab.index];
 
 const Wrap = styled.div`
   display: flex;
   flex-direction: column;
   height: 100%;
   background: var(--surface);
+`;
+
+const TabStrip = styled.div`
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 5px 8px 0;
+  flex: none;
+  background: var(--surface-3);
+`;
+
+const TabItem = styled.div<{ $active: boolean }>`
+  display: flex;
+  align-items: center;
+  flex: 0 1 180px;
+  min-width: 0;
+  height: 26px;
+  padding-right: 3px;
+  border: 1px solid ${({ $active }) => ($active ? 'var(--line)' : 'transparent')};
+  border-bottom: none;
+  background: ${({ $active }) => ($active ? 'var(--surface-2)' : 'transparent')};
+  color: ${({ $active }) => ($active ? 'var(--text)' : 'var(--text-dim)')};
+  &:hover { color: var(--text); }
+`;
+
+const TabName = styled.button`
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px 0 10px;
+  font-family: var(--ui);
+  font-size: 12px;
+  color: inherit;
+  text-align: left;
+  svg { flex: none; }
+  span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+`;
+
+const TabBtn = styled.button`
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--text-faint);
+  &:hover { color: var(--cyan); background: var(--surface); }
 `;
 
 const Toolbar = styled.div`
@@ -70,6 +129,11 @@ const Screen = styled.div`
   position: relative;
   background: #fff;
   iframe { width: 100%; height: 100%; border: 0; display: block; }
+`;
+
+const Pane = styled.div`
+  position: absolute;
+  inset: 0;
 `;
 
 const Oops = styled.div`
@@ -198,9 +262,10 @@ const blocksEmbed = (url: string): boolean => {
   }
 };
 
-const sameOrigin = (url: string): boolean => {
+const isThisPortfolio = (url: string): boolean => {
   try {
-    return new URL(url).origin === window.location.origin;
+    const { origin, pathname } = new URL(url);
+    return origin === window.location.origin && pathname === import.meta.env.BASE_URL;
   } catch {
     return false;
   }
@@ -209,7 +274,7 @@ const sameOrigin = (url: string): boolean => {
 const nestToken = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 
 const embedSrcOf = (url: string): string => {
-  if (!sameOrigin(url)) return url;
+  if (!isThisPortfolio(url)) return url;
   const u = new URL(url);
   u.searchParams.set('__nest', nestToken());
   return u.toString();
@@ -233,7 +298,7 @@ const EmbedView = ({ url, title, onHome }: { url: string; title: string; onHome:
   }, []);
 
   useEffect(() => {
-    if (sameOrigin(url)) discover('nested');
+    if (isThisPortfolio(url)) discover('nested');
   }, [url, discover]);
 
   if (status === 'blocked') {
@@ -269,19 +334,47 @@ const BrowserApp = ({ win }: { win: WindowInstance }) => {
   const { t } = useTranslation();
   const projects = useMemo(() => projectsData(t), [t]);
   const initial = normalize((win.props.url as string) ?? HOME);
-  const [history, setHistory] = useState<string[]>([initial]);
-  const [index, setIndex] = useState(0);
-  const [draft, setDraft] = useState(initial === HOME ? '' : initial);
-  const [reloadKey, setReloadKey] = useState(0);
+  const [tabs, setTabs] = useState<Tab[]>([{ id: 0, history: [initial], index: 0, reloadKey: 0 }]);
+  const [activeId, setActiveId] = useState(0);
+  const [draft, setDraft] = useState(draftOf(initial));
+  const nextTabId = useRef(1);
   const lastProp = useRef<string | undefined>(win.props.url as string | undefined);
 
-  const current = history[index];
+  const active = tabs.find((tab) => tab.id === activeId) ?? tabs[0];
+  const current = currentOf(active);
+
+  const changeActive = (change: (tab: Tab) => Tab) => {
+    setTabs((all) => all.map((tab) => (tab.id === active.id ? change(tab) : tab)));
+  };
 
   const go = (rawUrl: string) => {
     const url = normalize(rawUrl);
-    setHistory((h) => [...h.slice(0, index + 1), url]);
-    setIndex((i) => i + 1);
-    setDraft(url === HOME ? '' : url);
+    changeActive((tab) => ({ ...tab, history: [...tab.history.slice(0, tab.index + 1), url], index: tab.index + 1 }));
+    setDraft(draftOf(url));
+  };
+
+  const step = (delta: number) => {
+    changeActive((tab) => ({ ...tab, index: tab.index + delta }));
+    setDraft(draftOf(active.history[active.index + delta]));
+  };
+
+  const selectTab = (tab: Tab) => {
+    setActiveId(tab.id);
+    setDraft(draftOf(currentOf(tab)));
+  };
+
+  const openTab = (rawUrl: string) => {
+    const tab = { id: nextTabId.current, history: [normalize(rawUrl)], index: 0, reloadKey: 0 };
+    nextTabId.current += 1;
+    setTabs((all) => [...all, tab]);
+    selectTab(tab);
+  };
+
+  const closeTab = (id: number) => {
+    const position = tabs.findIndex((tab) => tab.id === id);
+    const remaining = tabs.filter((tab) => tab.id !== id);
+    setTabs(remaining);
+    if (id === active.id) selectTab(remaining[Math.min(position, remaining.length - 1)]);
   };
 
   useEffect(() => {
@@ -293,41 +386,74 @@ const BrowserApp = ({ win }: { win: WindowInstance }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [win.props.url]);
 
-  const back = () => {
-    if (index > 0) {
-      setIndex(index - 1);
-      setDraft(history[index - 1] === HOME ? '' : history[index - 1]);
-    }
-  };
-  const forward = () => {
-    if (index < history.length - 1) {
-      setIndex(index + 1);
-      setDraft(history[index + 1] === HOME ? '' : history[index + 1]);
-    }
-  };
-
   const bookmarks = [
     ...projects.map((p) => ({ label: p.name, url: `${PROJECT_PREFIX}${p.id}`, sub: p.tech.join(' · ') })),
     { label: 'GitHub', url: 'https://github.com/RafaelAugustScherer', sub: 'github.com' },
     { label: 'LinkedIn', url: LINKEDIN, sub: 'linkedin.com' },
   ];
 
-  const nonHomeScreen = isProjectUrl(current) ? (
-    <ProjectPage id={projectIdOf(current)} />
-  ) : (
-    <EmbedView key={`${current}-${reloadKey}`} url={current} title={win.title} onHome={() => go(HOME)} />
-  );
+  const titleOf = (url: string): string => {
+    if (url === HOME) return t('os.browser.start');
+    const project = projects.find((p) => url === `${PROJECT_PREFIX}${p.id}` || url === p.website);
+    return project ? project.name : hostOf(url);
+  };
+
+  const screenOf = (tab: Tab) => {
+    const url = currentOf(tab);
+    if (url === HOME) {
+      return (
+        <Start>
+          <StartTitle>{t('os.browser.title')}</StartTitle>
+          <Grid>
+            {bookmarks.map((b) => (
+              <Tile key={b.label} onClick={() => go(b.url)}>
+                <strong>{b.label}</strong>
+                <span>{b.sub}</span>
+              </Tile>
+            ))}
+          </Grid>
+        </Start>
+      );
+    }
+    if (isProjectUrl(url)) return <ProjectPage id={projectIdOf(url)} onOpenWebsite={openTab} />;
+    return <EmbedView key={`${url}-${tab.reloadKey}`} url={url} title={titleOf(url)} onHome={() => go(HOME)} />;
+  };
 
   return (
     <Wrap>
+      <TabStrip>
+        {tabs.map((tab) => (
+          <TabItem key={tab.id} $active={tab.id === active.id}>
+            <TabName aria-current={tab.id === active.id} onClick={() => selectTab(tab)}>
+              {currentOf(tab) !== HOME && !isProjectUrl(currentOf(tab)) && <Globe size={11} />}
+              <span>{titleOf(currentOf(tab))}</span>
+            </TabName>
+            {tabs.length > 1 && (
+              <TabBtn aria-label={t('os.browser.closeTab')} onClick={() => closeTab(tab.id)}>
+                <X size={12} />
+              </TabBtn>
+            )}
+          </TabItem>
+        ))}
+        <TabBtn aria-label={t('os.browser.addTab')} onClick={() => openTab(HOME)}>
+          <Plus size={13} />
+        </TabBtn>
+      </TabStrip>
       <Toolbar>
-        <NavBtn aria-label={t('os.browser.back')} disabled={index === 0} onClick={back}>
+        <NavBtn aria-label={t('os.browser.back')} disabled={active.index === 0} onClick={() => step(-1)}>
           <ArrowLeft size={15} />
         </NavBtn>
-        <NavBtn aria-label={t('os.browser.forward')} disabled={index >= history.length - 1} onClick={forward}>
+        <NavBtn
+          aria-label={t('os.browser.forward')}
+          disabled={active.index >= active.history.length - 1}
+          onClick={() => step(1)}
+        >
           <ArrowRight size={15} />
         </NavBtn>
-        <NavBtn aria-label={t('os.browser.reload')} onClick={() => setReloadKey((k) => k + 1)}>
+        <NavBtn
+          aria-label={t('os.browser.reload')}
+          onClick={() => changeActive((tab) => ({ ...tab, reloadKey: tab.reloadKey + 1 }))}
+        >
           <RotateCw size={14} />
         </NavBtn>
         <NavBtn aria-label={t('os.browser.start')} onClick={() => go(HOME)}>
@@ -365,21 +491,11 @@ const BrowserApp = ({ win }: { win: WindowInstance }) => {
         )}
       </Toolbar>
       <Screen>
-        {current === HOME ? (
-          <Start>
-            <StartTitle>{t('os.browser.title')}</StartTitle>
-            <Grid>
-              {bookmarks.map((b) => (
-                <Tile key={b.label} onClick={() => go(b.url)}>
-                  <strong>{b.label}</strong>
-                  <span>{b.sub}</span>
-                </Tile>
-              ))}
-            </Grid>
-          </Start>
-        ) : (
-          nonHomeScreen
-        )}
+        {tabs.map((tab) => (
+          <Pane key={tab.id} hidden={tab.id !== active.id}>
+            {screenOf(tab)}
+          </Pane>
+        ))}
       </Screen>
     </Wrap>
   );
