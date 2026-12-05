@@ -261,7 +261,9 @@
       "save": "F10  Salvar e reiniciar",
       "exit": "Esc  Sair sem salvar",
       "earlier": "Ano anterior",
-      "later": "Ano seguinte"
+      "later": "Ano seguinte",
+      "stops": "Anos registrados",
+      "changed": "Naquele ano"
     },
     "dos": {
       "banner": "RAS-DOS {{year}}",
@@ -285,6 +287,18 @@
     },
     "mobile": {
       "pocket": "Edição de bolso. O sistema completo, e tudo o que está escondido nele, precisa de uma tela maior."
+    },
+    "years": {
+      "2014": "Nada registrado. A história ainda não começou.",
+      "2015": "Começam as aulas de inglês na Success English.",
+      "2017": "Começa o IFSul. As primeiras linhas de código.",
+      "2018": "Primeiro emprego: Kunden Systems.",
+      "2020": "Técnico de TI na Renovare Telecom.",
+      "2021": "Trybe: 1500 horas aprendendo a programar.",
+      "2022": "Primeiro emprego como desenvolvedor, na MadeiraMadeira. Primeiro portfólio.",
+      "2023": "Começa Ciência da Computação na Feevale.",
+      "2024": "Entrada na Gupy.",
+      "now": "Hoje."
     }
   },
   "narrator": {

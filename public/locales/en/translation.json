@@ -261,7 +261,9 @@
       "save": "F10  Save and restart",
       "exit": "Esc  Exit without saving",
       "earlier": "Earlier year",
-      "later": "Later year"
+      "later": "Later year",
+      "stops": "Years on record",
+      "changed": "That year"
     },
     "dos": {
       "banner": "RAS-DOS {{year}}",
@@ -285,6 +287,18 @@
     },
     "mobile": {
       "pocket": "Pocket edition. The full system, and everything hidden in it, needs a bigger screen."
+    },
+    "years": {
+      "2014": "Nothing on record. The story has not started.",
+      "2015": "English classes begin at Success English.",
+      "2017": "IFSul begins. The first lines of code.",
+      "2018": "First job: Kunden Systems.",
+      "2020": "IT technician at Renovare Telecom.",
+      "2021": "Trybe: 1500 hours of learning to code.",
+      "2022": "First developer job, at MadeiraMadeira. First portfolio.",
+      "2023": "Computer Science at Feevale begins.",
+      "2024": "Joined Gupy.",
+      "now": "Today."
     }
   },
   "narrator": {

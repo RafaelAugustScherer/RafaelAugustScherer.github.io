@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import { useDiscoveries } from '../discoveries/discoveriesContext';
-import { EARLIEST_YEAR, THIS_YEAR, eraOf, readYear, recordsUntil, rememberYear } from '../era';
+import { YEARS, eraOf, readYear, recordsUntil, rememberYear, yearKey } from '../era';
 
 const Screen = styled.div`
   position: absolute;
@@ -52,6 +52,11 @@ const Fields = styled.dl`
   }
 `;
 
+const Stop = styled.span<{ $current: boolean }>`
+  margin-right: 12px;
+  color: ${({ $current }) => ($current ? '#ffff54' : '#8a8ad8')};
+`;
+
 const Keys = styled.div`
   display: flex;
   flex-wrap: wrap;
@@ -70,8 +75,8 @@ const BiosScreen = ({ onExit }: { onExit: () => void }) => {
     discover('bios');
   }, [discover]);
 
-  const earlier = useCallback(() => setYear((now) => Math.max(EARLIEST_YEAR, now - 1)), []);
-  const later = useCallback(() => setYear((now) => Math.min(THIS_YEAR, now + 1)), []);
+  const earlier = useCallback(() => setYear((now) => YEARS[Math.max(0, YEARS.indexOf(now) - 1)]), []);
+  const later = useCallback(() => setYear((now) => YEARS[Math.min(YEARS.length - 1, YEARS.indexOf(now) + 1)]), []);
   const save = useCallback(() => {
     rememberYear(year);
     onExit();
@@ -105,6 +110,16 @@ const BiosScreen = ({ onExit }: { onExit: () => void }) => {
             ►
           </button>
         </dd>
+        <dt>{t('os.bios.stops')}</dt>
+        <dd>
+          {YEARS.map((stop) => (
+            <Stop key={stop} $current={stop === year}>
+              {stop}
+            </Stop>
+          ))}
+        </dd>
+        <dt>{t('os.bios.changed')}</dt>
+        <dd>{t(`os.years.${yearKey(year)}`)}</dd>
         <dt>{t('os.bios.records')}</dt>
         <dd>{recordsUntil(year).length}</dd>
         <dt>{t('os.bios.boots')}</dt>
