@@ -12,13 +12,11 @@ export interface PastAction {
   action: SharedAction;
 }
 
-export interface ClientMessage {
-  type: 'did';
-  action: SharedAction;
-}
+export type ClientMessage = { type: 'did'; action: SharedAction } | { type: 'cursor'; x: number; y: number };
 
 export type ServerMessage =
   | { type: 'welcome'; visitors: Visitor[]; recent: PastAction[] }
   | { type: 'joined'; visitor: Visitor }
   | { type: 'left'; id: string }
-  | { type: 'did'; past: PastAction };
+  | { type: 'did'; past: PastAction }
+  | { type: 'cursor'; id: string; x: number; y: number };

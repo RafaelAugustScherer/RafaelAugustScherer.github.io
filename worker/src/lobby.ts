@@ -1,7 +1,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { isVisitorName } from '../../src/os/presence/names';
 import { SHARED_ACTIONS } from '../../src/os/presence/protocol';
-import type { PastAction, ServerMessage, SharedAction, Visitor } from '../../src/os/presence/protocol';
+import type { ClientMessage, PastAction, ServerMessage, Visitor } from '../../src/os/presence/protocol';
 
 const MAX_VISITORS = 64;
 const KEPT_ACTIONS = 20;
@@ -17,10 +17,16 @@ const send = (socket: WebSocket, message: ServerMessage) => {
   }
 };
 
-const sharedActionIn = (raw: string): SharedAction | undefined => {
+const onDesktop = (position: unknown): position is number =>
+  typeof position === 'number' && position >= 0 && position <= 1;
+
+const clientMessageIn = (raw: string): ClientMessage | undefined => {
   try {
-    const { type, action } = JSON.parse(raw) as { type?: unknown; action?: unknown };
-    return type === 'did' ? SHARED_ACTIONS.find((known) => known === action) : undefined;
+    const { type, action, x, y } = JSON.parse(raw) as Record<string, unknown>;
+    const known = SHARED_ACTIONS.find((shared) => shared === action);
+    if (type === 'did' && known) return { type, action: known };
+    if (type === 'cursor' && onDesktop(x) && onDesktop(y)) return { type, x, y };
+    return undefined;
   } catch {
     return undefined;
   }
@@ -46,9 +52,14 @@ export class Lobby extends DurableObject {
 
   async webSocketMessage(socket: WebSocket, raw: string | ArrayBuffer) {
     if (typeof raw !== 'string' || raw.length > MAX_MESSAGE) return;
-    const action = sharedActionIn(raw);
-    if (!action) return;
-    const past: PastAction = { name: visitorOf(socket).name, action };
+    const message = clientMessageIn(raw);
+    if (!message) return;
+    const visitor = visitorOf(socket);
+    if (message.type === 'cursor') {
+      this.tellOthers(socket, { type: 'cursor', id: visitor.id, x: message.x, y: message.y });
+      return;
+    }
+    const past: PastAction = { name: visitor.name, action: message.action };
     const recent = (await this.ctx.storage.get<PastAction[]>('recent')) ?? [];
     await this.ctx.storage.put('recent', [...recent, past].slice(-KEPT_ACTIONS));
     this.tellOthers(socket, { type: 'did', past });

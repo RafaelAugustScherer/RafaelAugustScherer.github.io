@@ -13,6 +13,7 @@ import DesktopIcons from './DesktopIcons';
 import CursorTrail from './CursorTrail';
 import Sketchpad from './Sketchpad';
 import ProjectsWidget from './ProjectsWidget';
+import Visitors from '../presence/Visitors';
 import Window from './Window';
 import Dock from './Dock';
 import BootScreen from './BootScreen';
@@ -274,6 +275,7 @@ const Desktop = () => {
                 <Window key={win.id} win={win} active={!win.minimized && win.z === topZ} />
               ))}
             </WindowsLayer>
+            <Visitors />
           </Surface>
           <Dock overSketch={sketchActive} />
           {signInOpen && <LoginScreen onClose={() => setSignInOpen(false)} />}
