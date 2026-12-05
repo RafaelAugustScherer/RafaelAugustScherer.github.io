@@ -113,8 +113,8 @@ const BiosScreen = ({ onExit }: { onExit: () => void }) => {
         <dt>{t('os.bios.stops')}</dt>
         <dd>
           {YEARS.map((stop) => (
-            <Stop key={stop} $current={stop === year}>
-              {stop}
+            <Stop key={stop} $current={stop === year} aria-current={stop === year}>
+              {stop === year ? `[${stop}]` : stop}
             </Stop>
           ))}
         </dd>
