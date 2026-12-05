@@ -3,6 +3,9 @@ import type { ComponentType } from 'react';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import { Circle as CircleIcon, Dot, Eraser, Slash, X } from 'lucide-react';
+import { useLive } from '../presence/presenceContext';
+import { drawShape, scaled } from './sketchShapes';
+import type { Shape } from '../presence/protocol';
 
 const NEON = '146, 228, 46';
 
@@ -12,11 +15,6 @@ interface Pt {
   x: number;
   y: number;
 }
-
-type Shape =
-  | { kind: 'point'; x: number; y: number }
-  | { kind: 'line'; x1: number; y1: number; x2: number; y2: number }
-  | { kind: 'circle'; cx: number; cy: number; r: number };
 
 const isDesktop = (target: EventTarget | null) => {
   const el = target as HTMLElement | null;
@@ -121,6 +119,7 @@ const TOOLS: ToolDef[] = [
 
 const Sketchpad = ({ onActiveChange }: { onActiveChange: (active: boolean) => void }) => {
   const { t } = useTranslation();
+  const { shareSketch } = useLive();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [active, setActive] = useState(false);
   const [tool, setTool] = useState<Tool>('point');
@@ -131,6 +130,17 @@ const Sketchpad = ({ onActiveChange }: { onActiveChange: (active: boolean) => vo
   const pendingRef = useRef<Pt | null>(null);
   const cursorRef = useRef({ x: 0, y: 0, inside: false });
   const startLoopRef = useRef<() => void>(() => {});
+
+  const setShapes = useCallback(
+    (shapes: Shape[]) => {
+      shapesRef.current = shapes;
+      const rect = canvasRef.current?.getBoundingClientRect();
+      if (rect) shareSketch(shapes.map((shape) => scaled(shape, 1 / rect.width, 1 / rect.height)));
+    },
+    [shareSketch]
+  );
+
+  const addShape = useCallback((shape: Shape) => setShapes([...shapesRef.current, shape]), [setShapes]);
 
   const chooseTool = useCallback((t: Tool) => {
     toolRef.current = t;
@@ -149,16 +159,16 @@ const Sketchpad = ({ onActiveChange }: { onActiveChange: (active: boolean) => vo
       pendingRef.current = at;
     } else if (at) {
       const p = pendingRef.current;
-      if (t === 'line') shapesRef.current.push({ kind: 'line', x1: p.x, y1: p.y, x2: at.x, y2: at.y });
-      else shapesRef.current.push({ kind: 'circle', cx: p.x, cy: p.y, r: Math.hypot(at.x - p.x, at.y - p.y) });
+      if (t === 'line') addShape({ kind: 'line', x1: p.x, y1: p.y, x2: at.x, y2: at.y });
+      else addShape({ kind: 'circle', cx: p.x, cy: p.y, r: Math.hypot(at.x - p.x, at.y - p.y) });
       pendingRef.current = null;
     }
-  }, []);
+  }, [addShape]);
 
   const clearShapes = useCallback(() => {
-    shapesRef.current = [];
+    setShapes([]);
     pendingRef.current = null;
-  }, []);
+  }, [setShapes]);
 
   const exit = useCallback(() => {
     activeRef.current = false;
@@ -241,11 +251,7 @@ const Sketchpad = ({ onActiveChange }: { onActiveChange: (active: boolean) => vo
       bctx.fillStyle = `rgb(${NEON})`;
       bctx.lineWidth = 2 * dpr;
 
-      for (const s of shapesRef.current) {
-        if (s.kind === 'point') dot(s.x, s.y);
-        else if (s.kind === 'line') stroke({ x: s.x1, y: s.y1 }, { x: s.x2, y: s.y2 }, false);
-        else ring(s.cx, s.cy, s.r, false);
-      }
+      for (const shape of shapesRef.current) drawShape(bctx, shape, dpr);
 
       const p = pendingRef.current;
       const c = cursorRef.current;
@@ -288,7 +294,7 @@ const Sketchpad = ({ onActiveChange }: { onActiveChange: (active: boolean) => vo
       const rect = canvas.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      shapesRef.current = [{ kind: 'point', x, y }];
+      setShapes([{ kind: 'point', x, y }]);
       pendingRef.current = null;
       cursorRef.current = { x, y, inside: true };
       activeRef.current = true;
@@ -310,7 +316,7 @@ const Sketchpad = ({ onActiveChange }: { onActiveChange: (active: boolean) => vo
       window.removeEventListener('pointerdown', onDown, true);
       window.removeEventListener('contextmenu', onCtx, true);
     };
-  }, [onActiveChange]);
+  }, [onActiveChange, setShapes]);
 
   useEffect(() => {
     if (!active) return;
@@ -343,19 +349,19 @@ const Sketchpad = ({ onActiveChange }: { onActiveChange: (active: boolean) => vo
     const y = e.clientY - rect.top;
     const t = toolRef.current;
     if (t === 'point') {
-      shapesRef.current.push({ kind: 'point', x, y });
+      addShape({ kind: 'point', x, y });
     } else if (t === 'line') {
       if (!pendingRef.current) pendingRef.current = { x, y };
       else {
         const p = pendingRef.current;
-        shapesRef.current.push({ kind: 'line', x1: p.x, y1: p.y, x2: x, y2: y });
+        addShape({ kind: 'line', x1: p.x, y1: p.y, x2: x, y2: y });
         pendingRef.current = null;
       }
     } else {
       if (!pendingRef.current) pendingRef.current = { x, y };
       else {
         const p = pendingRef.current;
-        shapesRef.current.push({ kind: 'circle', cx: p.x, cy: p.y, r: Math.hypot(x - p.x, y - p.y) });
+        addShape({ kind: 'circle', cx: p.x, cy: p.y, r: Math.hypot(x - p.x, y - p.y) });
         pendingRef.current = null;
       }
     }

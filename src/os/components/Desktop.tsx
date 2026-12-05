@@ -14,6 +14,7 @@ import CursorTrail from './CursorTrail';
 import Sketchpad from './Sketchpad';
 import ProjectsWidget from './ProjectsWidget';
 import Visitors from '../presence/Visitors';
+import OthersSketch from '../presence/OthersSketch';
 import Window from './Window';
 import Dock from './Dock';
 import BootScreen from './BootScreen';
@@ -254,6 +255,7 @@ const Desktop = () => {
           <Surface className="os-surface" onContextMenu={onSurfaceContext}>
             <CursorTrail paused={sketchActive} />
             <Sketchpad onActiveChange={onSketchActive} />
+            <OthersSketch />
             <Identity aria-hidden>
               <div className="name">Rafael Augusto Scherer</div>
               <div className="role">{t('os.about.subtitle')}</div>

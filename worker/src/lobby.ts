@@ -1,11 +1,11 @@
 import { DurableObject } from 'cloudflare:workers';
 import { isVisitorName } from '../../src/os/presence/names';
-import { SHARED_ACTIONS } from '../../src/os/presence/protocol';
-import type { ClientMessage, PastAction, ServerMessage, Visitor } from '../../src/os/presence/protocol';
+import { MAX_SHAPES, SHARED_ACTIONS } from '../../src/os/presence/protocol';
+import type { ClientMessage, PastAction, ServerMessage, Shape, Visitor } from '../../src/os/presence/protocol';
 
 const MAX_VISITORS = 64;
 const KEPT_ACTIONS = 20;
-const MAX_MESSAGE = 512;
+const MAX_MESSAGE = 16384;
 
 const visitorOf = (socket: WebSocket) => socket.deserializeAttachment() as Visitor;
 
@@ -20,12 +20,27 @@ const send = (socket: WebSocket, message: ServerMessage) => {
 const onDesktop = (position: unknown): position is number =>
   typeof position === 'number' && position >= 0 && position <= 1;
 
+const shapeIn = (raw: unknown): Shape | undefined => {
+  const { kind, x, y, x1, y1, x2, y2, cx, cy, r } = raw as Record<string, unknown>;
+  if (kind === 'point' && onDesktop(x) && onDesktop(y)) return { kind, x, y };
+  if (kind === 'line' && onDesktop(x1) && onDesktop(y1) && onDesktop(x2) && onDesktop(y2)) {
+    return { kind, x1, y1, x2, y2 };
+  }
+  if (kind === 'circle' && onDesktop(cx) && onDesktop(cy) && typeof r === 'number' && r >= 0 && r <= 2) {
+    return { kind, cx, cy, r };
+  }
+  return undefined;
+};
+
 const clientMessageIn = (raw: string): ClientMessage | undefined => {
   try {
-    const { type, action, x, y } = JSON.parse(raw) as Record<string, unknown>;
+    const { type, action, x, y, shapes } = JSON.parse(raw) as Record<string, unknown>;
     const known = SHARED_ACTIONS.find((shared) => shared === action);
     if (type === 'did' && known) return { type, action: known };
     if (type === 'cursor' && onDesktop(x) && onDesktop(y)) return { type, x, y };
+    if (type === 'sketch' && Array.isArray(shapes) && shapes.length <= MAX_SHAPES) {
+      return { type, shapes: shapes.flatMap((shape) => shapeIn(shape) ?? []) };
+    }
     return undefined;
   } catch {
     return undefined;
@@ -57,6 +72,10 @@ export class Lobby extends DurableObject {
     const visitor = visitorOf(socket);
     if (message.type === 'cursor') {
       this.tellOthers(socket, { type: 'cursor', id: visitor.id, x: message.x, y: message.y });
+      return;
+    }
+    if (message.type === 'sketch') {
+      this.tellOthers(socket, { type: 'sketch', id: visitor.id, shapes: message.shapes });
       return;
     }
     const past: PastAction = { name: visitor.name, action: message.action };

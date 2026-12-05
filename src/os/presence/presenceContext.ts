@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { SharedAction, Visitor } from './protocol';
+import type { Shape, SharedAction, Visitor } from './protocol';
 
 export interface PresenceContextValue {
   others: Visitor[];
@@ -12,16 +12,18 @@ export interface Cursor {
   at: number;
 }
 
-export interface CursorsContextValue {
+export interface LiveContextValue {
   cursors: Record<string, Cursor>;
+  sketches: Record<string, Shape[]>;
   moveCursor: (x: number, y: number) => void;
+  shareSketch: (shapes: Shape[]) => void;
 }
 
-export const CursorsContext = createContext<CursorsContextValue | undefined>(undefined);
+export const LiveContext = createContext<LiveContextValue | undefined>(undefined);
 
-export const useCursors = (): CursorsContextValue => {
-  const ctx = useContext(CursorsContext);
-  if (!ctx) throw new Error('useCursors must be used within PresenceProvider');
+export const useLive = (): LiveContextValue => {
+  const ctx = useContext(LiveContext);
+  if (!ctx) throw new Error('useLive must be used within PresenceProvider');
   return ctx;
 };
 
