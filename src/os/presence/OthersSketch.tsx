@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import styled from 'styled-components';
 import { drawShape, scaled } from '../components/sketchShapes';
-import { useLive } from './presenceContext';
+import { usePresence } from './presenceContext';
 
 const MAGENTA = '255, 0, 234';
 
@@ -15,7 +15,7 @@ const Canvas = styled.canvas`
 `;
 
 const OthersSketch = () => {
-  const { sketches } = useLive();
+  const { others, sketches } = usePresence();
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -34,12 +34,13 @@ const OthersSketch = () => {
       ctx.fillStyle = `rgb(${MAGENTA})`;
       ctx.shadowColor = `rgba(${MAGENTA}, 0.85)`;
       ctx.shadowBlur = 8 * dpr;
-      for (const shape of Object.values(sketches).flat()) drawShape(ctx, scaled(shape, width, height), dpr);
+      const shapes = others.flatMap((visitor) => sketches[visitor.id] ?? []);
+      for (const shape of shapes) drawShape(ctx, scaled(shape, width, height), dpr);
     };
     draw();
     window.addEventListener('resize', draw);
     return () => window.removeEventListener('resize', draw);
-  }, [sketches]);
+  }, [others, sketches]);
 
   return <Canvas ref={canvasRef} aria-hidden />;
 };

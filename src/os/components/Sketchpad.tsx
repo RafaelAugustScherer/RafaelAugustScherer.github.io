@@ -3,7 +3,7 @@ import type { ComponentType } from 'react';
 import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import { Circle as CircleIcon, Dot, Eraser, Slash, X } from 'lucide-react';
-import { useLive } from '../presence/presenceContext';
+import { useLobbyActions } from '../presence/presenceContext';
 import { drawShape, scaled } from './sketchShapes';
 import type { Shape } from '../presence/protocol';
 
@@ -119,7 +119,7 @@ const TOOLS: ToolDef[] = [
 
 const Sketchpad = ({ onActiveChange }: { onActiveChange: (active: boolean) => void }) => {
   const { t } = useTranslation();
-  const { shareSketch } = useLive();
+  const { shareSketch } = useLobbyActions();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [active, setActive] = useState(false);
   const [tool, setTool] = useState<Tool>('point');

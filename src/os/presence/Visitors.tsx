@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import styled from 'styled-components';
 import { MousePointer2 } from 'lucide-react';
-import { useLive, usePresence } from './presenceContext';
+import { useCursors, useLobbyActions, usePresence } from './presenceContext';
 
 const Layer = styled.div`
   position: absolute;
@@ -31,7 +31,8 @@ const Ghost = styled.div`
 
 const Visitors = () => {
   const { others } = usePresence();
-  const { cursors, moveCursor } = useLive();
+  const cursors = useCursors();
+  const { moveCursor } = useLobbyActions();
   const layer = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
