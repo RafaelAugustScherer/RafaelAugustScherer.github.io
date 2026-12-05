@@ -10,6 +10,7 @@ import { DISCOVERIES, useDiscoveries } from '../discoveries/discoveriesContext';
 import GIT_LOG from '../../data/gitLog';
 import { useRoom } from '../room/roomContext';
 import { THIS_YEAR } from '../era';
+import { nameOnScreen } from '../presence/visitorName';
 
 const Screen = styled.div`
   height: 100%;
@@ -51,7 +52,7 @@ const TerminalApp = () => {
   const { state, childrenOf, nodeById, createNode, deleteNode, wipe, reboot } = useOS();
   const { found, discover } = useDiscoveries();
   const { stepAway } = useRoom();
-  const user = state.user ?? 'guest';
+  const user = nameOnScreen(state.user);
 
   const wrapRef = useRef<HTMLDivElement>(null);
   const termRef = useRef<Terminal | null>(null);
