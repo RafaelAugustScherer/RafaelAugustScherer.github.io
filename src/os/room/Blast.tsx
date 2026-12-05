@@ -28,6 +28,11 @@ const fade = keyframes`
   100% { opacity: 0; }
 `;
 
+const glow = keyframes`
+  from { opacity: 0.35; }
+  to { opacity: 0; }
+`;
+
 const Debris = styled.div`
   position: fixed;
   inset: 0;
@@ -53,6 +58,9 @@ const Flash = styled.div`
   background: #fff6dc;
   pointer-events: none;
   animation: ${fade} ${FLASH_MS}ms ease-out both;
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: ${glow};
+  }
 `;
 
 const Blast = ({ phase }: { phase: BlastPhase }) => {

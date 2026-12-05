@@ -3,7 +3,6 @@ import { INK, PAPER } from '../colors';
 import { Box, Cable, Picture, Tube } from '../RoomObjects';
 import type { Triple } from '../RoomObjects';
 import type { Paint } from '../useCanvasTexture';
-import { paintBlast, paintDusk, paintSunset } from './outside';
 
 const DAY_COLUMNS = [0, 1, 2, 3, 4, 5, 6];
 const DAY_ROWS = [0, 1, 2, 3, 4];
@@ -99,9 +98,7 @@ export const StickyNotes = () => (
 const CACTUS: Triple = [-1.9, 0.93, -1.08];
 const CACTUS_GREEN = '#3fa860';
 
-const VIEWS = { sunset: paintSunset, dusk: paintDusk, blast: paintBlast };
-
-export const Window = ({ view }: { view: keyof typeof VIEWS }) => {
+export const Window = ({ paint }: { paint: Paint }) => {
   const [cactusX, sill, cactusZ] = CACTUS;
 
   return (
@@ -111,7 +108,7 @@ export const Window = ({ view }: { view: keyof typeof VIEWS }) => {
         at={[-1.965, 1.5, -0.5]}
         size={[1.4, 1]}
         pixels={[96, 64]}
-        paint={VIEWS[view]}
+        paint={paint}
         rotation={[0, Math.PI / 2, 0]}
         glowing
       />

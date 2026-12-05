@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import { usePresence } from '../presence/presenceContext';
 import { reducedMotion } from './reducedMotion';
@@ -50,12 +50,14 @@ export const useBlast = (
   onSettled: () => void
 ) => {
   const [phase, setPhase] = useState<BlastPhase>('none');
+  const blasting = useRef(false);
 
   const detonate = useCallback(() => {
-    if (phase !== 'none') return;
+    if (blasting.current) return;
+    blasting.current = true;
     setPhase('rumble');
     if (!reducedMotion.matches) stage.current?.animate(QUAKE, { duration: QUAKE_MS });
-  }, [phase, stage]);
+  }, [stage]);
 
   useEffect(() => {
     if (phase === 'none') return;
@@ -65,6 +67,7 @@ export const useBlast = (
         onShockwave();
         return;
       }
+      blasting.current = false;
       setPhase('none');
       onSettled();
     };

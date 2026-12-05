@@ -11,6 +11,7 @@ import { FirstProject } from './objects/FirstProject';
 import { Backpack, ShippingBoxes } from './objects/FloorObjects';
 import { Laptop } from './objects/Laptop';
 import { PipBoy } from './objects/PipBoy';
+import { paintBlast, paintDusk, paintSunset } from './objects/outside';
 import { Calendar, StickyNotes, Window } from './objects/WallObjects';
 import { BlownOutWall, Wreckage } from './objects/Wreckage';
 
@@ -74,10 +75,10 @@ const Outside = ({ outrun, fallout, blasting, wall, ...pick }: Mood & PickHandle
       </Pickable>
     );
   }
-  if (!outrun) return <Window view="dusk" />;
+  if (!outrun) return <Window paint={paintDusk} />;
   return (
     <Pickable id="window" {...pick}>
-      <Window view={blasting ? 'blast' : 'sunset'} />
+      <Window paint={blasting ? paintBlast : paintSunset} />
     </Pickable>
   );
 };

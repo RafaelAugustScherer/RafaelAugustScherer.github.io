@@ -55,9 +55,6 @@ const sketchesAfter = (sketches: Sketches, message: ServerMessage): Sketches => 
 
 const isByOthers = (past: PastAction) => past.name !== visitorName;
 
-const isDetonationNearby = (message: ServerMessage): boolean =>
-  message.type === 'did' && isByOthers(message.past) && message.past.action === 'detonation';
-
 const heardIn = (message: ServerMessage): SharedAction | undefined => {
   if (message.type === 'welcome') return message.recent.findLast(isByOthers)?.action;
   if (message.type === 'did' && isByOthers(message.past)) return message.past.action;
@@ -100,7 +97,7 @@ export const PresenceProvider = ({ children }: { children: ReactNode }) => {
       setSketches((all) => sketchesAfter(all, message));
       const action = heardIn(message);
       if (action) setHeard(action);
-      if (isDetonationNearby(message)) setTremors((count) => count + 1);
+      if (message.type === 'did' && action === 'detonation') setTremors((count) => count + 1);
       if (message.type === 'welcome') report();
       const someoneNew = message.type === 'welcome' || message.type === 'joined';
       if (someoneNew && ownSketch.current.length) send({ type: 'sketch', shapes: ownSketch.current });

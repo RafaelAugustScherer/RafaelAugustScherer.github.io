@@ -311,8 +311,8 @@ const EmbedView = ({ url, title, onHome }: { url: string; title: string; onHome:
 
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
-      const fromThisTab = e.source === frame.current?.contentWindow && e.origin === TIMER_ORIGIN;
-      if (fromThisTab && isTimerAtZero(e.data)) detonate();
+      const fromTimer = e.source === frame.current?.contentWindow && e.origin === TIMER_ORIGIN;
+      if (fromTimer && isTimerAtZero(e.data)) detonate();
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
