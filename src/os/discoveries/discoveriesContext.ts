@@ -24,6 +24,15 @@ export const DISCOVERIES = [
   'dos',
   'noOs',
   'classic',
+  'pastRoom',
+  'books',
+  'firstProject',
+  'server',
+  'towers',
+  'notes',
+  'boxes',
+  'textbooks',
+  'laptop',
 ] as const;
 
 export type DiscoveryId = (typeof DISCOVERIES)[number];

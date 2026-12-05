@@ -340,7 +340,16 @@
       "returning3": "Oh, it is you. Welcome back. No tour this time. If you get lost, press the question mark next to the microphone and I will repeat my last instruction. The counter in the top bar is still not full, and I am not telling you why.",
       "unmuffled2": "Much better. I was starting to like the quiet, though.",
       "unmuffled3": "There I am. Do not do that again. Or do. It is my machine, but it is your visit.",
-      "classic": "This is the portfolio I had before this machine. A looping video, a playlist, and every badge I had earned. It all still runs. Scroll around."
+      "classic": "This is the portfolio I had before this machine. A looping video, a playlist, and every badge I had earned. It all still runs. Scroll around.",
+      "pastRoom": "Same desk, another year. Drag to look around. Things come and go in this room, so look for what is new. Click the screen when you want to sit back down.",
+      "books": "Top Notch, book one. Four years of English classes start here. Almost everything I later read about code was written in this language.",
+      "firstProject": "A phone and a Bluetooth module. My first projects at IFSul were mobile apps, built in Android Studio, talking over Bluetooth.",
+      "server": "My first job. Kunden Systems: servers, local and remote, and PL/SQL fixes on production databases. The fundamentals, I learned from the people there.",
+      "towers": "Renovare Telecom. A whole fleet of computers to install, clone and restore. This is where Linux became an everyday thing.",
+      "notes": "Trybe. Fifteen hundred hours of learning how to learn, one sticky note at a time.",
+      "boxes": "MadeiraMadeira. Carriers, shipping, and Go services handling close to a million events a day. The boxes are a coincidence. Mostly.",
+      "textbooks": "Computer Science, at Feevale. I went back to study what sits underneath everything I had been using.",
+      "laptop": "Gupy. The Admission product: everything between getting hired and actually starting. This laptop has seen a lot of TypeScript."
     },
     "repeat": "Repeat the last instruction"
   },
@@ -371,7 +380,16 @@
       "bios": "Entered the BIOS",
       "dos": "Booted an older year",
       "noOs": "Went back too far",
-      "classic": "Opened an older portfolio"
+      "classic": "Opened an older portfolio",
+      "pastRoom": "Stepped back in another year",
+      "books": "Opened the English books",
+      "firstProject": "Found the first project",
+      "server": "Found the first job",
+      "towers": "Counted the cloned machines",
+      "notes": "Read the sticky notes",
+      "boxes": "Checked the shipping boxes",
+      "textbooks": "Picked up the textbooks",
+      "laptop": "Opened the work laptop"
     }
   }
 }

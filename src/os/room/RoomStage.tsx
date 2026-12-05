@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useDiscoveries } from '../discoveries/discoveriesContext';
 import { useOS } from '../osContext';
 import { PROJECT_PREFIX, projectById } from '../../data/projects';
+import { THIS_YEAR, readYear, yearKey } from '../era';
 import { RoomContext } from './roomContext';
 import { RoomBoundary } from './RoomBoundary';
 import type { ScreenProjection } from './cssProjection';
@@ -35,8 +36,12 @@ const RoomBar = styled.div`
   left: 50%;
   transform: translateX(-50%);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  justify-content: center;
+  gap: 8px 14px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
   padding: 8px 10px 8px 16px;
   background: rgba(5, 4, 10, 0.86);
   border: 1px solid var(--line);
@@ -46,6 +51,14 @@ const RoomBar = styled.div`
   text-transform: uppercase;
   color: var(--text-dim);
   pointer-events: auto;
+  p {
+    flex-basis: 100%;
+    margin: 0;
+    text-align: center;
+  }
+  strong {
+    color: var(--amber);
+  }
   button {
     padding: 5px 12px;
     font-family: var(--mono);
@@ -66,6 +79,7 @@ export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNo
   const { discover } = useDiscoveries();
   const { open, reboot } = useOS();
   const [view, setView] = useState<RoomView>('screen');
+  const [year, setYear] = useState(readYear);
   const lens = useRef<HTMLDivElement>(null);
   const cameraLayer = useRef<HTMLDivElement>(null);
   const screenLayer = useRef<HTMLDivElement>(null);
@@ -73,8 +87,10 @@ export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNo
   const rebootOnceSeated = useRef(false);
 
   const stepAway = useCallback(() => {
+    const yearOnScreen = readYear();
+    setYear(yearOnScreen);
     setView('room');
-    discover('room');
+    discover(yearOnScreen === THIS_YEAR ? 'room' : 'pastRoom');
   }, [discover]);
 
   const backAtScreen = useCallback(() => {
@@ -139,6 +155,7 @@ export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNo
         <RoomBoundary onError={backAtScreen}>
           <Suspense fallback={null}>
             <RoomScene
+              year={year}
               returning={view === 'returning'}
               onProject={project}
               onPick={pick}
@@ -156,6 +173,11 @@ export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNo
         {hud}
         {view === 'room' && (
           <RoomBar>
+            {year !== THIS_YEAR && (
+              <p>
+                <strong>{year}</strong> {t(`os.years.${yearKey(year)}`)}
+              </p>
+            )}
             {t('os.room.hint')}
             <button onClick={sitDown}>{t('os.room.sitDown')}</button>
           </RoomBar>

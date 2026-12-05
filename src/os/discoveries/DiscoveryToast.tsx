@@ -11,7 +11,7 @@ const appear = keyframes`
 
 const Region = styled.div`
   position: absolute;
-  top: 58px;
+  top: 78px;
   left: 50%;
 `;
 
