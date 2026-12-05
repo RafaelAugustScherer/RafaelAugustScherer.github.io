@@ -10,7 +10,7 @@ import { forgetFallout, hasFallout, rememberFallout } from '../fallout';
 import { RoomContext } from './roomContext';
 import { RoomBoundary } from './RoomBoundary';
 import Blast from './Blast';
-import { useBlast } from './useBlast';
+import { useBlast, useTremor } from './useBlast';
 import type { ScreenProjection } from './cssProjection';
 import type { PickableId } from './RoomObjects';
 
@@ -168,6 +168,7 @@ export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNo
   }, []);
   const onBlastSettled = useCallback(() => discover('detonation'), [discover]);
   const { phase, detonate } = useBlast(stage, spreadFallout, onBlastSettled);
+  useTremor(stage);
 
   const inRoom = view !== 'screen';
   const value = useMemo(

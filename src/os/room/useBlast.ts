@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { RefObject } from 'react';
+import { usePresence } from '../presence/presenceContext';
 import { reducedMotion } from './reducedMotion';
 
 export type BlastPhase = 'none' | 'rumble' | 'flash';
@@ -13,18 +14,35 @@ const FRAME_MS = 45;
 const RUMBLE_PX = 9;
 const SHOCKWAVE_PX = 22;
 
-const strengthAt = (ms: number): number => {
+const TREMOR_MS = 1600;
+const TREMOR_PX = 5;
+
+const quakeStrengthAt = (ms: number): number => {
   if (ms < RUMBLE_MS) return 2 + (RUMBLE_PX - 2) * (ms / RUMBLE_MS);
   return SHOCKWAVE_PX * (1 - (ms - RUMBLE_MS) / AFTERSHOCK_MS) ** 2;
 };
 
-const QUAKE: Keyframe[] = Array.from({ length: Math.ceil(QUAKE_MS / FRAME_MS) + 1 }, (_, frame) => {
-  const strength = strengthAt(Math.min(frame * FRAME_MS, QUAKE_MS));
-  const x = Math.sin(frame * 12.9898) * strength;
-  const y = Math.cos(frame * 78.233) * strength;
-  const tilt = Math.sin(frame * 3.7) * strength * 0.04;
-  return { transform: `translate(${x}px, ${y}px) rotate(${tilt}deg) scale(${1 + strength * 0.004})` };
-});
+const tremorStrengthAt = (ms: number): number => TREMOR_PX * Math.sin((Math.PI * ms) / TREMOR_MS);
+
+const shakeFrames = (durationMs: number, strengthAt: (ms: number) => number): Keyframe[] =>
+  Array.from({ length: Math.ceil(durationMs / FRAME_MS) + 1 }, (_, frame) => {
+    const strength = strengthAt(Math.min(frame * FRAME_MS, durationMs));
+    const x = Math.sin(frame * 12.9898) * strength;
+    const y = Math.cos(frame * 78.233) * strength;
+    const tilt = Math.sin(frame * 3.7) * strength * 0.04;
+    return { transform: `translate(${x}px, ${y}px) rotate(${tilt}deg) scale(${1 + strength * 0.004})` };
+  });
+
+const QUAKE = shakeFrames(QUAKE_MS, quakeStrengthAt);
+const TREMOR = shakeFrames(TREMOR_MS, tremorStrengthAt);
+
+export const useTremor = (stage: RefObject<HTMLDivElement | null>) => {
+  const { tremors } = usePresence();
+
+  useEffect(() => {
+    if (tremors && !reducedMotion.matches) stage.current?.animate(TREMOR, { duration: TREMOR_MS });
+  }, [tremors, stage]);
+};
 
 export const useBlast = (
   stage: RefObject<HTMLDivElement | null>,

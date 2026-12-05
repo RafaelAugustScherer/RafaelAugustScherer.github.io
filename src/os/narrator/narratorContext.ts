@@ -40,6 +40,7 @@ export const COMPANY_LINES = [
   'othersBottom',
   'othersBios',
   'othersRoom',
+  'othersDetonation',
 ] as const;
 
 export type LineId =
