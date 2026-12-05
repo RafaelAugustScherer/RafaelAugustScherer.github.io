@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
-import { DESK_TOP } from './layout';
+import { Quaternion, Vector3 } from 'three';
+import { useCanvasTexture } from './useCanvasTexture';
+import type { Paint } from './useCanvasTexture';
 
 export type RoomObjectId =
   | 'pipBoy'
@@ -18,6 +20,8 @@ export type RoomObjectId =
 export type PickableId = 'screen' | RoomObjectId;
 
 export type Triple = [number, number, number];
+
+const UP = new Vector3(0, 1, 0);
 
 export interface PickHandlers {
   onPick: (id: PickableId) => void;
@@ -55,19 +59,59 @@ export const Box = ({ at, size, color, glow, rotation }: BoxProps) => (
   </mesh>
 );
 
-export const PipBoy = () => (
-  <group position={[-0.58, DESK_TOP, -1.3]} rotation={[0, 0.5, 0]}>
-    <Box at={[0, 0.045, 0]} size={[0.17, 0.09, 0.12]} color="#6b7a3a" />
-    <Box at={[0, 0.05, 0.061]} size={[0.11, 0.06, 0.004]} color="#1d3a12" glow="#3fd24a" />
-    <Box at={[0.07, 0.1, 0]} size={[0.02, 0.02, 0.02]} color="#b9a15a" />
-    <Box at={[0, 0.02, -0.075]} size={[0.1, 0.04, 0.03]} color="#4a3626" />
-  </group>
+interface TubeProps {
+  from: Triple;
+  to: Triple;
+  radius: number;
+  color: string;
+  glow?: string;
+}
+
+export const Tube = ({ from, to, radius, color, glow }: TubeProps) => {
+  const start = new Vector3(...from);
+  const end = new Vector3(...to);
+  const middle = start.clone().lerp(end, 0.5);
+  const direction = end.clone().sub(start).normalize();
+
+  return (
+    <mesh position={middle} quaternion={new Quaternion().setFromUnitVectors(UP, direction)}>
+      <cylinderGeometry args={[radius, radius, start.distanceTo(end), 10]} />
+      <meshLambertMaterial color={color} emissive={glow ?? '#000000'} />
+    </mesh>
+  );
+};
+
+interface CableProps {
+  points: Triple[];
+  color: string;
+  radius?: number;
+}
+
+export const Cable = ({ points, color, radius = 0.004 }: CableProps) => (
+  <>
+    {points.slice(1).map((point, index) => (
+      <Tube key={point.join()} from={points[index]} to={point} radius={radius} color={color} />
+    ))}
+  </>
 );
 
-export const CommanderDeck = () => (
-  <group position={[-0.3, DESK_TOP, -1.2]} rotation={[0, -0.25, 0]}>
-    <Box at={[0, 0.025, 0]} size={[0.066, 0.05, 0.09]} color="#17132a" />
-    <Box at={[0, 0.0515, 0]} size={[0.062, 0.003, 0.086]} color="#ffb340" />
-    <Box at={[0.085, 0.002, 0.012]} size={[0.062, 0.003, 0.086]} color="#ff00ea" />
-  </group>
-);
+interface PictureProps {
+  at: Triple;
+  size: [number, number];
+  pixels: [number, number];
+  paint: Paint;
+  rotation?: Triple;
+  glowing?: boolean;
+}
+
+export const Picture = ({ at, size, pixels, paint, rotation, glowing }: PictureProps) => {
+  const [width, height] = pixels;
+  const texture = useCanvasTexture(width, height, paint);
+
+  return (
+    <mesh position={at} rotation={rotation}>
+      <planeGeometry args={size} />
+      {glowing ? <meshBasicMaterial map={texture} /> : <meshLambertMaterial map={texture} />}
+    </mesh>
+  );
+};

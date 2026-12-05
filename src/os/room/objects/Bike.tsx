@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { Quaternion, Vector3 } from 'three';
-import { Box } from './RoomObjects';
-import type { Triple } from './RoomObjects';
+import { Box, Tube } from '../RoomObjects';
+import type { Triple } from '../RoomObjects';
 
 const FRAME = '#01fbfb';
 const METAL = '#cfc8b4';
@@ -35,31 +35,9 @@ const BAR_HALF_WIDTH = 0.27;
 const GRIP_START = 0.17;
 const SIDES = [-1, 1];
 
-const UP = new Vector3(0, 1, 0);
 const STEERING_AXIS = new Vector3(...HEAD_TOP).sub(new Vector3(...HEAD_BOTTOM)).normalize();
 const STEERING = new Quaternion().setFromAxisAngle(STEERING_AXIS, 0.4);
 const STEERING_OFFSET = new Vector3(...HEAD_TOP).sub(new Vector3(...HEAD_TOP).applyQuaternion(STEERING));
-
-interface TubeProps {
-  from: Triple;
-  to: Triple;
-  radius: number;
-  color: string;
-}
-
-const Tube = ({ from, to, radius, color }: TubeProps) => {
-  const start = new Vector3(...from);
-  const end = new Vector3(...to);
-  const middle = start.clone().lerp(end, 0.5);
-  const direction = end.clone().sub(start).normalize();
-
-  return (
-    <mesh position={middle} quaternion={new Quaternion().setFromUnitVectors(UP, direction)}>
-      <cylinderGeometry args={[radius, radius, start.distanceTo(end), 10]} />
-      <meshLambertMaterial color={color} />
-    </mesh>
-  );
-};
 
 const Wheel = ({ at, hubHalfWidth }: { at: Triple; hubHalfWidth: number }) => (
   <group position={at}>

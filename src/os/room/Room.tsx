@@ -1,70 +1,20 @@
 import { useThree } from '@react-three/fiber';
 import { FIRST_PORTFOLIO_YEAR, THIS_YEAR } from '../era';
 import { DESK_TOP, SCREEN_CENTER, SCREEN_HEIGHT } from './layout';
-import { Bike } from './Bike';
-import { Box, CommanderDeck, Pickable, PipBoy } from './RoomObjects';
+import { Box, Pickable } from './RoomObjects';
 import type { PickHandlers } from './RoomObjects';
-import {
-  Backpack,
-  Calendar,
-  ClonedTowers,
-  EnglishBooks,
-  FirstProject,
-  Laptop,
-  Server,
-  ShippingBoxes,
-  StickyNotes,
-  Textbooks,
-} from './LifeObjects';
-import { useCanvasTexture } from './useCanvasTexture';
+import { Bike } from './objects/Bike';
+import { EnglishBooks, Textbooks } from './objects/Books';
+import { CommanderDeck } from './objects/CommanderDeck';
+import { ClonedTowers, PcTower, Server } from './objects/Computers';
+import { FirstProject } from './objects/FirstProject';
+import { Backpack, ShippingBoxes } from './objects/FloorObjects';
+import { Laptop } from './objects/Laptop';
+import { PipBoy } from './objects/PipBoy';
+import { Calendar, StickyNotes, Window } from './objects/WallObjects';
 
 const BEZEL = 0.035;
 const MONITOR_DEPTH = 0.38;
-
-const paintSunset = (ctx: CanvasRenderingContext2D) => {
-  const sky = ctx.createLinearGradient(0, 0, 0, 64);
-  sky.addColorStop(0, '#0b0620');
-  sky.addColorStop(0.62, '#3a1058');
-  sky.addColorStop(1, '#0b0912');
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, 96, 64);
-
-  const sun = ctx.createLinearGradient(0, 8, 0, 42);
-  sun.addColorStop(0, '#ffb340');
-  sun.addColorStop(1, '#ff00ea');
-  ctx.fillStyle = sun;
-  ctx.beginPath();
-  ctx.arc(48, 26, 17, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = '#3a1058';
-  for (let y = 26; y < 44; y += 4) ctx.fillRect(28, y, 40, 1);
-
-  ctx.fillStyle = '#0b0912';
-  ctx.fillRect(0, 42, 96, 22);
-  ctx.fillStyle = '#01fbfb';
-  for (let y = 44; y < 64; y += 5) ctx.fillRect(0, y, 96, 1);
-  for (let x = 0; x < 96; x += 12) ctx.fillRect(x, 42, 1, 22);
-};
-
-const paintDusk = (ctx: CanvasRenderingContext2D) => {
-  const sky = ctx.createLinearGradient(0, 0, 0, 64);
-  sky.addColorStop(0, '#16224f');
-  sky.addColorStop(0.7, '#d9785a');
-  sky.addColorStop(1, '#f2b46a');
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, 96, 64);
-  ctx.fillStyle = '#141a2e';
-  ctx.fillRect(0, 50, 96, 14);
-  ctx.fillRect(10, 40, 14, 10);
-  ctx.fillRect(40, 34, 10, 16);
-  ctx.fillRect(66, 43, 18, 7);
-};
-
-const paintOutside = (ctx: CanvasRenderingContext2D, year: number) => {
-  if (year >= FIRST_PORTFOLIO_YEAR) paintSunset(ctx);
-  else paintDusk(ctx);
-};
 
 const surfacesOf = (year: number) => {
   if (year >= FIRST_PORTFOLIO_YEAR) return { floor: '#241d44', ceiling: '#17132a', wall: '#2a2350', sideWall: '#2f2668', rug: '#3b3270' };
@@ -76,20 +26,8 @@ const Room = ({ year, ...pick }: PickHandlers & { year: number }) => {
   const screenWidth = (SCREEN_HEIGHT * size.width) / size.height;
   const [screenX, screenY, screenZ] = SCREEN_CENTER.toArray();
 
-  const outside = useCanvasTexture(96, 64, paintOutside, year);
   const surfaces = surfacesOf(year);
   const outrun = year >= FIRST_PORTFOLIO_YEAR;
-  const windowOnTheWall = (
-    <>
-      <Box at={[-2, 1.5, -0.5]} size={[0.06, 1.14, 1.54]} color="#17132a" />
-      <mesh position={[-1.965, 1.5, -0.5]} rotation={[0, Math.PI / 2, 0]}>
-        <planeGeometry args={[1.4, 1]} />
-        <meshBasicMaterial map={outside} />
-      </mesh>
-      <Box at={[-1.96, 1.5, -0.5]} size={[0.02, 1, 0.03]} color="#17132a" />
-      <Box at={[-1.96, 1.5, -0.5]} size={[0.02, 0.03, 1.4]} color="#17132a" />
-    </>
-  );
 
   return (
     <>
@@ -138,17 +76,15 @@ const Room = ({ year, ...pick }: PickHandlers & { year: number }) => {
       {outrun && <Box at={[0.72, DESK_TOP + 0.05, -1.4]} size={[0.08, 0.1, 0.08]} color="#ff00ea" />}
 
       <Pickable id="tower" {...pick}>
-        <Box at={[0.66, 0.24, -1.6]} size={[0.2, 0.46, 0.46]} color="#cfc8b4" />
-        <Box at={[0.66, 0.4, -1.366]} size={[0.012, 0.012, 0.004]} color="#92e42e" glow="#92e42e" />
-        <Box at={[0.66, 0.3, -1.366]} size={[0.14, 0.03, 0.004]} color="#8a8474" />
+        <PcTower at={[0.66, 0, -1.6]} />
       </Pickable>
 
       {outrun ? (
         <Pickable id="window" {...pick}>
-          {windowOnTheWall}
+          <Window outrun />
         </Pickable>
       ) : (
-        windowOnTheWall
+        <Window outrun={false} />
       )}
 
       <Calendar year={year} />
