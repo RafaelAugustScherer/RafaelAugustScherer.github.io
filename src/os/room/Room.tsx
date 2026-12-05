@@ -1,7 +1,8 @@
 import { useThree } from '@react-three/fiber';
 import { FIRST_PORTFOLIO_YEAR, THIS_YEAR } from '../era';
 import { DESK_TOP, SCREEN_CENTER, SCREEN_HEIGHT } from './layout';
-import { Bike, Box, CommanderDeck, Pickable, PipBoy } from './RoomObjects';
+import { Bike } from './Bike';
+import { Box, CommanderDeck, Pickable, PipBoy } from './RoomObjects';
 import type { PickHandlers } from './RoomObjects';
 import {
   Backpack,
