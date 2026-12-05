@@ -14,12 +14,12 @@ const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-const Bar = styled.div`
+const Bar = styled.div<{ $overSketch: boolean }>`
   position: absolute;
   left: 50%;
   bottom: 14px;
   transform: translateX(-50%);
-  z-index: 70;
+  z-index: ${({ $overSketch }) => ($overSketch ? 205 : 70)};
   display: flex;
   align-items: flex-end;
   gap: 4px;
@@ -82,13 +82,13 @@ const Name = styled.span`
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.12s ease;
-  ${Item}:hover &,
-  ${Item}:focus-within & {
+  ${Btn}:hover + &,
+  ${Btn}:focus-visible + & {
     opacity: 1;
   }
 `;
 
-const Dock = () => {
+const Dock = ({ overSketch }: { overSketch: boolean }) => {
   const { t } = useTranslation();
   const { state, open, focus, minimize } = useOS();
   const barRef = useRef<HTMLDivElement>(null);
@@ -133,7 +133,13 @@ const Dock = () => {
   };
 
   return (
-    <Bar className="os-dock" ref={barRef} onPointerMove={onMove} onPointerLeave={onLeave}>
+    <Bar
+      className="os-dock"
+      ref={barRef}
+      $overSketch={overSketch}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+    >
       {DOCK_APPS.map((appId) => {
         const Glyph = APPS[appId].icon;
         const name = t(`os.apps.${appId}`);

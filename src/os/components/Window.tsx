@@ -206,11 +206,11 @@ const Window = ({ win, active }: WindowProps) => {
     if ((e.target as HTMLElement).closest('button')) return;
     if (win.maximized) return;
     focus(win.id);
-    dragState.current = { ox: e.clientX - win.x, oy: e.clientY - win.y - BAR_H };
+    dragState.current = { ox: e.clientX - win.x, oy: e.clientY - win.y };
     const bounds = surfaceBounds();
     capture(e.currentTarget as HTMLElement, e.pointerId, (ev) => {
       const nx = Math.max(0, Math.min(bounds.w - 60, ev.clientX - dragState.current.ox));
-      const ny = Math.max(0, Math.min(bounds.h - 30, ev.clientY - BAR_H - dragState.current.oy));
+      const ny = Math.max(0, Math.min(bounds.h - 30, ev.clientY - dragState.current.oy));
       move(win.id, nx, ny);
     });
   };
@@ -245,14 +245,14 @@ const Window = ({ win, active }: WindowProps) => {
       <Bar
         $active={active}
         onPointerDown={onDragDown}
-        onDoubleClick={() => toggleMax(win.id, surfaceBounds())}
+        onDoubleClick={() => toggleMax(win.id)}
       >
         <Title $active={active}>{title}</Title>
         <Btns>
           <WinBtn aria-label={t('os.window.minimize')} onClick={requestMinimize}>
             <Minus size={11} />
           </WinBtn>
-          <WinBtn aria-label={t('os.window.maximize')} onClick={() => toggleMax(win.id, surfaceBounds())}>
+          <WinBtn aria-label={t('os.window.maximize')} onClick={() => toggleMax(win.id)}>
             <Square size={9} />
           </WinBtn>
           <WinBtn $danger aria-label={t('os.window.close')} onClick={requestClose}>
