@@ -255,13 +255,15 @@
       "eras": {
         "os": "RAS/OS, o desktop de onde você veio",
         "dos": "RAS-DOS, somente modo texto",
-        "none": "Nada. Nenhum sistema estava instalado ainda"
+        "classic": "O portfólio que eu tinha naquele ano"
       },
       "change": "↑ ↓  Mudar o ano",
       "save": "F10  Salvar e reiniciar",
       "exit": "Esc  Sair sem salvar",
       "earlier": "Ano anterior",
-      "later": "Ano seguinte"
+      "later": "Ano seguinte",
+      "stops": "Anos registrados",
+      "changed": "Naquele ano"
     },
     "dos": {
       "banner": "RAS-DOS {{year}}",
@@ -278,13 +280,24 @@
       "fileNotFound": "Arquivo não encontrado",
       "dirTotal": "{{count}} arquivo(s)"
     },
-    "noOs": {
-      "title": "Nenhum sistema operacional encontrado.",
-      "body": "Nada estava instalado em {{year}}.",
-      "action": "Pressione qualquer tecla para entrar no SETUP."
-    },
     "mobile": {
       "pocket": "Edição de bolso. O sistema completo, e tudo o que está escondido nele, precisa de uma tela maior."
+    },
+    "years": {
+      "2018": "Primeiro emprego: Kunden Systems.",
+      "2020": "Técnico de TI na Renovare Telecom.",
+      "2021": "Trybe: 1500 horas aprendendo a programar.",
+      "2022": "Primeiro emprego como desenvolvedor, na MadeiraMadeira. Primeiro portfólio.",
+      "2023": "Começa Ciência da Computação na Feevale.",
+      "2024": "Entrada na Gupy.",
+      "now": "Hoje."
+    },
+    "era": {
+      "setup": "Setup",
+      "present": "Voltar para {{year}}"
+    },
+    "classic": {
+      "title": "O portfólio de {{year}}"
     }
   },
   "narrator": {
@@ -313,11 +326,20 @@
       "tower": "O botão de reset. Preste atenção desta vez.",
       "bios": "Ah, você apertou Delete. Quase ninguém faz isso. É aqui que mora o relógio. Volte o ano e veja o que eu rodava naquela época.",
       "dos": "Antes do portfólio, antes da web, era só isso que eu tinha. Texto em uma tela preta e muita curiosidade. Digite help.",
-      "noOs": "Não tem nada aqui. Eu ainda não tinha escrito uma linha sequer. Volte para o setup e escolha um ano mais recente.",
       "returning2": "De volta. Que bom. Você já conhece o caminho, então eu fico na minha. A interrogação ao lado do microfone repete a minha última instrução, se precisar. E olhe o contador lá em cima, ainda tem muita coisa que você não achou.",
       "returning3": "Ah, é você. Bem-vindo de volta. Sem tour desta vez. Se você se perder, aperte a interrogação ao lado do microfone e eu repito a minha última instrução. O contador na barra de cima ainda não está cheio, e eu não vou contar o porquê.",
       "unmuffled2": "Bem melhor. Mas eu já estava gostando do silêncio.",
-      "unmuffled3": "Voltei. Não faça isso de novo. Ou faça. A máquina é minha, mas a visita é sua."
+      "unmuffled3": "Voltei. Não faça isso de novo. Ou faça. A máquina é minha, mas a visita é sua.",
+      "classic": "Este é o portfólio que eu tinha antes desta máquina. Um vídeo em loop, uma playlist e todos os selos que eu tinha conquistado. Tudo ainda funciona. Pode rolar a página.",
+      "pastRoom": "A mesma mesa, outro ano. Arraste para olhar em volta. As coisas vêm e vão neste quarto, então procure o que é novo. Clique na tela quando quiser sentar de novo.",
+      "books": "Top Notch, livro um. Guardei dos quatro anos de aulas de inglês. Quase tudo que eu li depois sobre código estava escrito nesta língua.",
+      "firstProject": "Um celular e um módulo Bluetooth. Meus primeiros projetos no IFSul foram aplicativos, feitos no Android Studio, conversando por Bluetooth.",
+      "server": "Meu primeiro emprego. Kunden Systems: servidores, locais e remotos, e correções em PL/SQL nos bancos de produção. O básico eu aprendi com as pessoas de lá.",
+      "towers": "Renovare Telecom. Uma frota inteira de computadores para instalar, clonar e restaurar. Foi aqui que o Linux virou coisa do dia a dia.",
+      "notes": "Trybe. Mil e quinhentas horas aprendendo a aprender, um post-it de cada vez.",
+      "boxes": "MadeiraMadeira. Transportadoras, fretes e serviços em Go processando quase um milhão de eventos por dia. As caixas são coincidência. Quase.",
+      "textbooks": "Ciência da Computação, na Feevale. Voltei a estudar o que existe por baixo de tudo que eu já usava.",
+      "laptop": "Gupy. O produto de Admissão: tudo que acontece entre ser contratado e começar de verdade. Este notebook já viu muito TypeScript."
     },
     "repeat": "Repetir a última instrução"
   },
@@ -347,7 +369,16 @@
       "tower": "Apertou o botão de reset",
       "bios": "Entrou na BIOS",
       "dos": "Iniciou um ano antigo",
-      "noOs": "Voltou longe demais"
+      "classic": "Abriu um portfólio antigo",
+      "pastRoom": "Afastou-se da tela em outro ano",
+      "books": "Abriu os livros de inglês",
+      "firstProject": "Encontrou o primeiro projeto",
+      "server": "Encontrou o primeiro emprego",
+      "towers": "Contou as máquinas clonadas",
+      "notes": "Leu os post-its",
+      "boxes": "Conferiu as caixas de envio",
+      "textbooks": "Pegou os livros da faculdade",
+      "laptop": "Abriu o notebook do trabalho"
     }
   }
 }

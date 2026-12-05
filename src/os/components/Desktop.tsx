@@ -20,7 +20,8 @@ import LoginScreen from './LoginScreen';
 import WipedScreen from './WipedScreen';
 import BiosScreen from './BiosScreen';
 import DosScreen from './DosScreen';
-import NoOsScreen from './NoOsScreen';
+import ClassicScreen from './ClassicScreen';
+import EraBar from './EraBar';
 import { isWiped } from '../wipe';
 import { THIS_YEAR, eraOf, readYear, rememberYear } from '../era';
 import { useDiscoveries } from '../discoveries/discoveriesContext';
@@ -61,6 +62,20 @@ const WindowsLayer = styled.div`
   inset: 0;
   z-index: 100;
   pointer-events: none;
+`;
+
+const Past = styled.div`
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+`;
+
+const PastScreen = styled.div`
+  position: relative;
+  flex: 1;
+  min-height: 0;
 `;
 
 const Identity = styled.div`
@@ -127,12 +142,13 @@ const Desktop = () => {
 
   const onBootDone = () => {
     const era = eraOf(readYear());
-    if (era === 'none') setScreen('noOs');
-    else if (era === 'dos') setScreen('dos');
+    if (era === 'dos') setScreen('dos');
+    else if (era === 'classic') setScreen('classic');
     else if (isWiped()) setScreen('wiped');
     else startSession();
   };
 
+  const inPast = state.screen === 'dos' || state.screen === 'classic';
   const openSetup = () => setScreen('bios');
   const bootAgain = () => setScreen('boot');
   const bootThisYear = () => {
@@ -193,7 +209,7 @@ const Desktop = () => {
       items: [
         { label: t('os.context.newFile'), icon: FilePlus2, onClick: () => makeNode('file') },
         { label: t('os.context.newFolder'), icon: FolderPlus, onClick: () => makeNode('dir') },
-        { label: t('os.context.stepAway'), icon: Monitor, onClick: stepAway },
+        { label: t('os.context.stepAway'), icon: Monitor, onClick: () => stepAway(THIS_YEAR) },
       ],
     });
   };
@@ -220,8 +236,15 @@ const Desktop = () => {
 
       {state.screen === 'boot' && <BootScreen onDone={onBootDone} onSetup={openSetup} />}
       {state.screen === 'bios' && <BiosScreen onExit={bootAgain} />}
-      {state.screen === 'dos' && <DosScreen onExit={bootThisYear} onSetup={openSetup} />}
-      {state.screen === 'noOs' && <NoOsScreen onSetup={openSetup} />}
+      {inPast && (
+        <Past>
+          <EraBar onSetup={openSetup} onPresent={bootThisYear} />
+          <PastScreen>
+            {state.screen === 'dos' && <DosScreen onExit={bootThisYear} onSetup={openSetup} />}
+            {state.screen === 'classic' && <ClassicScreen />}
+          </PastScreen>
+        </Past>
+      )}
       {state.screen === 'wiped' && <WipedScreen onRestored={startSession} />}
 
       {state.screen === 'desktop' && (

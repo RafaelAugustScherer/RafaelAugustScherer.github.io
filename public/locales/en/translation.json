@@ -255,13 +255,15 @@
       "eras": {
         "os": "RAS/OS, the desktop you just left",
         "dos": "RAS-DOS, text mode only",
-        "none": "Nothing. No system was installed yet"
+        "classic": "The portfolio I had that year"
       },
       "change": "↑ ↓  Change year",
       "save": "F10  Save and restart",
       "exit": "Esc  Exit without saving",
       "earlier": "Earlier year",
-      "later": "Later year"
+      "later": "Later year",
+      "stops": "Years on record",
+      "changed": "That year"
     },
     "dos": {
       "banner": "RAS-DOS {{year}}",
@@ -278,13 +280,24 @@
       "fileNotFound": "File not found",
       "dirTotal": "{{count}} file(s)"
     },
-    "noOs": {
-      "title": "No operating system found.",
-      "body": "Nothing was installed in {{year}}.",
-      "action": "Press any key to enter SETUP."
-    },
     "mobile": {
       "pocket": "Pocket edition. The full system, and everything hidden in it, needs a bigger screen."
+    },
+    "years": {
+      "2018": "First job: Kunden Systems.",
+      "2020": "IT technician at Renovare Telecom.",
+      "2021": "Trybe: 1500 hours of learning to code.",
+      "2022": "First developer job, at MadeiraMadeira. First portfolio.",
+      "2023": "Computer Science at Feevale begins.",
+      "2024": "Joined Gupy.",
+      "now": "Today."
+    },
+    "era": {
+      "setup": "Setup",
+      "present": "Back to {{year}}"
+    },
+    "classic": {
+      "title": "The {{year}} portfolio"
     }
   },
   "narrator": {
@@ -313,11 +326,20 @@
       "tower": "The reset button. Watch closely this time.",
       "bios": "Ah, you pressed Delete. Almost nobody does. This is where the clock lives. Turn the year back and see what I was running then.",
       "dos": "Before the portfolio, before the web, this was all I had. Text on a black screen and a lot of curiosity. Type help.",
-      "noOs": "There is nothing here. I had not written a single line yet. Go back to setup and pick a later year.",
       "returning2": "Back again. Good. You already know the way around, so I will stay out of it. The question mark next to the microphone repeats my last instruction if you need it. And check the counter up top, there is still plenty you have not found.",
       "returning3": "Oh, it is you. Welcome back. No tour this time. If you get lost, press the question mark next to the microphone and I will repeat my last instruction. The counter in the top bar is still not full, and I am not telling you why.",
       "unmuffled2": "Much better. I was starting to like the quiet, though.",
-      "unmuffled3": "There I am. Do not do that again. Or do. It is my machine, but it is your visit."
+      "unmuffled3": "There I am. Do not do that again. Or do. It is my machine, but it is your visit.",
+      "classic": "This is the portfolio I had before this machine. A looping video, a playlist, and every badge I had earned. It all still runs. Scroll around.",
+      "pastRoom": "Same desk, another year. Drag to look around. Things come and go in this room, so look for what is new. Click the screen when you want to sit back down.",
+      "books": "Top Notch, book one. I kept it from four years of English classes. Almost everything I later read about code was written in this language.",
+      "firstProject": "A phone and a Bluetooth module. My first projects at IFSul were mobile apps, built in Android Studio, talking over Bluetooth.",
+      "server": "My first job. Kunden Systems: servers, local and remote, and PL/SQL fixes on production databases. The fundamentals, I learned from the people there.",
+      "towers": "Renovare Telecom. A whole fleet of computers to install, clone and restore. This is where Linux became an everyday thing.",
+      "notes": "Trybe. Fifteen hundred hours of learning how to learn, one sticky note at a time.",
+      "boxes": "MadeiraMadeira. Carriers, shipping, and Go services handling close to a million events a day. The boxes are a coincidence. Mostly.",
+      "textbooks": "Computer Science, at Feevale. I went back to study what sits underneath everything I had been using.",
+      "laptop": "Gupy. The Admission product: everything between getting hired and actually starting. This laptop has seen a lot of TypeScript."
     },
     "repeat": "Repeat the last instruction"
   },
@@ -347,7 +369,16 @@
       "tower": "Pressed the reset button",
       "bios": "Entered the BIOS",
       "dos": "Booted an older year",
-      "noOs": "Went back too far"
+      "classic": "Opened an older portfolio",
+      "pastRoom": "Stepped back in another year",
+      "books": "Opened the English books",
+      "firstProject": "Found the first project",
+      "server": "Found the first job",
+      "towers": "Counted the cloned machines",
+      "notes": "Read the sticky notes",
+      "boxes": "Checked the shipping boxes",
+      "textbooks": "Picked up the textbooks",
+      "laptop": "Opened the work laptop"
     }
   }
 }

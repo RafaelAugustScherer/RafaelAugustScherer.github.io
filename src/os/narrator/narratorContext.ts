@@ -17,7 +17,16 @@ export const REACTION_LINES = [
   'tower',
   'bios',
   'dos',
-  'noOs',
+  'classic',
+  'pastRoom',
+  'books',
+  'firstProject',
+  'server',
+  'towers',
+  'notes',
+  'boxes',
+  'textbooks',
+  'laptop',
 ] as const;
 
 export const RETURNING_LINES = ['returning', 'returning2', 'returning3'] as const;
