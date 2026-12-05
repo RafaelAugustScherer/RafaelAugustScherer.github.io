@@ -245,7 +245,10 @@ const ProjectPage = ({ id, onOpenWebsite }: { id: string; onOpenWebsite: (url: s
           {website && (
             <a
               href={website}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={(e) => {
+                if (e.metaKey || e.ctrlKey) return;
                 e.preventDefault();
                 onOpenWebsite(website);
               }}

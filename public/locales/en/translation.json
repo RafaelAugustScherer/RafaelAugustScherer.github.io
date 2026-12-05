@@ -181,7 +181,7 @@
       "start": "Start page",
       "newtab": "Open in new tab",
       "addTab": "New tab",
-      "closeTab": "Close tab",
+      "closeTab": "Close tab: {{title}}",
       "oopsTitle": "Oops…",
       "oopsBody": "can't be shown here. The site doesn't allow being embedded.",
       "oopsOpen": "Open {{host}} in a new tab",

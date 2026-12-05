@@ -181,7 +181,7 @@
       "start": "Página inicial",
       "newtab": "Abrir em nova aba",
       "addTab": "Nova aba",
-      "closeTab": "Fechar aba",
+      "closeTab": "Fechar aba: {{title}}",
       "oopsTitle": "Ops…",
       "oopsBody": "não pode ser exibido aqui. O site não permite ser incorporado.",
       "oopsOpen": "Abrir {{host}} em uma nova aba",
