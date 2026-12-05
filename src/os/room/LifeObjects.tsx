@@ -9,13 +9,7 @@ const CLONED_TOWERS = [-1, -0.45, 0.1];
 const DAY_COLUMNS = [0, 1, 2, 3, 4, 5, 6];
 const DAY_ROWS = [0, 1, 2, 3, 4];
 
-const paintCalendar = (year: number): HTMLCanvasElement => {
-  const canvas = document.createElement('canvas');
-  canvas.width = 96;
-  canvas.height = 120;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return canvas;
-
+const paintCalendar = (ctx: CanvasRenderingContext2D, year: number) => {
   ctx.fillStyle = '#f4efe2';
   ctx.fillRect(0, 0, 96, 120);
   ctx.fillStyle = '#c0392b';
@@ -39,11 +33,10 @@ const paintCalendar = (year: number): HTMLCanvasElement => {
   ctx.strokeStyle = '#c0392b';
   ctx.lineWidth = 2;
   ctx.strokeRect(42, 68, 12, 12);
-  return canvas;
 };
 
 export const Calendar = ({ year }: { year: number }) => {
-  const page = useCanvasTexture(paintCalendar, year);
+  const page = useCanvasTexture(96, 120, paintCalendar, year);
 
   return (
     <group position={[-0.78, 1.52, -1.99]}>

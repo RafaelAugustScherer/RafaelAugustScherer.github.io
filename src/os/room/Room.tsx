@@ -1,5 +1,5 @@
 import { useThree } from '@react-three/fiber';
-import { THIS_YEAR } from '../era';
+import { FIRST_PORTFOLIO_YEAR, THIS_YEAR } from '../era';
 import { DESK_TOP, SCREEN_CENTER, SCREEN_HEIGHT } from './layout';
 import { Bike, Box, CommanderDeck, Pickable, PipBoy } from './RoomObjects';
 import type { PickHandlers } from './RoomObjects';
@@ -19,16 +19,9 @@ import { useCanvasTexture } from './useCanvasTexture';
 
 const BEZEL = 0.035;
 const MONITOR_DEPTH = 0.38;
-const OUTRUN_SINCE = 2022;
 const CODE_SINCE = 2017;
 
-const paintSunset = (): HTMLCanvasElement => {
-  const canvas = document.createElement('canvas');
-  canvas.width = 96;
-  canvas.height = 64;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return canvas;
-
+const paintSunset = (ctx: CanvasRenderingContext2D) => {
   const sky = ctx.createLinearGradient(0, 0, 0, 64);
   sky.addColorStop(0, '#0b0620');
   sky.addColorStop(0.62, '#3a1058');
@@ -52,16 +45,9 @@ const paintSunset = (): HTMLCanvasElement => {
   ctx.fillStyle = '#01fbfb';
   for (let y = 44; y < 64; y += 5) ctx.fillRect(0, y, 96, 1);
   for (let x = 0; x < 96; x += 12) ctx.fillRect(x, 42, 1, 22);
-  return canvas;
 };
 
-const paintDusk = (): HTMLCanvasElement => {
-  const canvas = document.createElement('canvas');
-  canvas.width = 96;
-  canvas.height = 64;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return canvas;
-
+const paintDusk = (ctx: CanvasRenderingContext2D) => {
   const sky = ctx.createLinearGradient(0, 0, 0, 64);
   sky.addColorStop(0, '#16224f');
   sky.addColorStop(0.7, '#d9785a');
@@ -73,16 +59,9 @@ const paintDusk = (): HTMLCanvasElement => {
   ctx.fillRect(10, 40, 14, 10);
   ctx.fillRect(40, 34, 10, 16);
   ctx.fillRect(66, 43, 18, 7);
-  return canvas;
 };
 
-const paintDay = (): HTMLCanvasElement => {
-  const canvas = document.createElement('canvas');
-  canvas.width = 96;
-  canvas.height = 64;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return canvas;
-
+const paintDay = (ctx: CanvasRenderingContext2D) => {
   const sky = ctx.createLinearGradient(0, 0, 0, 64);
   sky.addColorStop(0, '#5aa9f2');
   sky.addColorStop(1, '#cfe9ff');
@@ -95,17 +74,16 @@ const paintDay = (): HTMLCanvasElement => {
   ctx.fillRect(20, 10, 12, 4);
   ctx.fillStyle = '#4f9a4a';
   ctx.fillRect(0, 48, 96, 16);
-  return canvas;
 };
 
-const paintOutside = (year: number): HTMLCanvasElement => {
-  if (year >= OUTRUN_SINCE) return paintSunset();
-  if (year >= CODE_SINCE) return paintDusk();
-  return paintDay();
+const paintOutside = (ctx: CanvasRenderingContext2D, year: number) => {
+  if (year >= FIRST_PORTFOLIO_YEAR) paintSunset(ctx);
+  else if (year >= CODE_SINCE) paintDusk(ctx);
+  else paintDay(ctx);
 };
 
 const surfacesOf = (year: number) => {
-  if (year >= OUTRUN_SINCE) return { floor: '#241d44', ceiling: '#17132a', wall: '#2a2350', sideWall: '#2f2668', rug: '#3b3270' };
+  if (year >= FIRST_PORTFOLIO_YEAR) return { floor: '#241d44', ceiling: '#17132a', wall: '#2a2350', sideWall: '#2f2668', rug: '#3b3270' };
   if (year >= CODE_SINCE) return { floor: '#3a3340', ceiling: '#2b2d3c', wall: '#454c6a', sideWall: '#4c5474', rug: '#5a4a52' };
   return { floor: '#6b5a48', ceiling: '#9aa0a8', wall: '#8b93a3', sideWall: '#959dad', rug: '#7a6a8c' };
 };
@@ -115,9 +93,20 @@ const Room = ({ year, ...pick }: PickHandlers & { year: number }) => {
   const screenWidth = (SCREEN_HEIGHT * size.width) / size.height;
   const [screenX, screenY, screenZ] = SCREEN_CENTER.toArray();
 
-  const outside = useCanvasTexture(paintOutside, year);
+  const outside = useCanvasTexture(96, 64, paintOutside, year);
   const surfaces = surfacesOf(year);
-  const outrun = year >= OUTRUN_SINCE;
+  const outrun = year >= FIRST_PORTFOLIO_YEAR;
+  const windowOnTheWall = (
+    <>
+      <Box at={[-2, 1.5, -0.5]} size={[0.06, 1.14, 1.54]} color="#17132a" />
+      <mesh position={[-1.965, 1.5, -0.5]} rotation={[0, Math.PI / 2, 0]}>
+        <planeGeometry args={[1.4, 1]} />
+        <meshBasicMaterial map={outside} />
+      </mesh>
+      <Box at={[-1.96, 1.5, -0.5]} size={[0.02, 1, 0.03]} color="#17132a" />
+      <Box at={[-1.96, 1.5, -0.5]} size={[0.02, 0.03, 1.4]} color="#17132a" />
+    </>
+  );
 
   return (
     <>
@@ -171,15 +160,13 @@ const Room = ({ year, ...pick }: PickHandlers & { year: number }) => {
         <Box at={[0.66, 0.3, -1.366]} size={[0.14, 0.03, 0.004]} color="#8a8474" />
       </Pickable>
 
-      <Pickable id="window" {...pick}>
-        <Box at={[-2, 1.5, -0.5]} size={[0.06, 1.14, 1.54]} color="#17132a" />
-        <mesh position={[-1.965, 1.5, -0.5]} rotation={[0, Math.PI / 2, 0]}>
-          <planeGeometry args={[1.4, 1]} />
-          <meshBasicMaterial map={outside} />
-        </mesh>
-        <Box at={[-1.96, 1.5, -0.5]} size={[0.02, 1, 0.03]} color="#17132a" />
-        <Box at={[-1.96, 1.5, -0.5]} size={[0.02, 0.03, 1.4]} color="#17132a" />
-      </Pickable>
+      {outrun ? (
+        <Pickable id="window" {...pick}>
+          {windowOnTheWall}
+        </Pickable>
+      ) : (
+        windowOnTheWall
+      )}
 
       <Calendar year={year} />
       {year >= 2015 && (

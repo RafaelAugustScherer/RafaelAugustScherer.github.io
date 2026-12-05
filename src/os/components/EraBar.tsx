@@ -52,7 +52,7 @@ const EraBar = ({ onSetup, onPresent }: EraBarProps) => {
       <p>
         <strong>{year}</strong> {t(`os.years.${yearKey(year)}`)}
       </p>
-      <button onClick={stepAway}>{t('os.context.stepAway')}</button>
+      <button onClick={() => stepAway(year)}>{t('os.context.stepAway')}</button>
       <button onClick={onSetup}>{t('os.era.setup')}</button>
       <button onClick={onPresent}>{t('os.era.present', { year: THIS_YEAR })}</button>
     </Bar>

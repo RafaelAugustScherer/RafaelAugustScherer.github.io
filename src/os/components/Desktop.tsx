@@ -211,7 +211,7 @@ const Desktop = () => {
       items: [
         { label: t('os.context.newFile'), icon: FilePlus2, onClick: () => makeNode('file') },
         { label: t('os.context.newFolder'), icon: FolderPlus, onClick: () => makeNode('dir') },
-        { label: t('os.context.stepAway'), icon: Monitor, onClick: stepAway },
+        { label: t('os.context.stepAway'), icon: Monitor, onClick: () => stepAway(THIS_YEAR) },
       ],
     });
   };

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useDiscoveries } from '../discoveries/discoveriesContext';
 import { useOS } from '../osContext';
 import { PROJECT_PREFIX, projectById } from '../../data/projects';
-import { THIS_YEAR, readYear, yearKey } from '../era';
+import { THIS_YEAR, yearKey } from '../era';
 import { RoomContext } from './roomContext';
 import { RoomBoundary } from './RoomBoundary';
 import type { ScreenProjection } from './cssProjection';
@@ -79,19 +79,21 @@ export const RoomStage = ({ hud, children }: { hud: ReactNode; children: ReactNo
   const { discover } = useDiscoveries();
   const { open, reboot } = useOS();
   const [view, setView] = useState<RoomView>('screen');
-  const [year, setYear] = useState(readYear);
+  const [year, setYear] = useState(THIS_YEAR);
   const lens = useRef<HTMLDivElement>(null);
   const cameraLayer = useRef<HTMLDivElement>(null);
   const screenLayer = useRef<HTMLDivElement>(null);
   const projected = useRef(false);
   const rebootOnceSeated = useRef(false);
 
-  const stepAway = useCallback(() => {
-    const yearOnScreen = readYear();
-    setYear(yearOnScreen);
-    setView('room');
-    discover(yearOnScreen === THIS_YEAR ? 'room' : 'pastRoom');
-  }, [discover]);
+  const stepAway = useCallback(
+    (yearOnScreen: number) => {
+      setYear(yearOnScreen);
+      setView('room');
+      discover(yearOnScreen === THIS_YEAR ? 'room' : 'pastRoom');
+    },
+    [discover]
+  );
 
   const backAtScreen = useCallback(() => {
     projected.current = false;

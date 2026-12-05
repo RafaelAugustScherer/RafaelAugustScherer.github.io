@@ -1,7 +1,7 @@
 import { academicExperience, professionalExperience } from '../data/experience';
 
 const YEAR_KEY = 'ras-os-year';
-const FIRST_PORTFOLIO_YEAR = 2022;
+export const FIRST_PORTFOLIO_YEAR = 2022;
 
 export type Era = 'os' | 'classic' | 'dos' | 'none';
 

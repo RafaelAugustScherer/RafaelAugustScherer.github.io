@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react';
 
 export interface RoomContextValue {
-  stepAway: () => void;
+  stepAway: (year: number) => void;
   inRoom: boolean;
 }
 

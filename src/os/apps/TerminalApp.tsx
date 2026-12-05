@@ -9,6 +9,7 @@ import { useOS } from '../osContext';
 import { DISCOVERIES, useDiscoveries } from '../discoveries/discoveriesContext';
 import GIT_LOG from '../../data/gitLog';
 import { useRoom } from '../room/roomContext';
+import { THIS_YEAR } from '../era';
 
 const Screen = styled.div`
   height: 100%;
@@ -183,7 +184,7 @@ const TerminalApp = () => {
     date: () => out(new Date().toString()),
     git: (arg) => gitCmd(arg),
     exit: () => {
-      stepAway();
+      stepAway(THIS_YEAR);
       return out(t('os.terminal.exit'));
     },
     sudo: () => err(t('os.terminal.sudo', { user })),
