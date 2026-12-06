@@ -13,6 +13,7 @@ const LINE_ABOUT: Record<SharedAction, LineId> = {
   bottom: 'othersBottom',
   bios: 'othersBios',
   room: 'othersRoom',
+  detonation: 'othersDetonation',
 };
 
 export const useNarratorCompany = () => {

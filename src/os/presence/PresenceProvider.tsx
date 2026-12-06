@@ -65,6 +65,7 @@ export const PresenceProvider = ({ children }: { children: ReactNode }) => {
   const { found } = useDiscoveries();
   const [others, setOthers] = useState<Visitor[]>([]);
   const [heard, setHeard] = useState<SharedAction | null>(null);
+  const [tremors, setTremors] = useState(0);
   const [cursors, setCursors] = useState<Cursors>({});
   const [sketches, setSketches] = useState<Sketches>({});
   const socket = useRef<WebSocket | null>(null);
@@ -96,6 +97,7 @@ export const PresenceProvider = ({ children }: { children: ReactNode }) => {
       setSketches((all) => sketchesAfter(all, message));
       const action = heardIn(message);
       if (action) setHeard(action);
+      if (message.type === 'did' && action === 'detonation') setTremors((count) => count + 1);
       if (message.type === 'welcome') report();
       const someoneNew = message.type === 'welcome' || message.type === 'joined';
       if (someoneNew && ownSketch.current.length) send({ type: 'sketch', shapes: ownSketch.current });
@@ -152,7 +154,10 @@ export const PresenceProvider = ({ children }: { children: ReactNode }) => {
     [send]
   );
 
-  const presence = useMemo(() => ({ others, heard, sketches }), [others, heard, sketches]);
+  const presence = useMemo(
+    () => ({ others, heard, tremors, sketches }),
+    [others, heard, tremors, sketches]
+  );
 
   return (
     <PresenceContext.Provider value={presence}>

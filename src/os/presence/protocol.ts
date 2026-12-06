@@ -1,6 +1,6 @@
 export const MAX_SHAPES = 64;
 
-export const SHARED_ACTIONS = ['wipe', 'sketch', 'bottom', 'bios', 'room'] as const;
+export const SHARED_ACTIONS = ['wipe', 'sketch', 'bottom', 'bios', 'room', 'detonation'] as const;
 
 export type SharedAction = (typeof SHARED_ACTIONS)[number];
 

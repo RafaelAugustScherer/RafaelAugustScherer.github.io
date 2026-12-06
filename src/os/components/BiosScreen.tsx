@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import { useTranslation } from 'react-i18next';
 import { useDiscoveries } from '../discoveries/discoveriesContext';
 import { YEARS, eraOf, readYear, recordsUntil, rememberYear, yearKey } from '../era';
+import { useRoom } from '../room/roomContext';
 
 const Screen = styled.div`
   position: absolute;
@@ -69,6 +70,7 @@ const Keys = styled.div`
 const BiosScreen = ({ onExit }: { onExit: () => void }) => {
   const { t } = useTranslation();
   const { discover } = useDiscoveries();
+  const { clearFallout } = useRoom();
   const [year, setYear] = useState(readYear);
 
   useEffect(() => {
@@ -78,9 +80,10 @@ const BiosScreen = ({ onExit }: { onExit: () => void }) => {
   const earlier = useCallback(() => setYear((now) => YEARS[Math.max(0, YEARS.indexOf(now) - 1)]), []);
   const later = useCallback(() => setYear((now) => YEARS[Math.min(YEARS.length - 1, YEARS.indexOf(now) + 1)]), []);
   const save = useCallback(() => {
+    if (year !== readYear()) clearFallout();
     rememberYear(year);
     onExit();
-  }, [year, onExit]);
+  }, [year, onExit, clearFallout]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

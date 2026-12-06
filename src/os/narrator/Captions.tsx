@@ -8,6 +8,7 @@ const Box = styled.div`
   bottom: 96px;
   transform: translateX(-50%);
   z-index: 500;
+  width: max-content;
   max-width: min(680px, calc(100vw - 200px));
   padding: 9px 16px;
   background: rgba(5, 4, 10, 0.86);
@@ -22,10 +23,6 @@ const Box = styled.div`
   user-select: none;
 `;
 
-const Unheard = styled.span`
-  visibility: hidden;
-`;
-
 const Captions = () => {
   const { t } = useTranslation();
   const { mode, spoken } = useNarrator();
@@ -38,12 +35,7 @@ const Captions = () => {
   const words = t(`narrator.lines.${spoken.id}`, { lng: spoken.lang }).split(' ');
   const heardCount = Math.max(1, Math.ceil(words.length * spoken.progress));
 
-  return (
-    <Box aria-hidden>
-      {words.slice(0, heardCount).join(' ')}
-      <Unheard> {words.slice(heardCount).join(' ')}</Unheard>
-    </Box>
-  );
+  return <Box aria-hidden>{words.slice(0, heardCount).join(' ')}</Box>;
 };
 
 export default Captions;

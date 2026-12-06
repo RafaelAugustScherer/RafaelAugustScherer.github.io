@@ -3,11 +3,12 @@ import styled from 'styled-components';
 import { ArrowLeft, ArrowRight, Compass, ExternalLink, Frown, Globe, Lock, Plus, RotateCw, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { WindowInstance } from '../types';
-import projectsData, { PROJECT_PREFIX } from '../../data/projects';
+import projectsData, { PROJECT_PREFIX, TIMER_ORIGIN } from '../../data/projects';
 import ProjectPage from './ProjectPage';
 import { HOME, currentOf, startTabs, tabsReducer } from './browserTabs';
 import type { Tab } from './browserTabs';
 import { useDiscoveries } from '../discoveries/discoveriesContext';
+import { useRoom } from '../room/roomContext';
 
 const LINKEDIN = 'https://www.linkedin.com/in/rafaelaugustscherer/';
 const isProjectUrl = (url: string) => url.startsWith(PROJECT_PREFIX);
@@ -279,9 +280,17 @@ const PageIcon = ({ url, size }: { url: string; size: number }) =>
     <Lock size={size} color="var(--green)" />
   );
 
+const isTimerAtZero = (data: unknown): boolean => {
+  if (typeof data !== 'object' || data === null) return false;
+  const { source, event } = data as Record<string, unknown>;
+  return source === 'pip-boy-timer' && event === 'zero';
+};
+
 const EmbedView = ({ url, title, onHome }: { url: string; title: string; onHome: () => void }) => {
   const { t } = useTranslation();
   const { discover } = useDiscoveries();
+  const { detonate } = useRoom();
+  const frame = useRef<HTMLIFrameElement>(null);
   const embedSrc = useMemo(() => embedSrcOf(url), [url]);
   const [status, setStatus] = useState<'loading' | 'ok' | 'blocked'>(() =>
     blocksEmbed(url) ? 'blocked' : 'loading'
@@ -299,6 +308,15 @@ const EmbedView = ({ url, title, onHome }: { url: string; title: string; onHome:
   useEffect(() => {
     if (isThisPortfolio(url)) discover('nested');
   }, [url, discover]);
+
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      const fromTimer = e.source === frame.current?.contentWindow && e.origin === TIMER_ORIGIN;
+      if (fromTimer && isTimerAtZero(e.data)) detonate();
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [detonate]);
 
   if (status === 'blocked') {
     return (
@@ -320,6 +338,7 @@ const EmbedView = ({ url, title, onHome }: { url: string; title: string; onHome:
 
   return (
     <iframe
+      ref={frame}
       src={embedSrc}
       title={title}
       sandbox="allow-scripts allow-same-origin allow-forms allow-popups"

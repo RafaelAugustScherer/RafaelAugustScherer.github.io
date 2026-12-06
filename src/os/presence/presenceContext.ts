@@ -10,6 +10,7 @@ export interface Cursor {
 export interface PresenceContextValue {
   others: Visitor[];
   heard: SharedAction | null;
+  tremors: number;
   sketches: Record<string, Shape[]>;
 }
 

@@ -24,6 +24,8 @@ type Project = {
   shots: string[];
 };
 
+const TIMER_WEBSITE = 'https://rafaelaugustscherer.github.io/timer/';
+
 const projects = (t: TFunction): Project[] => [
   {
     id: 'commander-playtester',
@@ -50,13 +52,14 @@ const projects = (t: TFunction): Project[] => [
     blurb: t('projects.blurbs.timer'),
     tech: ['React', 'JavaScript'],
     repository: 'https://github.com/RafaelAugustScherer/timer',
-    website: 'https://rafaelaugustscherer.github.io/timer/',
+    website: TIMER_WEBSITE,
     icon: timerIcon,
     shots: [timerIdle, timerRunning, timerDetonation],
   },
 ];
 
 export const PROJECT_PREFIX = 'ras://project/';
+export const TIMER_ORIGIN = new URL(TIMER_WEBSITE).origin;
 
 export const projectById = (t: TFunction, id: string): Project | undefined =>
   projects(t).find((p) => p.id === id);

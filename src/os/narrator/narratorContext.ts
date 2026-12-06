@@ -11,9 +11,10 @@ export const REACTION_LINES = [
   'bottom',
   'room',
   'pipBoy',
+  'detonation',
   'deck',
   'bike',
-  'window',
+  'wasteland',
   'tower',
   'bios',
   'dos',
@@ -38,6 +39,7 @@ export const COMPANY_LINES = [
   'othersBottom',
   'othersBios',
   'othersRoom',
+  'othersDetonation',
 ] as const;
 
 export type LineId =

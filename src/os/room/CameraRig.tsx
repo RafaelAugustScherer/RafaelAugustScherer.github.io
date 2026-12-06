@@ -4,6 +4,7 @@ import { MathUtils, Vector3 } from 'three';
 import { projectScreen } from './cssProjection';
 import type { ScreenProjection } from './cssProjection';
 import { FOV, SCREEN_CENTER, SCREEN_HEIGHT, SEAT } from './layout';
+import { reducedMotion } from './reducedMotion';
 
 const TRAVEL_SECONDS = 2.6;
 const MAX_FRAME_SECONDS = 0.05;
@@ -13,8 +14,6 @@ const MAX_PITCH = 0.55;
 const SEAT_PITCH = Math.atan2(SCREEN_CENTER.y - SEAT.y, SEAT.z - SCREEN_CENTER.z);
 const FILL_DISTANCE = SCREEN_HEIGHT / 2 / Math.tan(MathUtils.degToRad(FOV / 2));
 const AT_SCREEN = SCREEN_CENTER.clone().add(new Vector3(0, 0, FILL_DISTANCE));
-
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 export interface CameraRigProps {
   returning: boolean;
