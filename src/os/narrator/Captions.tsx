@@ -22,10 +22,6 @@ const Box = styled.div`
   user-select: none;
 `;
 
-const Unheard = styled.span`
-  visibility: hidden;
-`;
-
 const Captions = () => {
   const { t } = useTranslation();
   const { mode, spoken } = useNarrator();
@@ -38,12 +34,7 @@ const Captions = () => {
   const words = t(`narrator.lines.${spoken.id}`, { lng: spoken.lang }).split(' ');
   const heardCount = Math.max(1, Math.ceil(words.length * spoken.progress));
 
-  return (
-    <Box aria-hidden>
-      {words.slice(0, heardCount).join(' ')}
-      <Unheard> {words.slice(heardCount).join(' ')}</Unheard>
-    </Box>
-  );
+  return <Box aria-hidden>{words.slice(0, heardCount).join(' ')}</Box>;
 };
 
 export default Captions;
