@@ -34,7 +34,9 @@ const Panel = styled.div`
   position: absolute;
   top: calc(100% + 9px);
   right: 0;
-  width: 270px;
+  width: max-content;
+  min-width: 270px;
+  max-width: calc(100vw - 24px);
   padding: 12px 14px;
   background: var(--surface);
   border: 1px solid var(--line);
