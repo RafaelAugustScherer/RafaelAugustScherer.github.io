@@ -14,7 +14,6 @@ export const REACTION_LINES = [
   'detonation',
   'deck',
   'bike',
-  'window',
   'wasteland',
   'tower',
   'bios',
