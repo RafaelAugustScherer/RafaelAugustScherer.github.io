@@ -8,6 +8,7 @@ const Box = styled.div`
   bottom: 96px;
   transform: translateX(-50%);
   z-index: 500;
+  width: max-content;
   max-width: min(680px, calc(100vw - 200px));
   padding: 9px 16px;
   background: rgba(5, 4, 10, 0.86);
